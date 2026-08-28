@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """修复 D2 数据集：把某一轮 `--only <base> --merge` 丢掉的其余基座补回来。
 
-背景（这也是本仓库记录的第 12 条采集缺陷）。`collect_d2_builds.py` 的 `--merge`
+背景（这也是本仓库记录的第 11 条采集缺陷）。`collect_d2_builds.py` 的 `--merge`
 只在**基座内部**保留未被本轮重跑的语言，却没有保留未被 `--only` 选中的**其他基座**：
 main() 循环里 `if only and spec["id"] not in only: continue` 直接跳过，于是那些基座
 根本不会进入 `out["records"]`。结果是一次针对单个基座的补跑，把另外 6 个基座的记录

@@ -165,7 +165,7 @@
       "counterpart_glibc": "2.28",
       "counterpart_libstdcxx": "6.0.25",
       "gate_relation": "equivalent",
-      "note": "统信官方 registry.uniontech.com 仅中国大陆网络可达，本机不可达；本镜像内容为 UOS Server 20 1070 A 版，用作可复现替身，其官方性未确证"
+      "note": "统信官方 registry.uniontech.com 的 /v2/ 对匿名请求返回 401（策略性拒绝，非不可达）；本镜像内容为 UOS Server 20 1070 A 版，用作可复现替身，其官方性未确证"
     },
     {
       "id": "uos_srv_20_1050a",
@@ -272,7 +272,7 @@
     {
       "id": "loongnix_207",
       "image": "cr.loongnix.cn/loongson/loongnix:20.7",
-      "reason": "loongarch64 old world，x86_64 宿主无 binfmt 转译，无法在本实验环境内执行；ABI 事实以镜像层静态解析记录于 raw/d4_registry.json"
+      "reason": "loongarch64 old world，x86_64 宿主无 binfmt 转译，无法在本实验环境内执行；ABI 事实以镜像层静态解析记录于 raw/d4_availability.json"
     },
     {
       "id": "loongnix_251",

@@ -122,18 +122,22 @@ def fig02():
                     if art.get(f"{b}|{l}", {}).get("req_glibc")}, key=ver_tuple)
     gpos = {c: i for i, c in enumerate(gcats)}
     for li, lang in enumerate(langs):
-        xs, ys = [], []
-        for bi, b in enumerate(bases):
-            v = art.get(f"{b}|{lang}", {}).get("req_glibc")
-            if v in gpos:
-                xs.append(bi)
-                ys.append(gpos[v])
-        if xs:
-            ax.plot(xs, ys, "o-", color=SLOT[li % len(SLOT)], label=lang, lw=1.6, ms=6)
+        # 构建失败的基座留 NaN 缺口：跳过索引会把两侧连成实线，看起来像有数据
+        ys = [gpos.get(art.get(f"{b}|{lang}", {}).get("req_glibc"), float("nan"))
+              for b in bases]
+        # 多条线在同一 y 值上会互相遮盖（py/py_native/py_wheels 都在 GLIBC_2.14），
+        # 给每条线一个很小的纵向偏移，使重叠处仍可分辨。
+        off = (li - (len(langs) - 1) / 2) * 0.10
+        ax.plot(range(len(bases)), [y + off if y == y else y for y in ys],
+                "o-", color=SLOT[li % len(SLOT)], label=lang, lw=1.6, ms=5.5,
+                alpha=0.9)
     if "GLIBC_2.34" in gpos:
+        # 断崖线用独立的中性深色，不能占用 SLOT[3]——那是 langs 第 4 条线（py）的颜色，
+        # 同色会让读者以为虚线和 py 有关。
         y = gpos["GLIBC_2.34"] - 0.5
-        ax.axhline(y, color=SLOT[3], lw=1.5, ls="--")
-        ax.text(0.03, y + 0.12, "2.34 断崖", color=SLOT[3], fontsize=9, fontweight="bold")
+        ax.axhline(y, color="#5A3E8C", lw=1.6, ls="--", zorder=1)
+        ax.text(-0.42, y + 0.16, "2.34 断崖", color="#5A3E8C",
+                fontsize=9, fontweight="bold", ha="left", va="bottom")
     ax.set_yticks(range(len(gcats)))
     ax.set_yticklabels([c.replace("GLIBC_", "") for c in gcats], fontsize=9)
     ax.set_ylim(-0.5, len(gcats) - 0.5)
@@ -142,7 +146,8 @@ def fig02():
                        fontsize=8.4)
     ax.set_ylabel("要求的 GLIBC 符号版本（序数轴）")
     ax.set_title("GLIBC：跨过 2.34 后原生三链一起被抬升", loc="left", fontsize=11)
-    ax.legend(fontsize=8.4, ncol=2, loc="lower right", framealpha=0.9, frameon=True)
+    ax.legend(fontsize=8.2, ncol=4, loc="upper center",
+              bbox_to_anchor=(1.05, -0.16), frameon=False)
 
     # 右：GLIBCXX，离散类别轴（伪浮点编码会把 3.4.21 与 3.4.26 压在一起）
     ax = axes[1]
@@ -152,14 +157,12 @@ def fig02():
                   key=ver_tuple)
     pos = {c: i for i, c in enumerate(cats)}
     for li, lang in enumerate(langs):
-        xs, ys = [], []
-        for bi, b in enumerate(bases):
-            v = art.get(f"{b}|{lang}", {}).get("req_glibcxx")
-            if v in pos:
-                xs.append(bi)
-                ys.append(pos[v])
-        if xs:
-            ax.plot(xs, ys, "o-", color=SLOT[li % len(SLOT)], label=lang, lw=1.6, ms=6)
+        ys = [pos.get(art.get(f"{b}|{lang}", {}).get("req_glibcxx"), float("nan"))
+              for b in bases]
+        off = (li - (len(langs) - 1) / 2) * 0.06
+        ax.plot(range(len(bases)), [y + off if y == y else y for y in ys],
+                "o-", color=SLOT[li % len(SLOT)], label=lang, lw=1.6, ms=5.5,
+                alpha=0.9)
     ax.set_yticks(range(len(cats)))
     ax.set_yticklabels([c.replace("GLIBCXX_", "") for c in cats], fontsize=9)
     ax.set_ylim(-0.5, len(cats) - 0.5)

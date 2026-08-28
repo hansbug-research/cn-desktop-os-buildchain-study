@@ -310,13 +310,13 @@ pydantic-2.13.5-py3-none-any.whl
 
 还要注意本例的两个解释在这一格上**不可分辨**：`rocky8` 基座本身就是 glibc 2.28，同基座的纯标准库 `py` 地板也是 2.28。「地板由 cryptography 的标签决定」与「地板由基座决定」给出同一个数字，本实验没有能区分二者的设计。
 
-这解释了两件事：一是 `py_wheels` 在 `rocky8` 上的真实地板恰好是 `GLIBC_2.28`，与 `cryptography` 的标签一致；至于 `ubuntu1804` 的 `py_wheels` 构建失败，**它不是 ABI 或标签问题**：D7 记录显示四个依赖全部解析到了 binary wheel（`cryptography-40.0.2` / `lxml-5.4.0` / `pydantic-1.9.2` 均为 `manylinux_2_17`，`numpy-1.19.5` 为 `manylinux2010`），没有任何 sdist。真实原因是被试配方缺陷——Python 3.6 上 pip 只能装到 pydantic **1.9.2**，而 pydantic 1.x 根本没有 `pydantic_core` 子包，配方里却硬编码了 `--collect-all pydantic_core`，于是 PyInstaller 4.10 的 hook 报 `ImportError`。这与 `audit/` 里第 6、7、10 条属于同一类失效（配方/工具链故障与基座能力在结果表里同形），已补记为第 13 条。
+这解释了两件事：一是 `py_wheels` 在 `rocky8` 上的真实地板恰好是 `GLIBC_2.28`，与 `cryptography` 的标签一致；至于 `ubuntu1804` 的 `py_wheels` 构建失败，**它不是 ABI 或标签问题**：D7 记录显示四个依赖全部解析到了 binary wheel（`cryptography-40.0.2` / `lxml-5.4.0` / `pydantic-1.9.2` 均为 `manylinux_2_17`，`numpy-1.19.5` 为 `manylinux2010`），没有任何 sdist。真实原因是被试配方缺陷——Python 3.6 上 pip 只能装到 pydantic **1.9.2**，而 pydantic 1.x 根本没有 `pydantic_core` 子包，配方里却硬编码了 `--collect-all pydantic_core`，于是 PyInstaller 4.10 的 hook 报 `ImportError`。这与 `audit/` 里第 6、7、10 条属于同一类失效（配方/工具链故障与基座能力在结果表里同形），已补记为第 12 条。
 
 工程含义：**你的 Python 交付面会在一次 `pip install` 之后静默收窄，而代码和基座都没有变。** 依赖升级前应当先看它还发不发你需要的那个 manylinux 标签。
 
 ### 8.4 包内自带扩展时，Python 项目就是 C/C++ 项目
 
-`py_native` 被试同时包含 raw CPython C API、pybind11（C++17）与 Cython 三类扩展。它们在构建期由基座编译器就地编出，因此 ABI 需求继承基座——`ubuntu2204` 的 `py_native` 真实地板是 `GLIBC_2.35` / `GLIBCXX_3.4.30`，与该基座的 C++ 被试同档。
+`py_native` 被试同时包含 raw CPython C API、pybind11（C++17）与 Cython 三类扩展。它们在构建期由基座编译器就地编出，因此 ABI 需求继承基座——`ubuntu2204` 的 `py_native` 真实地板是 `GLIBC_2.35` / `GLIBCXX_3.4.29`（`t15_py_real_floor.csv`）。注意 `3.4.29` 与该基座 C++ 被试的需求（`cxx_cons` 3.4.21、`cxx_fs` 3.4.26）都不相同——它来自 pybind11 扩展所链接的 libstdc++ 符号，而 `3.4.30` 是该基座**提供**的上限，不是任何东西的需求。
 
 采集过程中这个被试一度**名不符实**：`pip install .` 默认在隔离环境里构建，venv 里的 pybind11 与 Cython 对 `setup.py` 不可见，两类扩展被 `try/except ImportError` 静默跳过，只有 raw C API 一类真的编出来，而构建仍返回成功。修法是 `--no-build-isolation`。详见 [`audit/experiment_design_notes.md`](audit/experiment_design_notes.md) 第 6 条。
 
@@ -357,12 +357,12 @@ pydantic-2.13.5-py3-none-any.whl
 
 ### 10.2 预检目标
 
-由 §7.3 的单调性，兼容性矩阵可以压缩到 **1 个目标**：任取一个 glibc 2.28 档的镜像作为 gate 即可。若要保留厂商对应关系，推荐：
+由 §7.3，兼容性矩阵可以压缩到 **1 个 gate**——但该 gate 必须是**全部版本命名空间上的逐点下界** `glibc 2.28 + GLIBCXX_3.4.24 + CXXABI_1.3.11`，符合的有 6 个镜像（麒麟 V10 的四个、`macrosan/uos:v20-1070`、`openeuler:20.03-lts-sp4`）。**不能任取一个 2.28 档镜像**，理由见 §7.3。若要保留厂商对应关系，推荐：
 
 | 桌面目标 | 预检镜像 | 关系 |
 |---|---|---|
 | 银河麒麟桌面 V10 SP1（glibc 2.31） | `cr.kylinos.cn/kylin/kylin-server-minimal:v10sp1`（2.28） | 厂商官方，ABI 地板更低，**保守有效** |
-| 银河麒麟桌面 V11（glibc 2.38） | `openkylin/openkylin:2.0`（2.38-1ok6.16） | **同上游血脉**（§4.1），近乎等价 |
+| 银河麒麟桌面 V11（glibc 2.38） | `openkylin/openkylin:2.0`（容器实测 2.38-1ok6.16） | **同上游血脉**（§4.1）。注意两处口径不同：§4.1 的 `2.38-1ok6.9` 来自 openKylin **软件源**的包版本，此处 `1ok6.16` 来自**容器实测**的 `ldd` 字符串——容器已滚动到更新的修订号，同属 `1ok6` 系列 |
 | deepin 25 / 23（glibc 2.38） | `linuxdeepin/deepin:crimson`（2.38） | 官方镜像，同源同 suite |
 | openEuler 桌面 spin（glibc 2.38） | `openeuler/openeuler:24.03-lts-sp4` | 官方镜像，与桌面 spin 同源 |
 | 统信 UOS 桌面 V20 / V25 | 无官方桌面容器；ISO 抽 `live/filesystem.squashfs` | 在线源全 401（§5.2） |
@@ -397,7 +397,7 @@ docker run --rm -v "$PWD:/a" \
 
 ## 11. 局限
 
-本节列出结论**不能**覆盖的范围，完整版见 [`audit/experiment_design_notes.md`](audit/experiment_design_notes.md) 第三部分。
+本节列出结论**不能**覆盖的范围。`audit/experiment_design_notes.md` 第三部分是本节的子集（只含网络位置、架构、容器与桌面差距、样本与时效四项），被试覆盖面盲区只在本节列出。
 
 - **全部执行实验都在 x86_64 上完成。** 涉及 aarch64 / loongarch64 / sw64 / riscv64 的内容一律来自软件源元数据或镜像 manifest 的静态解析。LoongArch 还存在 old world / new world 两套不兼容 ABI，本实验无法执行 loong64 产物。跨架构外推被本仓库评审规则禁止（`REVIEW.md` L3）。
 - **容器只隔离用户态。** 结论严格限定为：对自包含、不链接系统 GUI 工具链的可执行产物，容器内的符号版本检验与目标桌面等价。不覆盖链接系统 Qt/GTK 的 GUI 程序、桌面运行时行为（Wayland、输入法、D-Bus portal、字体）、内核相关行为（cgroup、seccomp、LSM、国产加固模块）与硬件加速。
@@ -426,9 +426,9 @@ docker run --rm -v "$PWD:/a" \
 
 **一处对本报告自身早期表述的更正。** 采集中期曾得出「manylinux 不能做 PyInstaller 基座」的结论，依据是 `manylinux2014` 的 10 个解释器全部 `Py_ENABLE_SHARED=0`。D6 的逐解释器枚举在 `manylinux_2_28` 上找到底座自带的共享库 `python3`（3.12），smoke 构建成功（`raw/d6_pyinstaller_feasibility.json` 的 `smoke.pyinstaller_usable`），说明原结论**过强**。已按 §8.2 修正为区分 `/opt/python/*` 与系统 `python3`。
 
-**12 条采集期缺陷留档。** 全部记录在 [`audit/experiment_design_notes.md`](audit/experiment_design_notes.md)，共同特征是**静默产生错误数据而不报错**：`str.format` 吃掉 shell 花括号、非 UTF-8 响应导致整轮采集丢失、PREP 前置导致同基座不同语言拿到不同工具链、`curl -L` 后取第一个 `Content-Length` 把可下的 ISO 记成 162 字节、猜测的 URL 伪装成「资源不可获得」、pip 构建隔离让被试名不符实、CWD 遮蔽伪装成扩展编译失败、`-lstdc++fs` 缺失伪装成不支持 C++17、config 清单变更未同步重跑 D1、rootless docker 故障伪装成基座能力不足、`--only` 与 `--merge` 组合抹掉其余基座、只扫 `main` component 找不到 `libc6`。
+**15 条采集期缺陷留档。** 全部记录在 [`audit/experiment_design_notes.md`](audit/experiment_design_notes.md)，共同特征是**静默产生错误数据而不报错**：`str.format` 吃掉 shell 花括号、非 UTF-8 响应导致整轮采集丢失、PREP 前置导致同基座不同语言拿到不同工具链、`curl -L` 后取第一个 `Content-Length` 把可下的 ISO 记成 162 字节、猜测的 URL 伪装成「资源不可获得」、pip 构建隔离让被试名不符实、CWD 遮蔽伪装成扩展编译失败、`-lstdc++fs` 缺失伪装成不支持 C++17、config 清单变更未同步重跑 D1、rootless docker 故障伪装成基座能力不足、`--only` 与 `--merge` 组合抹掉其余基座、只扫 `main` component 找不到 `libc6`、**配方硬编码 `pydantic_core` 被写成 ABI 结论**、**度量工具把符号「定义」当成「需求」凭空造出 36 个误伤**、**无延迟重试等于没重试**。
 
-其中两条被固化成了机器检查：`scripts/verify.py` 会复算每个产物的 SHA-256 并与采集记录比对，也会核对合并式重跑没有降低构建成功数。后者正是从「`--only` + `--merge` 抹掉 6 个基座」那次事故里提炼出来的。
+其中三条被固化成了机器检查：`scripts/verify.py` 会复算每个产物的 SHA-256 并与采集记录比对，也会核对合并式重跑没有降低构建成功数。后者正是从「`--only` + `--merge` 抹掉 6 个基座」那次事故里提炼出来的；第三条是采集脚本回退到非 prep 镜像时打印显式警告，避免基础设施故障静默伪装成基座能力不足。
 
 ## 附录 A：图目录
 

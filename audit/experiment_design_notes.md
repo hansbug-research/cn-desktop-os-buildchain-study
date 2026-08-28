@@ -54,7 +54,7 @@
 
 12. **被试配方硬编码 `pydantic_core`，在 Python 3.6 上必然失败，却一度被写成 ABI 结论。** `ubuntu1804` 的 `py_wheels` 构建失败，正文最初归因为「没有依赖提供足够低的 manylinux 标签，pip 退化为源码构建」。查 `raw/d7_py_real_floor.json` 后发现完全不是：四个依赖**全部**解析到了 binary wheel。真实原因是 py3.6 上 pip 只能装到 pydantic **1.9.2**，而 pydantic 1.x 没有 `pydantic_core` 子包，配方里却写死了 `--collect-all pydantic_core`，PyInstaller 4.10 的 hook 因此报 `ImportError`。这与第 6、7、10 条是同一类失效——配方/工具链故障与基座能力在结果表里同形——但这一次它没有被识别出来，反而被当成证据写进了正文。**教训：我自己总结的「跨基座一致的失败指向配方缺陷」这条启发式，对只在单个基座上出现的失败没有触发。单基座失败同样需要读原始日志再下结论。**
 
-13. **D7 的符号扫描把「版本定义」当成了「版本需求」。** 首版 `collect_d7_py_real_floor.py` 用 `grep -ao 'GLIBCXX_3\.4\.[0-9]*'` 对整个文件做字符串扫描，不区分 `.gnu.version_r`（needs）与 `.gnu.version_d`（defs）。对可执行文件无害，对共享库是致命的：PyInstaller 把 `libstdc++.so.6` 一并打进 payload，而这个库在自己的 `.gnu.version_d` 里**定义**了 `GLIBCXX_3.4.33` 之类的版本。逐文件溯源后发现，全部 `real_glibcxx_max` 的**唯一贡献者**都是这个自带的 libstdc++ 自身——数据里根本不存在需要 `3.4.33` 的 `.so`。于是 §9 的 36 个「误伤」里有相当部分是度量缺陷造出来的伪值，而不是「payload 自带运行库满足了需求」这种性质问题。GLIBC 一侧不受影响（PyInstaller 不打包 libc，payload 里没有 ELF 会定义 `GLIBC_*`），所以 `real_glibc_max` 一直是真需求，也与 D3 的失败信息逐条对得上。已改为只解析 `.gnu.version_r` 并重跑 D7，同时给读者的 §10.3 命令一并更正。**这条是全部 13 条里唯一一个「度量工具本身错了」的缺陷，也是最难自查的一类——因为它产生的数字看起来完全合理。**
+13. **D7 的符号扫描把「版本定义」当成了「版本需求」。** 首版 `collect_d7_py_real_floor.py` 用 `grep -ao 'GLIBCXX_3\.4\.[0-9]*'` 对整个文件做字符串扫描，不区分 `.gnu.version_r`（needs）与 `.gnu.version_d`（defs）。对可执行文件无害，对共享库是致命的：PyInstaller 把 `libstdc++.so.6` 一并打进 payload，而这个库在自己的 `.gnu.version_d` 里**定义**了 `GLIBCXX_3.4.33` 之类的版本。逐文件溯源后发现，全部 `real_glibcxx_max` 的**唯一贡献者**都是这个自带的 libstdc++ 自身——数据里根本不存在需要 `3.4.33` 的 `.so`。于是 §9 的 36 个「误伤」里有相当部分是度量缺陷造出来的伪值，而不是「payload 自带运行库满足了需求」这种性质问题。GLIBC 一侧不受影响（PyInstaller 不打包 libc，payload 里没有 ELF 会定义 `GLIBC_*`），所以 `real_glibc_max` 一直是真需求，也与 D3 的失败信息逐条对得上。已改为只解析 `.gnu.version_r` 并重跑 D7，同时给读者的 §10.3 命令一并更正。**这条是全部 15 条里唯一一个「度量工具本身错了」的缺陷，也是最难自查的一类——因为它产生的数字看起来完全合理。**
 
 14. **无延迟的重试等于没有重试。** D7 修正扫描口径后重跑，`ubuntu2004/2204/2404` 三个基座输出「解释器候选 0 个」，看起来像这些基座没有 Python。真因是 `docker image inspect cnstudy-prep/<base>` 在那一刻失败，脚本静默回退到**没装工具链的原始镜像**。我第一次修补时加了三次重试，但**三次都是无延迟的连续调用**，全部落在同一个故障窗口里——补跑结果与首次一模一样。改为退避重试（5s / 10s / 15s / 20s，共 5 次）后立即恢复正常。
 
@@ -70,7 +70,7 @@
 
 本机出口在境外（经本地代理），中国大陆站点直连。因此：
 
-- `registry.uniontech.com` 与 `uoscr.chinauos.com` 在本机探测为不可达（curl 退出码非 0 / HTTP 000），这是**网络位置**导致的，不能表述为厂商关闭了匿名访问。作为对照，同一批命令对 `cr.kylinos.cn` 匿名可读，说明探测方法本身有效。
+- 真正因网络位置不可达的只有 `uoscr.chinauos.com`（`http_code=000`、`curl_exit=28`）。**`registry.uniontech.com` 不属此列**：它的 `/v2/` 返回 **401**、`curl_exit=0`、拿到完整的 `UNAUTHORIZED` 响应体，与 `cr.kylinos.cn`、`cr.loongnix.cn` 同为标准 registry 的匿名拒绝。把二者并列写成「不可达」，方向恰好是把厂商的策略性拒绝洗成「我们网络不行」，违反本仓库自己的 `REVIEW.md` L3.3。
 - 需要区分两种「拿不到」：`unreachable_from_vantage`（网络位置）与策略性拒绝（HTTP 401 / 403）。统信桌面软件源返回的是 **401**，属于后者，可以据此下结论。
 
 ### 架构

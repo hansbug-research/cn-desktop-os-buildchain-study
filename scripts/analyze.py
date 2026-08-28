@@ -328,13 +328,13 @@ def main() -> int:
         S["n_rule_c_false_pass"] = direction["C"]["false_pass"]
         S["n_rule_c_false_fail"] = direction["C"]["false_fail"]
         S["rule_c_zero_false_pass"] = direction["C"]["false_pass"] == 0
-        if direction["C"]["false_pass"] == 0 and direction["C"]["false_fail"] > 0:
+        # 注意：这里**不再**为「误伤」附上「payload 自带 libstdc++ 满足需求」那套解释。
+        # 那个解释是建立在 D7 首版的度量缺陷之上的（把 .gnu.version_d 的版本定义当成
+        # 版本需求），扫描口径修正后误伤归零，解释也随之作废。见 audit 第 13 条。
+        if direction["C"]["false_pass"] > 0:
             caveats.append(
-                f"规则 C 的 {direction['C']['false_fail']} 个反例全部是保守方向"
-                "（预测跑不了、实际能跑），漏报为 0。原因是 PyInstaller 会把 "
-                "libstdc++.so.6 等运行库一并打进 payload，payload 内某个 .so 的高 "
-                "GLIBCXX 需求由 bundle 自带的运行库满足，不需要目标系统提供。"
-                "因此对自解压 bundle，「payload 最大需求 ≤ 目标提供」是充分不必要条件。")
+                f"规则 C 出现 {direction['C']['false_pass']} 个**漏报**（预测能跑、实际跑不了）。"
+                "这是危险方向，必须逐条查明原因后才能把规则 C 用作 gate。")
 
         # 失败原因分布
         rows = [[k, v, round(100.0 * v / len(cells), 2)]

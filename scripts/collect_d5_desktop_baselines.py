@@ -9,7 +9,7 @@
 方法。对每个可匿名访问的桌面源：
   1) 取 dists/<suite>/Release，记录 Origin / Codename / Architectures / Date；
   2) 逐个 component 取 binary-<arch>/Packages.gz，解出关注包的 Version 字段；
-  3) 记录该包所在的 component（麒麟 10.1 的 libc6 在 universe、11.0 在 main，
+  3) 记录该包所在的 component（实测麒麟 10.1 与 11.0 两个 suite 的 libc6 **都在 universe**，
      只 grep main 会得到假阴性，这个坑必须落盘）。
 
 不可访问的源（例如统信桌面源全部 HTTP 401）同样记录，作为「拿不到」的证据。

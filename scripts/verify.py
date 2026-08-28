@@ -244,6 +244,44 @@ for t in tabs:
     CHECKS.append((f"表 {t} 被正文引用", t, t in CORPUS))
 NOTES.append(f"derived/tables/ 下共 {len(tabs)} 张表")
 
+# ---------------- 计数类数字必须与文件系统一致 ----------------
+# 这一类断言补的是一个结构性缺口：其余断言都是「期望字符串出现在正文里」，
+# 对**陈旧数字**天然失明——正文写「14 张表」而实际有 16 张时，只要 14 这个
+# 字符串还在，断言照样绿。复评在 146 条全绿的仓库里找出 8 处陈旧计数，
+# 全部逃过了检查。这里改为从文件系统导出真值，并要求陈旧值**不出现**。
+def check_counts() -> None:
+    import re as _re
+
+    n_tab = len(list((ROOT / "derived" / "tables").glob("*.csv")))
+    n_fig = len(list((ROOT / "figures").glob("*.png")))
+    n_ds = len(list((ROOT / "raw").glob("d?_*.json")))
+    n_script = len(list((ROOT / "scripts").glob("collect_d*.py")))
+    audit = (ROOT / "audit" / "experiment_design_notes.md").read_text(encoding="utf-8")
+    n_audit = len(_re.findall(r"^\d+\. \*\*", audit, _re.M))
+
+    for label, n, patterns in (
+        ("可复算表数", n_tab, [r"可复算表 \*\*(\d+)\*\* 张", r"(\d+) 张可复算表"]),
+        ("图数", n_fig, [r"图 \*\*(\d+)\*\* 张"]),
+        ("一手数据集数", n_ds, [r"一手数据集 \*\*(\d+)\*\* 组", r"(\d+) 组数据"]),
+        ("采集脚本数", n_script, [r"(\d+) 个采集脚本"]),
+        ("审计缺陷条数", n_audit,
+         [r"采集期缺陷留档 \*\*(\d+)\*\* 条", r"\*\*(\d+) 条采集期缺陷留档\*\*",
+          r"(\d+) 条采集期缺陷留档", r"全部 (\d+) 条里唯一"]),
+    ):
+        found = set()
+        for pat in patterns:
+            found |= {int(m) for m in _re.findall(pat, CORPUS + "\n" + audit)}
+        bad = sorted(found - {n})
+        CHECKS.append((f"{label}与文件系统一致（实际 {n}）",
+                       f"__count_{label}__", not bad))
+        if bad:
+            NOTES.append(f"{label}：实际 {n}，但正文里出现了陈旧值 {bad}")
+        else:
+            NOTES.append(f"{label}：实际 {n}，正文一致")
+
+
+check_counts()
+
 # ---------------- 断言总数自洽 ----------------
 def selfcheck() -> None:
     n = len(CHECKS) + 1  # 含本条

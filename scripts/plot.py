@@ -100,46 +100,76 @@ def fig01():
 
 # ---- 图 2：构建基座 × 语言 的产物 ABI 需求 -------------------------------------
 def fig02():
+    """两个量纲分开画，且不共用 y 轴。
+
+    此前有两个缺陷：语言清单取自 S["build_langs"]（那是**最后一轮 merge** 的语言列表，
+    只有两类），以及 sharey=True 把 GLIBCXX 压成一条平线。前者让「四条链一起被抬到
+    2.34」的证据根本不在图上，后者让 3.4.21 与 3.4.26 的差别看不出来。
+    """
     art = S.get("_art_index", {})
     bases = sorted({k.split("|")[0] for k in art},
                    key=lambda b: ver_tuple(S["_by_id"].get(b, {}).get("glibc")))
-    langs = [l for l in S.get("build_langs", []) if any(f"|{l}" in k for k in art)]
-    if not langs:
-        langs = sorted({k.split("|")[1] for k in art})
+    # 语言全集从 _art_index 推导，不要用 build_langs（那是最后一轮 merge 的清单）
+    langs = sorted({k.split("|")[1] for k in art})
 
-    fig, axes = plt.subplots(1, 2, figsize=(12.4, 4.6), sharey=True)
-    for ax, field, title in (
-        (axes[0], "req_glibc", "产物要求的 GLIBC 符号版本上限"),
-        (axes[1], "req_glibcxx", "产物要求的 GLIBCXX 符号版本上限"),
-    ):
-        for li, lang in enumerate(langs):
-            xs, ys = [], []
-            for bi, b in enumerate(bases):
-                v = art.get(f"{b}|{lang}", {}).get(field)
-                if not v:
-                    continue
-                nums = re.findall(r"\d+", v)
-                if field == "req_glibc":
-                    y = float(f"{nums[0]}.{nums[1]}") if len(nums) >= 2 else None
-                else:
-                    y = float(f"3.4{int(nums[2]):03d}") if len(nums) >= 3 else None
-                if y is None:
-                    continue
+    fig, axes = plt.subplots(1, 2, figsize=(13.0, 4.8))
+
+    # 左：GLIBC。**必须用序数轴**——版本号不是小数：版本序上 2.4 < 2.14 < 2.34，
+    # 而按浮点 2.4 > 2.34，线性轴会把 GLIBC_2.4 画到 2.34 断崖上方，完全反了。
+    ax = axes[0]
+    gcats = sorted({art.get(f"{b}|{l}", {}).get("req_glibc")
+                    for b in bases for l in langs
+                    if art.get(f"{b}|{l}", {}).get("req_glibc")}, key=ver_tuple)
+    gpos = {c: i for i, c in enumerate(gcats)}
+    for li, lang in enumerate(langs):
+        xs, ys = [], []
+        for bi, b in enumerate(bases):
+            v = art.get(f"{b}|{lang}", {}).get("req_glibc")
+            if v in gpos:
                 xs.append(bi)
-                ys.append(y)
-            ax.plot(xs, ys, "o-", color=SLOT[li % len(SLOT)], label=lang,
-                    lw=1.5, ms=5.5)
-        ax.set_xticks(range(len(bases)))
-        ax.set_xticklabels(
-            [f"{b}\n{S['_by_id'].get(b, {}).get('glibc', '')}" for b in bases],
-            fontsize=8.4)
-        ax.set_title(title, loc="left", fontsize=11)
-    axes[0].axhline(2.34, color=SLOT[3], lw=1.4, ls="--")
-    axes[0].text(0.02, 2.345, "2.34 断崖", color=SLOT[3], fontsize=8.6)
-    axes[0].set_ylabel("符号版本")
-    axes[1].legend(fontsize=8.6, ncol=2, loc="upper left")
-    fig.suptitle("同一份源码，产物的 ABI 地板完全由构建基座决定；manylinux 用新编译器换不到高地板",
-                 x=0.008, ha="left", fontsize=12.4, fontweight="bold")
+                ys.append(gpos[v])
+        if xs:
+            ax.plot(xs, ys, "o-", color=SLOT[li % len(SLOT)], label=lang, lw=1.6, ms=6)
+    if "GLIBC_2.34" in gpos:
+        y = gpos["GLIBC_2.34"] - 0.5
+        ax.axhline(y, color=SLOT[3], lw=1.5, ls="--")
+        ax.text(0.03, y + 0.12, "2.34 断崖", color=SLOT[3], fontsize=9, fontweight="bold")
+    ax.set_yticks(range(len(gcats)))
+    ax.set_yticklabels([c.replace("GLIBC_", "") for c in gcats], fontsize=9)
+    ax.set_ylim(-0.5, len(gcats) - 0.5)
+    ax.set_xticks(range(len(bases)))
+    ax.set_xticklabels([f"{b}\n{S['_by_id'].get(b, {}).get('glibc', '')}" for b in bases],
+                       fontsize=8.4)
+    ax.set_ylabel("要求的 GLIBC 符号版本（序数轴）")
+    ax.set_title("GLIBC：跨过 2.34 后原生三链一起被抬升", loc="left", fontsize=11)
+    ax.legend(fontsize=8.4, ncol=2, loc="lower right", framealpha=0.9, frameon=True)
+
+    # 右：GLIBCXX，离散类别轴（伪浮点编码会把 3.4.21 与 3.4.26 压在一起）
+    ax = axes[1]
+    cats = sorted({art.get(f"{b}|{l}", {}).get("req_glibcxx")
+                   for b in bases for l in langs
+                   if art.get(f"{b}|{l}", {}).get("req_glibcxx")},
+                  key=ver_tuple)
+    pos = {c: i for i, c in enumerate(cats)}
+    for li, lang in enumerate(langs):
+        xs, ys = [], []
+        for bi, b in enumerate(bases):
+            v = art.get(f"{b}|{lang}", {}).get("req_glibcxx")
+            if v in pos:
+                xs.append(bi)
+                ys.append(pos[v])
+        if xs:
+            ax.plot(xs, ys, "o-", color=SLOT[li % len(SLOT)], label=lang, lw=1.6, ms=6)
+    ax.set_yticks(range(len(cats)))
+    ax.set_yticklabels([c.replace("GLIBCXX_", "") for c in cats], fontsize=9)
+    ax.set_ylim(-0.5, len(cats) - 0.5)
+    ax.set_xticks(range(len(bases)))
+    ax.set_xticklabels([b for b in bases], fontsize=8.4, rotation=18)
+    ax.set_ylabel("要求的 GLIBCXX 符号版本")
+    ax.set_title("GLIBCXX：manylinux_2_28 用 gcc 14 却只要 3.4.21", loc="left", fontsize=11)
+
+    fig.suptitle("同一份源码，产物的 ABI 地板由构建基座决定；新编译器不必然抬高地板",
+                 x=0.008, ha="left", fontsize=12.6, fontweight="bold")
     save(fig, "fig02_artifact_abi_by_base.png")
 
 

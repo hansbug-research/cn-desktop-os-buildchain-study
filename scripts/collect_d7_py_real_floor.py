@@ -20,34 +20,54 @@ C bootloader（它确实只需要 2.14 级别的符号），真正决定能否�
 from __future__ import annotations
 
 import sys
+import time
 
 from lib import CONFIG, ROOT, image_digest, run_in, sh, utcnow, write_json
 
 SRC = ROOT / "src"
 
 # 扫描 dist 目录下所有 ELF 的符号需求，逐文件输出，最后给出全局最大值。
-SCAN = r'''
+SCAN = r"""
+# 扫描 dist 目录下所有 ELF 的符号**需求**，逐文件输出，最后给出全局最大值。
+#
+# 关键：必须只看 .gnu.version_r（version needs），不能对整个文件做 grep。
+# payload 里自带的 libstdc++.so.6 在 .gnu.version_d 里**定义**了 GLIBCXX_3.4.33
+# 之类的版本，全文件 grep 会把这个「提供」误计为「需求」，从而凭空造出一个根本
+# 不存在的高地板。这个缺陷在首版 D7 里真实发生过：全部 real_glibcxx_max 的唯一
+# 贡献者都是 bundle 自带的 libstdc++ 自身的版本定义表。
 D="$1"
-maxg=""; maxx=""; n=0
+maxg=""; maxx=""; maxa=""; n=0
 for f in $(find "$D" -type f 2>/dev/null); do
   head -c 4 "$f" 2>/dev/null | grep -q "ELF" || continue
   n=$((n+1))
-  g=$(grep -ao 'GLIBC_2\.[0-9.]*[0-9]' "$f" 2>/dev/null | sort -V | tail -1)
-  x=$(grep -ao 'GLIBCXX_3\.4\.[0-9]*' "$f" 2>/dev/null | sort -V | tail -1)
-  printf 'ELF|%s|%s|%s\n' "${f#$D/}" "${g:-none}" "${x:-none}"
+  if command -v readelf >/dev/null 2>&1; then
+    needs=$(readelf -W -V "$f" 2>/dev/null | awk '/Version needs section/,/^$/')
+  else
+    needs=$(objdump -p "$f" 2>/dev/null | awk '/Version References/,/^$/')
+  fi
+  g=$(printf '%s' "$needs" | grep -ao 'GLIBC_2\.[0-9.]*[0-9]' | sort -V | tail -1)
+  x=$(printf '%s' "$needs" | grep -ao 'GLIBCXX_3\.4\.[0-9]*'  | sort -V | tail -1)
+  a=$(printf '%s' "$needs" | grep -ao 'CXXABI_1\.3\.[0-9]*'   | sort -V | tail -1)
+  printf 'ELF|%s|%s|%s|%s\n' "${f#$D/}" "${g:-none}" "${x:-none}" "${a:-none}"
   [ -n "$g" ] && maxg=$(printf '%s\n%s\n' "$maxg" "$g" | sort -V | tail -1)
   [ -n "$x" ] && maxx=$(printf '%s\n%s\n' "$maxx" "$x" | sort -V | tail -1)
+  [ -n "$a" ] && maxa=$(printf '%s\n%s\n' "$maxa" "$a" | sort -V | tail -1)
 done
 printf 'N_ELF=%s\n' "$n"
 printf 'REAL_GLIBC_MAX=%s\n' "${maxg:-none}"
 printf 'REAL_GLIBCXX_MAX=%s\n' "${maxx:-none}"
-'''
+printf 'REAL_CXXABI_MAX=%s\n' "${maxa:-none}"
+"""
+
 
 VENV = (
     "PY={py}; $PY -m venv /tmp/v >/dev/null 2>&1 || exit 90; . /tmp/v/bin/activate; "
     "python -m pip install --quiet --upgrade pip setuptools wheel >/dev/null 2>&1; "
     "python -c 'import sys;print(\"PYVER=\"+sys.version.split()[0])'; "
     "python -m pip install --quiet pyinstaller >/dev/null 2>&1 || exit 91; "
+    "command -v readelf >/dev/null 2>&1 || "
+    "  { command -v dnf >/dev/null 2>&1 && dnf install -y -q binutils >/dev/null 2>&1; "
+    "    command -v apt-get >/dev/null 2>&1 && apt-get install -y -qq binutils >/dev/null 2>&1; }; "
     "python -c 'import PyInstaller as P;print(\"PYI=\"+P.__version__)'; "
 )
 
@@ -96,18 +116,44 @@ def main() -> int:
     if "--only" in sys.argv:
         only = set(sys.argv[sys.argv.index("--only") + 1].split(","))
 
+    merge = "--merge" in sys.argv
+    prev = {}
+    if merge:
+        pth = ROOT / "raw" / "d7_py_real_floor.json"
+        if pth.exists():
+            import json as _json
+            old = _json.loads(pth.read_text(encoding="utf-8"))
+            prev = {r["base_id"]: r for r in old.get("records", [])}
+            print(f"merge 模式：已有 {len(prev)} 个基座的记录\n", flush=True)
+
     out = {"collected_at": utcnow(),
            "why": "onefile 形态的静态符号扫描只能看到外层 bootloader；本组用 --onedir "
-                  "重建并扫描 dist 下每一个 ELF，取全局最大值作为真实 ABI 地板。",
+                  "重建并扫描 dist 下每一个 ELF，逐 ELF 只解析 .gnu.version_r（版本需求），"
+                  "取全局最大值作为真实 ABI 地板。",
            "records": []}
 
     for spec in CONFIG["bases"]:
         bid, image = spec["id"], spec["image"]
         if only and bid not in only:
+            # merge 模式下必须把未选中的基座原样带过去，否则针对单个基座的补跑
+            # 会把其余基座整体抹掉（D2 上真实发生过，见 audit 第 11 条）。
+            if merge and bid in prev:
+                out["records"].append(prev[bid])
             continue
         prep = f"cnstudy-prep/{bid}:latest"
-        use = prep if sh(f"docker image inspect {prep}",
-                         timeout=60)["exit_code"] == 0 else image
+        # 重试三次：docker 的瞬时故障会让 inspect 失败，从而静默回退到没装工具链的
+        # 原始镜像，表现为「解释器候选 0 个」——看起来像基座没有 Python，实为基础设施抖动。
+        found = False
+        for attempt in range(5):
+            if sh(f"docker image inspect {prep}", timeout=60)["exit_code"] == 0:
+                found = True
+                break
+            # 退避重试：无延迟的连续重试会全部落在同一个故障窗口里，等于没重试。
+            # 本仓库已三次被 docker 的瞬时故障污染数据（audit 第 10 条与本条）。
+            time.sleep(5 * (attempt + 1))
+        use = prep if found else image
+        if not found:
+            print(f"    警告：未找到 prep 镜像 {prep}，回退到 {image}", flush=True)
         print(f"\n=== {bid}  ({use})", flush=True)
 
         # 找一个可用解释器：优先 Py_ENABLE_SHARED=1 的
@@ -149,11 +195,13 @@ def main() -> int:
             for line in r["stdout"].splitlines():
                 t = line.strip()
                 if t.startswith("ELF|"):
-                    _, f, g, x = (t.split("|") + [""] * 4)[:4]
-                    v["elves"].append({"file": f, "glibc_max": g, "glibcxx_max": x})
+                    _, f, g, x, ab = (t.split("|") + [""] * 5)[:5]
+                    v["elves"].append({"file": f, "glibc_max": g, "glibcxx_max": x,
+                                       "cxxabi_max": ab})
                 elif t.startswith("DIST="):
                     v["dists"].append(t[5:])
                 elif t.startswith(("N_ELF=", "REAL_GLIBC_MAX=", "REAL_GLIBCXX_MAX=",
+                                   "REAL_CXXABI_MAX=",
                                    "PYVER=", "PYI=", "DEPVER=", "DLFAIL=")):
                     k, _, val = t.partition("=")
                     v[k.lower()] = val

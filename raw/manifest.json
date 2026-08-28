@@ -91,9 +91,59 @@
       "counts": {
         "bases": 7
       }
+    },
+    {
+      "file": "d7_py_real_floor.json",
+      "present": true,
+      "producer": "scripts/collect_d7_py_real_floor.py",
+      "command": "python3 scripts/collect_d7_py_real_floor.py",
+      "what": "用 --onedir 重建三类 PyInstaller 被试，逐 ELF 解析 .gnu.version_r 求真实 ABI 地板；同时记录 pip 为每个第三方依赖实际选中的分发件名（manylinux 标签）",
+      "collected_at": "2026-08-28T18:14:01Z",
+      "bytes": 229101,
+      "sha256": "2d11184e1985b438ed5bd841b7cd7da9219662e172927ac6136ba299cf5d9bdd",
+      "counts": {
+        "bases": 7,
+        "variants": 21
+      }
     }
   ],
-  "unlisted_files": [
-    "d7_py_real_floor.json"
-  ]
+  "snapshots": [
+    {
+      "file": "d1_images.json.pre_rocky8.bak",
+      "bytes": 46005,
+      "sha256": "bd45e0305c54f4b6e6a039a0f6e49c19f985b8514c99ca91c4c0e995c687ca85",
+      "why": "采集过程中的快照，供 verify.py 核对重跑未丢数据"
+    },
+    {
+      "file": "d2_builds.json.pass1.bak",
+      "bytes": 57521,
+      "sha256": "83b08aceb93d0aac7e6216f5a86aece745baef43cc1a201e0e03afe9b0f9ef71",
+      "why": "采集过程中的快照，供 verify.py 核对重跑未丢数据"
+    },
+    {
+      "file": "d2_builds.json.pass2.bak",
+      "bytes": 62024,
+      "sha256": "5e69b023e63d93dbaf2e25fbff9bc5deed4de432beeb0cd62f3d2422f2d87670",
+      "why": "采集过程中的快照，供 verify.py 核对重跑未丢数据"
+    },
+    {
+      "file": "d3_runmatrix.json.pre_u2404.bak",
+      "bytes": 439938,
+      "sha256": "0cfb2b6d698ba3a9820b1addc0d4d9554ac0d0888372f91f13ab743d36b77c0e",
+      "why": "采集过程中的快照，供 verify.py 核对重跑未丢数据"
+    },
+    {
+      "file": "d7_py_real_floor.json.grep_scan.bak",
+      "bytes": 199780,
+      "sha256": "cbfcaaefbd98ab9aac304206a143461da2a85b4d1d81655a270e230006ea744a",
+      "why": "采集过程中的快照，供 verify.py 核对重跑未丢数据"
+    },
+    {
+      "file": "d7_py_real_floor.json.partial.bak",
+      "bytes": 108654,
+      "sha256": "741f7ab939cc5726aed35bcbe6eb8b37c3c691559bfd59afae729861eb40cfcf",
+      "why": "采集过程中的快照，供 verify.py 核对重跑未丢数据"
+    }
+  ],
+  "unlisted_files": []
 }

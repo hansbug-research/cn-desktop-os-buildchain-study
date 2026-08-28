@@ -4,7 +4,7 @@
 
 ## 不可协商的四条
 
-1. **正文里的每个数字都必须来自 `derived/stats.json`。** 不许在 Markdown 里手写一个统计量。需要新数字就在 `scripts/analyze.py` 里算出来、落进 `stats.json`、在 `scripts/verify.py` 里加一条断言，然后才能写进正文。
+1. **正文里的每个数字都必须来自 `derived/stats.json`。** 不许在 Markdown 里手写一个统计量。需要新数字就在 `scripts/analyze.py` 里算出来、落进 `stats.json`、在 `scripts/verify.py` 里加一条断言，然后才能写进正文。**这条约定的执行程度以 `verify.py` 实际断言集为准**——它当前覆盖规模量、ABI 分档、每个目标的 glibc、ISO 字节数、三级规则的全部计数与方向、Python 真实地板、构建失败数、结构性检查（产物 SHA-256、合并不回退、图表被引用、断言自计数）。未被断言覆盖的数字仍需人工核对，不要把「verify 全绿」等同于「每个数字都被机器核过」。
 2. **`raw/` 只写不改。** 那里是容器执行与 HTTP 探测的原始输出，任何编辑都会让整条证据链失效。数据有问题就新增一个采集脚本并记录原因，不要修补旧文件。
 3. **失败必须留在数据里。** 构建失败、执行失败、探测被拒都是结论的一部分。`raw/` 与表格里必须能看到它们；只留成功记录等于伪造。
 4. **「官方」一词受限使用。** 只有能给出 registry 域名归属或厂商页面链接证据的镜像才能称官方，其余一律写「第三方转发」。判据落在 `config/images.json` 的 `official` 字段，且该字段的依据要写在 `report.md` 的对应小节。
@@ -21,10 +21,13 @@ python3 scripts/analyze.py && python3 scripts/plot.py && python3 scripts/verify.
 
 采集与分析严格分离。`collect_d*.py` 只负责把原始事实抓下来落盘，不做任何判断；`analyze.py` 只读 `raw/`、只写 `derived/`，不联网也不调用 docker。这条分界线的意义是：重跑分析不需要重跑实验，而重跑实验一定会产生新的 `raw/` 文件而不是覆盖旧的。
 
-- `collect_d1_images.py` 26 个镜像的 ABI 事实（glibc / libstdc++ / 符号上限 / 包格式 / digest）
-- `collect_d2_builds.py` 在 6 个基座上编 7 类被试产物，并解出每个产物自身的符号需求
+- `collect_d1_images.py` 27 个镜像的 ABI 事实（glibc / libstdc++ / 符号上限 / 包格式 / digest）
+- `collect_d2_builds.py` 在 7 个基座上编 7 类被试产物，并解出每个产物自身的符号需求
 - `collect_d3_runmatrix.py` 主实验：每个产物 × 每个目标镜像实跑，逐格记录
 - `collect_d4_availability.py` 厂商 registry / 软件源 / ISO 三类端点的可获得性审计
+- `collect_d5_desktop_baselines.py` 从厂商公开桌面源直接读出的桌面版 ABI 基线
+- `collect_d6_pyinstaller_feasibility.py` 逐基座逐解释器的 `Py_ENABLE_SHARED` 与 smoke 构建
+- `collect_d7_py_real_floor.py` `--onedir` 重建后逐 ELF 解析 `.gnu.version_r` 求真实地板
 
 `--merge` 开关只用于在已有 `raw/d2_builds.json` 上补跑某几类语言，合并时保留其余语言的原记录。用了它就要在提交说明里写清补跑了哪几类。
 

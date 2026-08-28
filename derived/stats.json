@@ -2347,12 +2347,12 @@
   "rule_mismatches": {
     "A": 96,
     "B": 87,
-    "C": 36
+    "C": 0
   },
   "n_rule_a_mismatches": 96,
   "n_rule_b_mismatches": 87,
-  "n_rule_c_mismatches": 36,
-  "rule_c_holds": false,
+  "n_rule_c_mismatches": 0,
+  "rule_c_holds": true,
   "rule_direction": {
     "A": {
       "false_pass": 96,
@@ -2364,11 +2364,11 @@
     },
     "C": {
       "false_pass": 0,
-      "false_fail": 36
+      "false_fail": 0
     }
   },
   "n_rule_c_false_pass": 0,
-  "n_rule_c_false_fail": 36,
+  "n_rule_c_false_fail": 0,
   "rule_c_zero_false_pass": true,
   "_per_tgt": {
     "kylin_srv_v10sp1": {
@@ -2603,10 +2603,293 @@
   "openkylin30_public_libc6": "2.43-ok2",
   "openkylin30_build_libc6": "2.43-ok2",
   "openkylin30_archives_converged": true,
+  "d7_collected_at": "2026-08-28T18:14:01Z",
+  "_py_floor": {
+    "ml2014": {
+      "interpreter": "python3.11",
+      "py": {
+        "glibc": "",
+        "glibcxx": "",
+        "n_elf": null,
+        "exit": 92,
+        "stage": "BUILD_FAIL"
+      },
+      "shared": "0",
+      "n_interpreters": 3,
+      "n_shared": 0,
+      "py_native": {
+        "glibc": "",
+        "glibcxx": "",
+        "n_elf": null,
+        "exit": 92,
+        "stage": "BUILD_FAIL"
+      },
+      "py_wheels": {
+        "glibc": "",
+        "glibcxx": "",
+        "n_elf": null,
+        "exit": 92,
+        "stage": "BUILD_FAIL"
+      }
+    },
+    "ml_2_28": {
+      "interpreter": "python3",
+      "py": {
+        "glibc": "GLIBC_2.28",
+        "glibcxx": "none",
+        "n_elf": "45",
+        "exit": 0,
+        "stage": null
+      },
+      "shared": "1",
+      "n_interpreters": 4,
+      "n_shared": 1,
+      "py_native": {
+        "glibc": "",
+        "glibcxx": "",
+        "n_elf": null,
+        "exit": 93,
+        "stage": "EXT_FAIL"
+      },
+      "py_wheels": {
+        "glibc": "GLIBC_2.28",
+        "glibcxx": "GLIBCXX_3.4.21",
+        "n_elf": "94",
+        "exit": 0,
+        "stage": null
+      }
+    },
+    "rocky8": {
+      "interpreter": "python3.11",
+      "py": {
+        "glibc": "GLIBC_2.28",
+        "glibcxx": "none",
+        "n_elf": "46",
+        "exit": 0,
+        "stage": null
+      },
+      "shared": "1",
+      "n_interpreters": 2,
+      "n_shared": 2,
+      "py_native": {
+        "glibc": "GLIBC_2.28",
+        "glibcxx": "GLIBCXX_3.4.21",
+        "n_elf": "48",
+        "exit": 0,
+        "stage": null
+      },
+      "py_wheels": {
+        "glibc": "GLIBC_2.28",
+        "glibcxx": "GLIBCXX_3.4.21",
+        "n_elf": "97",
+        "exit": 0,
+        "stage": null
+      }
+    },
+    "ubuntu1804": {
+      "interpreter": "python3",
+      "py": {
+        "glibc": "GLIBC_2.25",
+        "glibcxx": "none",
+        "n_elf": "28",
+        "exit": 0,
+        "stage": null
+      },
+      "shared": "1",
+      "n_interpreters": 1,
+      "n_shared": 1,
+      "py_native": {
+        "glibc": "GLIBC_2.25",
+        "glibcxx": "GLIBCXX_3.4.21",
+        "n_elf": "31",
+        "exit": 0,
+        "stage": null
+      },
+      "py_wheels": {
+        "glibc": "",
+        "glibcxx": "",
+        "n_elf": null,
+        "exit": 92,
+        "stage": "BUILD_FAIL"
+      }
+    },
+    "ubuntu2004": {
+      "interpreter": "python3",
+      "py": {
+        "glibc": "GLIBC_2.29",
+        "glibcxx": "none",
+        "n_elf": "23",
+        "exit": 0,
+        "stage": null
+      },
+      "shared": "1",
+      "n_interpreters": 1,
+      "n_shared": 1,
+      "py_native": {
+        "glibc": "GLIBC_2.29",
+        "glibcxx": "GLIBCXX_3.4.21",
+        "n_elf": "24",
+        "exit": 0,
+        "stage": null
+      },
+      "py_wheels": {
+        "glibc": "GLIBC_2.29",
+        "glibcxx": "none",
+        "n_elf": "74",
+        "exit": 0,
+        "stage": null
+      }
+    },
+    "ubuntu2204": {
+      "interpreter": "python3",
+      "py": {
+        "glibc": "GLIBC_2.35",
+        "glibcxx": "none",
+        "n_elf": "27",
+        "exit": 0,
+        "stage": null
+      },
+      "shared": "1",
+      "n_interpreters": 1,
+      "n_shared": 1,
+      "py_native": {
+        "glibc": "GLIBC_2.35",
+        "glibcxx": "GLIBCXX_3.4.29",
+        "n_elf": "28",
+        "exit": 0,
+        "stage": null
+      },
+      "py_wheels": {
+        "glibc": "GLIBC_2.35",
+        "glibcxx": "none",
+        "n_elf": "75",
+        "exit": 0,
+        "stage": null
+      }
+    },
+    "ubuntu2404": {
+      "interpreter": "python3.12",
+      "py": {
+        "glibc": "GLIBC_2.38",
+        "glibcxx": "none",
+        "n_elf": "25",
+        "exit": 0,
+        "stage": null
+      },
+      "shared": "1",
+      "n_interpreters": 2,
+      "n_shared": 2,
+      "py_native": {
+        "glibc": "GLIBC_2.38",
+        "glibcxx": "GLIBCXX_3.4.29",
+        "n_elf": "26",
+        "exit": 0,
+        "stage": null
+      },
+      "py_wheels": {
+        "glibc": "GLIBC_2.38",
+        "glibcxx": "GLIBCXX_3.4.21",
+        "n_elf": "69",
+        "exit": 0,
+        "stage": null
+      }
+    }
+  },
+  "py_vs_pywheels_floor": [
+    {
+      "base": "ml_2_28",
+      "py": "GLIBC_2.28",
+      "py_wheels": "GLIBC_2.28",
+      "same": true
+    },
+    {
+      "base": "rocky8",
+      "py": "GLIBC_2.28",
+      "py_wheels": "GLIBC_2.28",
+      "same": true
+    },
+    {
+      "base": "ubuntu2004",
+      "py": "GLIBC_2.29",
+      "py_wheels": "GLIBC_2.29",
+      "same": true
+    },
+    {
+      "base": "ubuntu2204",
+      "py": "GLIBC_2.35",
+      "py_wheels": "GLIBC_2.35",
+      "same": true
+    },
+    {
+      "base": "ubuntu2404",
+      "py": "GLIBC_2.38",
+      "py_wheels": "GLIBC_2.38",
+      "same": true
+    }
+  ],
+  "n_bases_where_wheels_raise_floor": 0,
+  "_pyinstaller": {
+    "ml2014": {
+      "n_interpreters": 10,
+      "n_shared": 0,
+      "has_shared": false,
+      "smoke_usable": false,
+      "smoke_interpreter": "/opt/python/cp310-cp310/bin/python3",
+      "pyinstaller_version": "6.22.2"
+    },
+    "ml_2_28": {
+      "n_interpreters": 12,
+      "n_shared": 2,
+      "has_shared": true,
+      "smoke_usable": true,
+      "smoke_interpreter": "/usr/bin/python3.12",
+      "pyinstaller_version": "6.22.2"
+    },
+    "rocky8": {
+      "n_interpreters": 2,
+      "n_shared": 2,
+      "has_shared": true,
+      "smoke_usable": true,
+      "smoke_interpreter": "/usr/bin/python3.11",
+      "pyinstaller_version": "6.22.2"
+    },
+    "ubuntu1804": {
+      "n_interpreters": 1,
+      "n_shared": 1,
+      "has_shared": true,
+      "smoke_usable": true,
+      "smoke_interpreter": "/usr/bin/python3",
+      "pyinstaller_version": "4.10"
+    },
+    "ubuntu2004": {
+      "n_interpreters": 1,
+      "n_shared": 1,
+      "has_shared": true,
+      "smoke_usable": true,
+      "smoke_interpreter": "/usr/bin/python3",
+      "pyinstaller_version": "6.22.2"
+    },
+    "ubuntu2204": {
+      "n_interpreters": 2,
+      "n_shared": 2,
+      "has_shared": true,
+      "smoke_usable": true,
+      "smoke_interpreter": "/usr/bin/python3.10",
+      "pyinstaller_version": "6.22.2"
+    },
+    "ubuntu2404": {
+      "n_interpreters": 2,
+      "n_shared": 2,
+      "has_shared": true,
+      "smoke_usable": true,
+      "smoke_interpreter": "/usr/bin/python3.12",
+      "pyinstaller_version": "6.22.2"
+    }
+  },
   "caveats": [
     "两个自称同版本（UOS Server 20 1070）的第三方镜像 libstdc++ soname 不一致：cnxc=libstdc++.so.6.0.25 vs macrosan=libstdc++.so.6.0.24；说明非官方镜像的版本标签不足以确定 ABI，必须逐镜像实测。",
     "「产物 GLIBC 需求 ≤ 目标 glibc ⇔ 可运行」这条规则有 96 个反例，逐条见 derived/tables/t06_glibc_prediction_mismatches.csv。反例通常来自 libstdc++ 或其他共享库，而非 glibc 本身。",
-    "规则 C 的 36 个反例全部是保守方向（预测跑不了、实际能跑），漏报为 0。原因是 PyInstaller 会把 libstdc++.so.6 等运行库一并打进 payload，payload 内某个 .so 的高 GLIBCXX 需求由 bundle 自带的运行库满足，不需要目标系统提供。因此对自解压 bundle，「payload 最大需求 ≤ 目标提供」是充分不必要条件。"
+    "在全部 5 个可比基座上，带第三方 binary wheel 的产物真实地板与纯标准库产物**完全相同**——本实验从未观测到「依赖抬高交付面地板」这一效应。原因是 pip 总是选当前解释器与 glibc 能装的最高标签，被选中的 wheel 标签必然不高于基座 glibc。要观测该效应需要 wheel 标签高于基座 glibc 的构型，不在被试内。"
   ],
   "n_caveats": 3
 }

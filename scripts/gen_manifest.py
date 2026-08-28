@@ -62,6 +62,15 @@ PROVENANCE = {
                              "accessible": sum(1 for s in d.get("sources", [])
                                                if s.get("accessible"))},
     },
+    "d7_py_real_floor.json": {
+        "producer": "scripts/collect_d7_py_real_floor.py",
+        "command": "python3 scripts/collect_d7_py_real_floor.py",
+        "what": "用 --onedir 重建三类 PyInstaller 被试，逐 ELF 解析 .gnu.version_r 求真实 "
+                "ABI 地板；同时记录 pip 为每个第三方依赖实际选中的分发件名（manylinux 标签）",
+        "counts": lambda d: {"bases": len(d.get("records", [])),
+                             "variants": sum(len(r.get("variants", {}))
+                                             for r in d.get("records", []))},
+    },
     "d6_pyinstaller_feasibility.json": {
         "producer": "scripts/collect_d6_pyinstaller_feasibility.py",
         "command": "python3 scripts/collect_d6_pyinstaller_feasibility.py",
@@ -108,6 +117,14 @@ def main() -> int:
     extra = sorted(p.name for p in RAW.glob("*.json")
                    if p.name not in PROVENANCE and p.name != "manifest.json")
 
+    # 快照（*.bak）不是一手数据，但 verify.py 会读它们来核对「合并式重跑没有降低
+    # 成功数」，因此同样需要校验记录，否则那条断言的输入本身不可审计。
+    snapshots = []
+    for b in sorted(RAW.glob("*.bak")):
+        snapshots.append({"file": b.name, "bytes": b.stat().st_size,
+                          "sha256": sha256(b),
+                          "why": "采集过程中的快照，供 verify.py 核对重跑未丢数据"})
+
     out = {
         "note": "本文件由 scripts/gen_manifest.py 生成，勿手工编辑。"
                 "raw/ 下的文件只写不改：采集脚本重跑会产生新的内容，"
@@ -119,6 +136,7 @@ def main() -> int:
             "network": "出口在境外，经本地代理访问国际站点；中国大陆站点直连",
         },
         "files": entries,
+        "snapshots": snapshots,
         "unlisted_files": extra,
     }
     (RAW / "manifest.json").write_text(

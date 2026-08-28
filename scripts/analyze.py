@@ -507,6 +507,70 @@ def main() -> int:
             S["openkylin30_archives_converged"] = (
                 pub.get("libc6") == bld.get("libc6") != "")
 
+    # ---------------- D7：Python 真实地板，必须进 stats（此前整章绕过 derived 层）---------
+    d7 = load("d7_py_real_floor.json")
+    if d7:
+        S["d7_collected_at"] = d7["collected_at"]
+        rows = []
+        floors: dict[str, dict] = {}
+        for rec in d7["records"]:
+            bid = rec["base_id"]
+            ch = rec.get("chosen_interpreter") or {}
+            floors[bid] = {"interpreter": ch.get("path"), "py": ch.get("version"),
+                           "shared": ch.get("shared"),
+                           "n_interpreters": len(rec.get("interpreter_candidates", [])),
+                           "n_shared": sum(1 for c in rec.get("interpreter_candidates", [])
+                                           if c.get("shared") == "1")}
+            for vname, v in rec.get("variants", {}).items():
+                g = v.get("real_glibc_max") or ""
+                x = v.get("real_glibcxx_max") or ""
+                floors[bid][vname] = {"glibc": g, "glibcxx": x,
+                                      "n_elf": v.get("n_elf"),
+                                      "exit": v.get("exit_code"),
+                                      "stage": v.get("failure_stage")}
+                rows.append([bid, vname, v.get("exit_code"), v.get("failure_stage", ""),
+                             v.get("n_elf", ""), g, x,
+                             ";".join(v.get("dists", []))])
+        write_csv("t15_py_real_floor.csv",
+                  ["base_id", "variant", "exit_code", "failure_stage", "n_elf",
+                   "real_glibc_max", "real_glibcxx_max", "resolved_distributions"], rows)
+        S["_py_floor"] = floors
+        # 关键对照：纯标准库与带第三方 wheel 的地板是否相同
+        same = []
+        for bid, f in floors.items():
+            a_ = (f.get("py") or {}).get("glibc") if isinstance(f.get("py"), dict) else None
+            b_ = (f.get("py_wheels") or {}).get("glibc") if isinstance(f.get("py_wheels"), dict) else None
+            if a_ and b_:
+                same.append((bid, a_, b_, a_ == b_))
+        S["py_vs_pywheels_floor"] = [{"base": b, "py": p_, "py_wheels": w, "same": s_}
+                                     for b, p_, w, s_ in same]
+        S["n_bases_where_wheels_raise_floor"] = sum(1 for *_, s_ in same if not s_)
+        if same and S["n_bases_where_wheels_raise_floor"] == 0:
+            caveats.append(
+                "在全部 " + str(len(same)) + " 个可比基座上，带第三方 binary wheel 的产物真实地板"
+                "与纯标准库产物**完全相同**——本实验从未观测到「依赖抬高交付面地板」这一效应。"
+                "原因是 pip 总是选当前解释器与 glibc 能装的最高标签，被选中的 wheel 标签必然"
+                "不高于基座 glibc。要观测该效应需要 wheel 标签高于基座 glibc 的构型，不在被试内。")
+        # manylinux 解释器统计（正文曾误写为 3 个）
+        d6 = load("d6_pyinstaller_feasibility.json")
+        if d6:
+            S["_pyinstaller"] = {r["base_id"]: {
+                "n_interpreters": r.get("n_interpreters"),
+                "n_shared": r.get("n_shared_interpreters"),
+                "has_shared": r.get("has_shared_python"),
+                "smoke_usable": (r.get("smoke") or {}).get("pyinstaller_usable"),
+                "smoke_interpreter": (r.get("smoke") or {}).get("interpreter"),
+                "pyinstaller_version": (r.get("smoke") or {}).get("pyinstaller_version"),
+            } for r in d6["bases"]}
+            rows = [[k, v["n_interpreters"], v["n_shared"], v["has_shared"],
+                     v["smoke_usable"], v["smoke_interpreter"] or "",
+                     v["pyinstaller_version"] or ""]
+                    for k, v in S["_pyinstaller"].items()]
+            write_csv("t16_pyinstaller_feasibility.csv",
+                      ["base_id", "n_interpreters", "n_shared_interpreters",
+                       "has_shared_python", "smoke_usable", "smoke_interpreter",
+                       "pyinstaller_version"], rows)
+
     S["caveats"] = caveats
     S["n_caveats"] = len(caveats)
 

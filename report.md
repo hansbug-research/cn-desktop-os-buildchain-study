@@ -61,7 +61,7 @@
 
 | glibc | 目标镜像 |
 |---|---|
-| **2.28** | 麒麟服务器 V10 SP1 / SP2 / SP3 / SP3-2403、UOS Server 20（三个来源）、openEuler 20.03、Anolis 8.8 |
+| **2.28** | 麒麟服务器 V10 SP1 / SP2 / SP3 / SP3-2403、UOS Server 20（两个来源、三个镜像）、openEuler 20.03、Anolis 8.8 |
 | **2.34** | openEuler 22.03 |
 | **2.38** | 麒麟服务器 V11 2503（minimal 与 micro）、openKylin 2.0 SP2、deepin 25 与 23、openEuler 24.03 与 25.09、Anolis 23.4、OpenCloudOS 9.6 |
 | **2.43** | openKylin 3.0 |
@@ -76,7 +76,7 @@
 
 一个次版本号的差距对应 `GLIBCXX_3.4.25` 与 `GLIBCXX_3.4.24` 的可用性差异，足以让某些 C++ 产物在其中一个上跑通、另一个上失败。**结论：第三方转发镜像的 tag 不构成 ABI 承诺，必须逐镜像实测。** 如果只取其中一个来源，这个问题不会暴露——这也是把两者同时纳入的理由。
 
-统信官方的 `registry.uniontech.com` 在本机探测不可达（网络位置所致，非策略拒绝），因此 UOS 一侧只能用第三方镜像作可复现替身，其官方性在 `config/images.json` 里明确标注为 `official: false`。
+统信官方的 `registry.uniontech.com` 对 `/v2/` 匿名 ping 返回 **HTTP 401**（`curl` 退出码 0，拿到完整的 `UNAUTHORIZED` 响应体），属标准 registry 的匿名拒绝，与 `cr.kylinos.cn`、`cr.loongnix.cn` 同类；真正不可达的是 `uoscr.chinauos.com`（三条探测均 `http_code=000`、`curl_exit=28`，属本机网络位置所致）。因此 UOS 一侧只能用第三方镜像作可复现替身，其官方性在 `config/images.json` 里明确标注为 `official: false`。
 
 ## 4. 桌面侧：从厂商源直接读出的基线
 
@@ -161,13 +161,13 @@ registry 与软件源的逐条探测结果见 [`derived/tables/t09_registry_prob
 
 7 个基座 × 7 类被试共 **49** 次构建尝试（`n_builds_attempted` = 49），成功 **41** 个（`n_builds_ok` = 41）。逐条见 [`derived/tables/t02_build_matrix.csv`](derived/tables/t02_build_matrix.csv)，各基座的编译器版本见 [`derived/tables/t03_base_toolchains.csv`](derived/tables/t03_base_toolchains.csv)。
 
-10 次失败全部集中在两处，且两处的性质完全不同——把它们分开是本节的主要工作。
+**8** 次失败（`n_builds_failed` = 8）集中在两处，且两处的性质完全不同——把它们分开是本节的主要工作：`manylinux2014` 与 `manylinux_2_28` 上三类 PyInstaller 被试各失败一次（共 6 次，机制见 §8.2），以及 `ubuntu1804` 的 `cxx_fs` 与 `py_wheels` 各一次。
 
 ### 6.1 C++17 的 `std::filesystem`：链接配置，不是基座能力
 
 首轮采集里 `rocky8`（gcc 8.5）与 `ubuntu1804`（gcc 7.5）的 `cxx_fs` 构建失败。原因不是这两个基座不支持 C++17，而是 **gcc 7 与 gcc 8 把 `std::filesystem` 放在独立的 `libstdc++fs.a` 里，必须显式 `-lstdc++fs`**。若不区分这两种情形，报告会把「缺一个链接参数」写成「基座不支持 C++17」。
 
-因此 `cxx_fs` 改为两次尝试：先按现代 gcc 的写法直接编，失败再补 `-lstdc++fs`，实际走了哪条路径记录在 `link_variant` 字段。结果是 `rocky8` 走 `needs_lstdcxxfs` 并成功，`ubuntu1804` 即使补了链接参数仍然失败（gcc 7.5 的 `std::filesystem` 实现不完整）。
+因此 `cxx_fs` 改为两次尝试：先按现代 gcc 的写法直接编，失败再补 `-lstdc++fs`，实际走了哪条路径记录在 `link_variant` 字段。结果是 `rocky8` 走 `needs_lstdcxxfs` 并成功，`ubuntu1804` 即使补了链接参数仍然失败，但原因不是「实现不完整」——stderr 是 `fatal error: filesystem: No such file or directory`，gcc 7 里该头文件在 `<experimental/filesystem>`，是**头文件位置**问题。把它写成「不支持 C++17」与本小节反对的那类误写同源。
 
 ### 6.2 产物的 ABI 需求完全由基座决定
 
@@ -177,17 +177,31 @@ registry 与软件源的逐条探测结果见 [`derived/tables/t09_registry_prob
 |---|---|---|---|---|---|
 | `ml2014` | 10.2.1 | `GLIBC_2.2.5` | `GLIBC_2.2.5` | `GLIBC_2.14` / `GLIBCXX_3.4.11` | `GLIBC_2.16` |
 | `ml_2_28` | 14.2.1 | `GLIBC_2.2.5` | `GLIBC_2.14` / `GLIBCXX_3.4.21` | `GLIBC_2.17` / `GLIBCXX_3.4.21` | `GLIBC_2.28` |
-| `rocky8` | 8.5.0 | `GLIBC_2.2.5` | `GLIBC_2.14` / `GLIBCXX_3.4.21` | `GLIBCXX_3.4.21` | `GLIBC_2.28` |
+| `rocky8` | 8.5.0 | `GLIBC_2.2.5` | `GLIBC_2.14` / `GLIBCXX_3.4.21` | `GLIBC_2.14` / `GLIBCXX_3.4.21`（需 `-lstdc++fs`） | `GLIBC_2.28` |
 | `ubuntu1804` | 7.5.0 | `GLIBC_2.4` | `GLIBC_2.14` / `GLIBCXX_3.4.21` | 构建失败 | `GLIBC_2.18` |
 | `ubuntu2004` | 9.4.0 | `GLIBC_2.4` | `GLIBC_2.14` / `GLIBCXX_3.4.21` | `GLIBC_2.14` / **`GLIBCXX_3.4.26`** | **`GLIBC_2.30`** |
-| `ubuntu2204` | 11.x | **`GLIBC_2.34`** | **`GLIBC_2.34`** | **`GLIBC_2.34`** / **`GLIBCXX_3.4.26`** | **`GLIBC_2.34`** |
-| `ubuntu2404` | 13.x | **`GLIBC_2.34`** | **`GLIBC_2.34`** | **`GLIBC_2.34`** / **`GLIBCXX_3.4.26`** | **`GLIBC_2.34`** |
+| `ubuntu2204` | 11.4.0 | **`GLIBC_2.34`** | **`GLIBC_2.34`** / `GLIBCXX_3.4.21` | **`GLIBC_2.34`** / **`GLIBCXX_3.4.26`** | **`GLIBC_2.34`** |
+| `ubuntu2404` | 13.3.0 | **`GLIBC_2.34`** | **`GLIBC_2.34`** / `GLIBCXX_3.4.21` | **`GLIBC_2.34`** / **`GLIBCXX_3.4.26`** | **`GLIBC_2.34`** |
 
 两处值得单独指出：
 
-**`manylinux_2_28` 用 gcc 14.2.1 编 C++17，产物只要求 `GLIBCXX_3.4.21`；`ubuntu2004` 用 gcc 9.4 编同一份源码，却要求 `GLIBCXX_3.4.26`。** 这不是笔误——manylinux 的 gcc-toolset 把新版 libstdc++ 里那部分符号静态链进产物，只让老符号走动态链接。「新编译器必然抬高 ABI 地板」是错的，取决于工具链怎么组织。
+**`manylinux_2_28` 用 gcc 14.2.1 编 C++17，产物只要求 `GLIBCXX_3.4.21`；`ubuntu2004` 用 gcc 9.4 编同一份源码，却要求 `GLIBCXX_3.4.26`。** 机制是 gcc-toolset 的 `libstdc++.so` 其实是一个 linker script，把 `libstdc++_nonshared.a` 插在系统 `libstdc++.so.6` 之前，于是新版符号被静态链进产物，只有老符号走动态链接。
 
-**跨过 glibc 2.34 之后，四条构建链一起被抬到 `GLIBC_2.34`，与语言无关。** 连只用 `printf` 与 `dlopen` 的纯 C 被试也不例外：glibc 2.34 把 `libpthread` / `libdl` / `librt` 合并进 `libc.so.6`，相关符号随之重新打上 2.34 的版本标记。这就是 `ubuntu2204` 与 `ubuntu2404` 的产物在 2.28 档目标上全线失败的机制。
+这条对照要注意三点，否则容易被过度解读：
+
+1. **它是双因子的。** gcc 版本与工具链组织方式同时变了，本实验没有做单变量拆分。
+2. **该机制并非 manylinux 独有。** 任何 gcc 加 `-static-libstdc++ -static-libgcc` 都能达到同样效果（本实验未测，列为待补对照，见 §11）。
+3. **`rocky8` 那一格是另一条路径。** 它的 `link_variant` 是 `needs_lstdcxxfs`，走的是 gcc 8 的 `libstdc++fs.a`，与 nonshared 归档无关。表格把两者并列，但它们不是同一种「静态化」。
+
+因此「新编译器必然抬高 ABI 地板」这个说法是错的——但推荐 `manylinux_2_28` 的**首要理由是它 glibc 2.28 的地板**（对比 `ubuntu2404` 的 2.39），GLIBCXX 上的优势是附带的、且可用一个编译参数在别处复现。另需注意 nonshared 静态化会把同一份 type_info 与异常表复制进每个 DSO，跨 DSO 抛异常或 `dynamic_cast` 有已知风险。
+
+**跨过 glibc 2.34 之后，C / C++ / Rust 三条原生链的产物一起被抬到 `GLIBC_2.34`，与用了哪些 API 无关**（Python 链不适用，见本节末）。
+
+机制不是常被引用的那个「libpthread/libdl/librt 合并」，而是 **`__libc_start_main` 的重版本化**：glibc 2.34 起该函数的 init 参数恒为 NULL（`__libc_csu_init` / `__libc_csu_fini` 被移除，初始化折进 libc 内部），符号因此升为 `__libc_start_main@@GLIBC_2.34`，`@GLIBC_2.2.5` 退为 compat。它由 `Scrt1.o` 引用，**任何**在 glibc ≥ 2.34 上链接的可执行文件都会带上。
+
+判别证据是 `cxx_cons`——它只用 `std::vector` / `std::sort` / `printf`，不碰 pthread、dl、rt 中的任何一个，其唯一的 2.34 符号仍是 `__libc_start_main@GLIBC_2.34`；而 `c` 被试因为用了 `dlopen`，才额外带上 `dlopen@GLIBC_2.34`。合并确实发生了（Rust 被试可见 `pthread_key_create@GLIBC_2.34`，且 `NEEDED` 从旧基座的 `libpthread.so.0` 变为纯 `libc.so.6`），但它只影响真正用到那些 API 的产物，**不是这条规律的主因**。
+
+这就是 `ubuntu2204` 与 `ubuntu2404` 的原生产物在 2.28 档目标上全线失败的机制。Python 产物走的是另一条路径：它们的外层 bootloader 恒为 `GLIBC_2.14`，失败源于 payload 内的发行版库（见 §8.1），与 `__libc_start_main` 无关。
 
 图 `fig02_artifact_abi_by_base.png` 把这两点画在一起。
 
@@ -199,7 +213,9 @@ registry 与软件源的逐条探测结果见 [`derived/tables/t09_registry_prob
 
 177 次失败（`n_matrix_fail` = 177）的机制分布极其集中：`fail_glibc` **150** 次、`fail_libstdcxx` **27** 次，`fail_interp`、`fail_shared_lib`、`fail_other` **各 0 次**。分布图见 `fig05_failure_reasons.png`，比例见 [`derived/tables/t07_verdict_distribution.csv`](derived/tables/t07_verdict_distribution.csv)。
 
-这个结果本身是有信息量的：在「自包含产物 + 国产目标系统」这个场景里，**动态链接器找不到解释器、共享库整体缺失这类问题一次都没有发生**，全部失败都收敛到符号版本这一个维度。这支持了本报告只围绕符号版本展开的设计。
+需要克制地解读这个结果。`fail_interp` 与 `fail_shared_lib` 为 0 **在很大程度上是被试设计的必然结果**，而不是一项发现：全部被试同架构、同 glibc 家族，依赖集合限于 libc / libm / libstdc++ / libgcc_s / libz / libdl，本来就不可能出现解释器缺失或整库缺失。用这个 0 去论证「符号版本是唯一维度」是循环论证。
+
+它能支持的较弱结论是：**在本报告界定的那类交付物上，符号版本足以解释全部失败**，因此把预检简化为符号版本比较是可行的。跨架构、musl 目标、依赖系统 Qt/GTK 的产物都不在此列。
 
 ### 7.2 基座越老，交付面越大
 
@@ -221,9 +237,15 @@ registry 与软件源的逐条探测结果见 [`derived/tables/t09_registry_prob
 
 ### 7.3 老系统才是约束方
 
-从目标一侧看（[`derived/tables/t08_target_acceptance.csv`](derived/tables/t08_target_acceptance.csv)、`fig06_target_acceptance.png`），接受度呈严格单调：glibc **2.28** 档的 9 个目标各只接受 22/41 个产物（**53.7%**），而 **2.38** 与 **2.43** 档的目标全部接受 41/41（**100%**）。
+从目标一侧看（[`derived/tables/t08_target_acceptance.csv`](derived/tables/t08_target_acceptance.csv)、`fig06_target_acceptance.png`），接受度随 glibc 单调不减：glibc **2.28** 档的 9 个目标各只接受 22/41 个产物（**53.7%**），**2.34** 档的 `openeuler_2203` 接受 35/41（**85.4%**），**2.38** 与 **2.43** 档的目标全部接受 41/41（**100%**）。注意 2.38 与 2.43 两档并列 100%，因此是弱单调而非严格单调。
 
-这意味着兼容性矩阵的规模可以大幅压缩：**只要产物能在 2.28 档的任意一个目标上跑通，它在全部 20 个目标上都能跑通。** 在本次 820 格数据里，这条推论没有反例。
+这意味着兼容性矩阵的规模可以压缩。但**压缩的判据不是「glibc 最低」，而是「在全部版本命名空间上同时取下界」**——这一点必须说清楚，否则会与 §3.1 自相矛盾。
+
+2.28 档内部的 GLIBCXX 并不齐平：麒麟 V10 四个镜像、`macrosan/uos:v20-1070`、`openeuler:20.03` 提供到 `GLIBCXX_3.4.24`，而 `cnxc/uos` 两个与 `anolis_88` 提供到 `3.4.25`。§3.1 已经指出这个差距「足以让某些 C++ 产物在其中一个上跑通、另一个上失败」。因此**「任取一个 2.28 档镜像作 gate」是不安全的**：一个恰好需要 `GLIBCXX_3.4.25` 的 C++ 产物会在 `anolis_88` 上通过、在麒麟 V10 上失败。本数据集没有暴露这一点，只是因为 C++ 被试的需求落在 3.4.21 与 3.4.26 两端，没有落在 3.4.24 与 3.4.25 之间。
+
+正确的 gate 是逐点下界 **`glibc 2.28 + GLIBCXX_3.4.24 + CXXABI_1.3.11`**，符合的有 6 个镜像（麒麟 V10 的四个、`macrosan/uos:v20-1070`、`openeuler:20.03-lts-sp4`）。在这个前提下，「在 gate 上跑通 ⇒ 在全部 20 个目标上跑通」在本次 41 个产物上没有反例。
+
+需要注意这条蕴含是在 **41 个产物**上检验的，不是 820 个独立观测——41 个产物只来自 7 个基座 × 7 种被试，独立的 ABI 剖面约 7 个。另外单调性有三个已知失效条件：目标集合在某个版本命名空间上不全序（本数据集已经出现）；新系统**移除**旧能力（`libcrypt.so.1` 消失、OpenSSL 1.1→3、Python 主版本切换，这类「新反而不兼容」在国产桌面上真实存在，而单调性假设「提供只增不减」）；以及基线 ISA 抬升（`-march=x86-64-v2/v3`），后者的失败表现是 SIGILL 而非符号错误，本实验的 `classify()` 会把它归入 `fail_other`。
 
 ## 8. Python 链专章：静态扫描会骗你
 
@@ -231,7 +253,9 @@ Python 交付物的 ABI 地板问题比 C/C++/Rust 复杂，因为它有三个�
 
 ### 8.1 onefile 的静态符号扫描无效
 
-D2 里三类 PyInstaller 产物无论在哪个基座上构建，扫描 onefile 得到的 `GLIBC_MAX` **恒为 `GLIBC_2.14`**。这个数字是错的——它只反映外层那个很小的 C bootloader，而真正决定能否运行的 `libpython3.x.so` 与各扩展模块都压缩在 payload 里，`grep .dynstr` 看不到。
+D2 里三类 PyInstaller 产物无论在哪个基座上构建，扫描 onefile 得到的 `GLIBC_MAX` **恒为 `GLIBC_2.14`**。这个数字是错的，而且它恒定的原因值得说清楚：**PyInstaller 的 bootloader 并不在各基座上现编，而是从 wheel 里原样解包出来的预编译二进制。** pip 解析到的是 `pyinstaller-6.22.2-py3-none-manylinux2014_x86_64.whl`，其中 `PyInstaller/bootloader/Linux-64bit-intel/run` 的符号集合恰好是 `GLIBC_2.2.5 / 2.3 / 2.3.4 / 2.4 / 2.7 / 2.14`——`GLIBC_2.14` 是 manylinux2014 的地板，不是 onefile 形态的内在属性。若用 `pip install --no-binary pyinstaller` 重编 bootloader，这个值会跟着基座走（本实验未测，列为待补对照）。
+
+真正决定能否运行的 `libpython3.x.so` 与各扩展模块都压缩在 payload 里，对外层做 `grep .dynstr` 看不到它们。
 
 D7 用 `--onedir` 重建同样的被试，扫描 dist 目录下**每一个 ELF** 取全局最大值，得到真实地板：
 
@@ -256,7 +280,7 @@ D7 用 `--onedir` 重建同样的被试，扫描 dist 目录下**每一个 ELF**
 
 D6 逐基座逐解释器测定 `Py_ENABLE_SHARED`，并用一次最小 onefile 构建做独立验证（`raw/d6_pyinstaller_feasibility.json`）。结论分三种情形：
 
-- **`manylinux2014`**：`/opt/python/*` 下 3 个解释器全部 `Py_ENABLE_SHARED=0`，全盘找不到 `libpython3*.so`，PyInstaller 无解。
+- **`manylinux2014`**：枚举到的 **10** 个解释器全部 `Py_ENABLE_SHARED=0`，全盘找不到 `libpython3*.so`，PyInstaller 无解。
 - **`manylinux_2_28`**：`/opt/python/*` 同样全部静态，**但底座 AlmaLinux 8 另有一个 `python3`（3.12）是 `Py_ENABLE_SHARED=1`**，用它 PyInstaller 可以工作，真实地板 `GLIBC_2.28`。
 - **其余基座**：系统 python 均为共享库构建，PyInstaller 可用。
 
@@ -266,7 +290,11 @@ D6 逐基座逐解释器测定 `Py_ENABLE_SHARED`，并用一次最小 onefile �
 
 ### 8.3 第三方 wheel 的 manylinux 标签决定交付面
 
-这是 Python 链最容易失控的一环：**产物的 ABI 地板既不由你的代码决定，也不完全由基座编译器决定，而由 pip 解析到的 wheel 的 manylinux 标签决定。** D7 记录了每个基座上 pip 实际选中的分发件名，`rocky8` 上是：
+这一节讲的是一个**机制假设**，而不是本实验观测到的效应——先把这一点说清楚。
+
+**本实验从未观测到「第三方依赖抬高交付面地板」。** D7 的数据显示，`py`（零第三方依赖）与 `py_wheels`（四个第三方 binary wheel）的真实地板在每一个可比基座上都是同一个数。原因是结构性的：pip 总是挑当前解释器与 glibc **能装的最高标签**，被选中的 wheel 标签因此必然不高于基座 glibc，永远不会成为约束。要让这个效应显现，需要一个 wheel 标签**高于**基座 glibc 的构型（例如在 glibc 2.17 的基座上强装只发 `manylinux_2_28` 的包），而这个构型不在被试内。
+
+在此前提下，机制本身仍然值得交代：**产物的 ABI 地板既不由你的代码决定，也不完全由基座编译器决定，而由 pip 解析到的 wheel 的 manylinux 标签共同决定。** D7 记录了每个基座上 pip 实际选中的分发件名，`rocky8` 上是：
 
 ```
 cryptography-50.0.1-cp311-abi3-manylinux_2_28_x86_64.whl
@@ -276,9 +304,13 @@ pydantic_core-2.48.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
 pydantic-2.13.5-py3-none-any.whl
 ```
 
-`cryptography` 只提供 `manylinux_2_28`，`numpy` 最低到 `manylinux_2_27`，`lxml` 最低 `manylinux_2_26`，而 Rust 编译的 `pydantic_core` 反而给到 `manylinux_2_17`。**整个依赖闭包的地板由其中最高的那个决定——本例是 `cryptography` 的 2.28。**
+在这个基座上 pip 为 `cryptography` 选中的是 `manylinux_2_28` 版本，`numpy` 是 `manylinux_2_27`，`lxml` 是 `manylinux_2_26`，而 Rust 编译的 `pydantic_core` 给到 `manylinux_2_17`。**依赖闭包的地板由其中最高的那个决定——本例是 `cryptography` 的 2.28。**
 
-这解释了两件事：一是 `py_wheels` 在 `rocky8` 上的真实地板恰好是 `GLIBC_2.28`，与 `cryptography` 的标签一致；二是 `ubuntu1804`（glibc 2.27）的 `py_wheels` 构建失败——没有依赖提供足够低的标签，pip 退化为源码构建而该基座缺少相应的构建依赖。
+必须强调这是**单基座的标签快照，不是对这些包的全称判断**：同一份 D7 数据里，`ubuntu2204` 与 `ubuntu2404` 上 pip 为 `cryptography` 选中的是 `manylinux_2_34` 版本。pip 的选择随基座变化，因此「某包只发某标签」这种说法在本实验里没有依据。
+
+还要注意本例的两个解释在这一格上**不可分辨**：`rocky8` 基座本身就是 glibc 2.28，同基座的纯标准库 `py` 地板也是 2.28。「地板由 cryptography 的标签决定」与「地板由基座决定」给出同一个数字，本实验没有能区分二者的设计。
+
+这解释了两件事：一是 `py_wheels` 在 `rocky8` 上的真实地板恰好是 `GLIBC_2.28`，与 `cryptography` 的标签一致；至于 `ubuntu1804` 的 `py_wheels` 构建失败，**它不是 ABI 或标签问题**：D7 记录显示四个依赖全部解析到了 binary wheel（`cryptography-40.0.2` / `lxml-5.4.0` / `pydantic-1.9.2` 均为 `manylinux_2_17`，`numpy-1.19.5` 为 `manylinux2010`），没有任何 sdist。真实原因是被试配方缺陷——Python 3.6 上 pip 只能装到 pydantic **1.9.2**，而 pydantic 1.x 根本没有 `pydantic_core` 子包，配方里却硬编码了 `--collect-all pydantic_core`，于是 PyInstaller 4.10 的 hook 报 `ImportError`。这与 `audit/` 里第 6、7、10 条属于同一类失效（配方/工具链故障与基座能力在结果表里同形），已补记为第 13 条。
 
 工程含义：**你的 Python 交付面会在一次 `pip install` 之后静默收窄，而代码和基座都没有变。** 依赖升级前应当先看它还发不发你需要的那个 manylinux 标签。
 
@@ -296,13 +328,19 @@ pydantic-2.13.5-py3-none-any.whl
 |---|---|---|---|---|
 | **A** | 产物 `GLIBC` 需求 ≤ 目标 glibc（扫描外层文件） | **96** | **96** | 0 |
 | **B** | A 再加上 `GLIBCXX` 需求 ≤ 目标 `GLIBCXX` | **87** | **87** | 0 |
-| **C** | B 再加上：自解压形态改用 payload 内全部 ELF 的最大需求 | **36** | **0** | 36 |
+| **C** | B 再加上：自解压形态改用 payload 内全部 ELF 的需求上界 | **0** | **0** | **0** |
 
 「漏报」指规则说能跑、实际跑不了——这类错误会让人把坏包发出去。「误伤」指规则说跑不了、实际能跑——只是白白缩小交付面。
 
-**规则 A 与 B 的反例 100% 是漏报，规则 C 的反例 100% 是误伤。** 换言之，只查 glibc 或只查外层文件的做法不是「不够精确」，而是**方向性错误**：它系统性地高估交付面。规则 C 在 820 格上漏报为 0（`n_rule_c_false_pass` = 0，`n_rule_c_false_fail` = 36），是本报告唯一推荐用作 gate 的判据。
+**规则 A 与 B 的反例 100% 是漏报。** 换言之，只查 glibc、或只扫外层文件的做法不是「不够精确」，而是**方向性错误**：它系统性地高估交付面，会让人把跑不起来的包发出去。
 
-规则 C 的 36 个误伤集中在 `py_native` 与 `py_wheels`，原因是 PyInstaller 会把 `libstdc++.so.6` 等运行库一并打进 payload，payload 内某个 `.so` 的高 `GLIBCXX` 需求由 bundle 自带的运行库满足，不需要目标系统提供。因此对自解压 bundle，「payload 最大需求 ≤ 目标提供」是**充分不必要**条件。
+**规则 C 在 820 格上完全正确**：`n_rule_c_mismatches` = 0，`n_rule_c_false_pass` = 0，`n_rule_c_false_fail` = 0。
+
+这个「0」来之不易，值得说明它是怎么来的。首版规则 C 有 36 个误伤，当时的解释是「PyInstaller 把 `libstdc++.so.6` 打进 payload，因此 payload 内的高 `GLIBCXX` 需求由 bundle 自带的运行库满足」。**这个解释是错的**——真正的原因是 D7 的扫描口径缺陷：它用 `grep` 扫整个文件，不区分 `.gnu.version_r`（需求）与 `.gnu.version_d`（定义），于是把 payload 里自带的 `libstdc++.so.6` **自己定义的**版本当成了需求。逐文件溯源发现，全部 36 个伪高值的唯一贡献者都是这个自带的 libstdc++，数据里根本不存在需要那些版本的 `.so`。
+
+改为只解析 `.gnu.version_r` 并重跑 D7 后，误伤归零。这条修正的完整记录见 [`audit/experiment_design_notes.md`](audit/experiment_design_notes.md) 第 13 条——它是全部 15 条采集缺陷里唯一一个「度量工具本身错了」的，也是最难自查的一类，因为它产生的数字看起来完全合理。
+
+需要强调规则 C 的适用范围比这个「0」看起来窄，具体见 §11：它的分支判据实质是「是不是 Python」而非「是否携带额外 ELF」，因此对带插件 `.so` 的 C++ 产物仍是漏报的；它也没查 `CXXABI` 与 `NEEDED` soname 的存在性。
 
 ## 10. 选型结论
 
@@ -329,7 +367,11 @@ pydantic-2.13.5-py3-none-any.whl
 | openEuler 桌面 spin（glibc 2.38） | `openeuler/openeuler:24.03-lts-sp4` | 官方镜像，与桌面 spin 同源 |
 | 统信 UOS 桌面 V20 / V25 | 无官方桌面容器；ISO 抽 `live/filesystem.squashfs` | 在线源全 401（§5.2） |
 
-**厂商 server 镜像可以作为对应桌面版的预检代理**，这是本报告开篇第一个问题的答案。理由不是「厂商保证」，而是可验证的两条：其一，同厂同版本的 server 镜像 ABI 地板不高于桌面版（麒麟 V10：server 2.28 vs 桌面 2.31；麒麟 V11：server 与桌面同为 2.38），因此是保守 gate；其二，对自包含产物，rpm 与 deb 的包格式差异不进入判定——820 格里没有一次失败与包格式有关。
+**厂商 server 镜像可以作为对应桌面版的预检代理**，这是本报告开篇第一个问题的答案。但这个答案的证据强度有限，必须如实交代：
+
+- **支持它的直接证据只有 2 个数据点，且都来自麒麟。** 麒麟 V10：server glibc 2.28 / GLIBCXX_3.4.24 vs 桌面 glibc 2.31 / libstdc++6 10.3.0；麒麟 V11：server glibc 2.38 / GLIBCXX_3.4.30 vs 桌面 glibc 2.38 / libstdc++6 13.2.0。两轴上 server 都不高于桌面，因此是保守 gate。**但 n=2，且统信、deepin、openEuler 三家没有做同样的两轴比较**，不能外推。
+- **「820 格里没有一次失败与包格式有关」不构成证据。** 被试全部以 `--entrypoint` 直接执行自包含二进制，包格式在设计上就不可能进入判定，这个命题在本实验里不可证伪。正确的表述是：**本实验不覆盖包格式相关的失效模式**（依赖名、maintainer script、systemd unit、签名与仓库元数据、SELinux 上下文）。
+- 桌面侧的 libstdc++ 版本来自软件源元数据（`libstdc++6` 的包版本），server 侧来自容器实测的 `.so` 符号上限，两者口径不同，比较是近似的。
 
 ### 10.3 一条可执行的检查
 
@@ -338,9 +380,15 @@ pydantic-2.13.5-py3-none-any.whl
 docker run --rm -v "$PWD:/w" quay.io/pypa/manylinux_2_28_x86_64 \
   bash -c 'cd /w && g++ -O2 -std=c++17 -o app app.cpp'
 
-# 2) 按规则 C 取产物真实地板（自解压形态需先 --onedir 展开再逐 ELF 扫描）
-grep -ao 'GLIBC_2\.[0-9.]*[0-9]'  app | sort -V | tail -1
-grep -ao 'GLIBCXX_3\.4\.[0-9]*'   app | sort -V | tail -1
+# 2) 取产物的符号**需求**。必须只读 .gnu.version_r，不能对整个文件 grep——
+#    共享库会在 .gnu.version_d 里定义自己提供的版本，全文件 grep 会把「提供」
+#    误计为「需求」，凭空造出高地板（本报告首版就栽在这里，见 audit 第 13 条）。
+readelf -W -V app | awk '/Version needs section/,/^$/' \
+  | grep -oE 'GLIBC_2\.[0-9.]*[0-9]|GLIBCXX_3\.4\.[0-9]+|CXXABI_1\.3\.[0-9]+' \
+  | sort -V | tail -3
+
+# 2b) 自解压形态（PyInstaller onefile）不能只看外层：外层只是预编译 bootloader。
+#     用 --onedir 重建，对 dist 下每一个 ELF 重复上面的检查，取全局上界。
 
 # 3) 丢进 2.28 档 gate 实跑
 docker run --rm -v "$PWD:/a" \
@@ -353,10 +401,22 @@ docker run --rm -v "$PWD:/a" \
 
 - **全部执行实验都在 x86_64 上完成。** 涉及 aarch64 / loongarch64 / sw64 / riscv64 的内容一律来自软件源元数据或镜像 manifest 的静态解析。LoongArch 还存在 old world / new world 两套不兼容 ABI，本实验无法执行 loong64 产物。跨架构外推被本仓库评审规则禁止（`REVIEW.md` L3）。
 - **容器只隔离用户态。** 结论严格限定为：对自包含、不链接系统 GUI 工具链的可执行产物，容器内的符号版本检验与目标桌面等价。不覆盖链接系统 Qt/GTK 的 GUI 程序、桌面运行时行为（Wayland、输入法、D-Bus portal、字体）、内核相关行为（cgroup、seccomp、LSM、国产加固模块）与硬件加速。
-- **网络位置影响可获得性结论。** 本机出口在境外，`registry.uniontech.com` 与 `uoscr.chinauos.com` 探测为不可达，这是网络位置所致，不能表述为厂商关闭了匿名访问。统信桌面源返回的 **401** 才是策略性拒绝，可据此下结论。
+- **「不可达」与「被拒绝」必须分开。** 本机出口在境外。真正因网络位置不可达的只有 `uoscr.chinauos.com`（`http_code=000`、`curl_exit=28`）。`registry.uniontech.com` 的 `/v2/` 返回 **401**、统信桌面软件源返回 **401**、麒麟信安镜像站返回 **403**——这三者都是策略性拒绝，可据此下结论，不能记为「我们网络不行」。
 - **样本不均衡。** 20 个目标覆盖 4 个 glibc 档，2.28 档 9 个、2.38 档 9 个、2.34 与 2.43 各 1 个。因此只做逐格的确定性判定，不做档间统计推断。
 - **时效。** registry tag 与软件源都在滚动更新。每个镜像记录了 RepoDigest，每个源记录了 `Release` 的 `Date`；复现时若 digest 不同，结论需重新验证。
-- **规则 C 的误伤未逐条归因。** 36 个误伤中，「payload 自带 libstdc++ 因而不需要目标提供」是已验证的机制，但未逐格确认每一个误伤都由该机制导致。
+- **被试覆盖面有明确盲区，以下常见形态本实验一个都没测。** 这一条是评审指出后补上的，此前 §11 完全没有承认：
+  - `-static-libstdc++` / `-static-libgcc`——最常见的 ABI 地板压制手段，且正是 §6.2 归因给 manylinux 的那个机制的通用版。不测它，§6.2 的对照就是混杂的。
+  - 完全静态链接与 musl 目标。「不折腾 ABI，直接静态」在现实中相当主流，本报告的整个符号版本不等式框架对这类产物不适用。
+  - **Go**。纯 Go（无 cgo）产物静态链接、无 `PT_INTERP`，对全部 20 个目标天然通过；带 cgo 又回到 glibc 规则。国产化交付里 Go 占比不低，零覆盖。
+  - Rust 的 `crt-static` 与 `x86_64-unknown-linux-musl` 目标（只测了默认 gnu 动态目标）。
+  - 符号版本降级技巧：`.symver` 强制绑定 `memcpy@GLIBC_2.2.5`、`glibc_version_header`、`-Wl,--wrap`。这些恰恰是团队撞上 2.34 断崖后的第一反应，而本报告给出的唯一解是「换基座」。
+  - **携带插件 `.so` 或运行期 `dlopen` 自带库的 C++ 产物**。这是规则 C 的结构性漏报通道，见下条。
+  - LTO、`_FORTIFY_SOURCE=3`（后者会引入 `__*_chk` 系列符号）。
+- **规则 C 的分支维度分错了，其「漏报 0」的适用范围比看起来窄。** 现行实现的判据实质是「D7 表里查不查得到」，等价于「是不是 Python」。但正确的判据应当是「产物是否携带或在运行期加载额外的 ELF」。一个同目录带插件 `.so` 的 C++ 产物会走外层静态扫描分支，完全看不见那些 `.so`——这正是 PyInstaller payload 问题的 C++ 版本，而规则 C 对它是漏报的。本实验没有这类被试，所以「漏报 0」只在「不携带额外 ELF 的原生产物 + PyInstaller 产物」这个范围内成立。
+- **规则 C 只查 GLIBC 与 GLIBCXX，没查 CXXABI，也没查 `NEEDED` soname 是否存在。** `CXXABI_1.3.x` 与 `GLIBCXX_3.4.x` 是两个独立的版本命名空间，本轮恰好没有绑定（全部目标 ≥ `CXXABI_1.3.11`）纯属被试保守。另外每个 onefile 产物都 `NEEDED libpthread.so.0 / libdl.so.2`，在 glibc ≥ 2.34 的系统上这两个只是空 stub，一旦某发行版停止提供 stub，规则 C 会判 pass 而实际 exec 失败——这是一个已知的结构性漏报通道。
+- **D3 跑的是 onefile 产物，规则 C 用的却是 D7 用 `--onedir` 重新构建出来的地板。** 两次独立构建、两次独立 pip 解析。已核对 5 个有 D3 格子的基座在 D2 与 D7 上的解释器版本与 PyInstaller 版本一致（例如 `rocky8` 均为 3.11.13 + 6.22.2），因此替代是受控的，但它仍是一个替代假设而非同一产物的测量。
+- **`--onedir` 的扫描集合大于运行时实际加载的集合。** dist 目录里有 `numpy/core/_umath_tests.so` 这类运行时根本不会 import 的测试模块，它们也进了扫描。本轮的 GLIBC 最大值恰好都由必然加载的库贡献，所以没有由此产生的误伤——但这是运气，不是设计保障。
+- **规则 C 的「零反例」是在本被试集合上取得的，不是普遍性质。** 41 个产物、7 个基座、约 7 个独立 ABI 剖面。上面列出的盲区（静态链接、musl、Go、插件 `.so`、`CXXABI`、`NEEDED` stub）任何一条被触及，都可能产生反例。
 
 ## 12. 更正与过程记录
 
@@ -364,7 +424,7 @@ docker run --rm -v "$PWD:/a" \
 
 **一处对外部既有认知的更正。** 此前流传的说法是 openKylin 3.0 的公开镜像站停留在 glibc 2.38、而 ISO 与官方容器出自 `archive.build.openkylin.top` 的 2.43，两档差一代。截至基准日**该说法已不成立**：两个档的 `libc6` 都是 `2.43-ok2`、`libstdc++6` 都是 `15.2.0-16ok8`（`openkylin30_archives_converged` 为真），`Release` 的 `Date` 显示公开档 2026-08-28 03:58:34 UTC、build 档同日 14:32:34 UTC。滚动发行的源随时会变，任何基于「某档落后」的结论都必须附采集日期。
 
-**一处对本报告自身早期表述的更正。** 采集中期曾得出「manylinux 不能做 PyInstaller 基座」的结论，依据是 `manylinux2014` 的 10 个解释器全部 `Py_ENABLE_SHARED=0`。D7 在 `manylinux_2_28` 上找到底座自带的共享库 `python3`（3.12）并成功构建，说明原结论**过强**。已按 §8.2 修正为区分 `/opt/python/*` 与系统 `python3`。
+**一处对本报告自身早期表述的更正。** 采集中期曾得出「manylinux 不能做 PyInstaller 基座」的结论，依据是 `manylinux2014` 的 10 个解释器全部 `Py_ENABLE_SHARED=0`。D6 的逐解释器枚举在 `manylinux_2_28` 上找到底座自带的共享库 `python3`（3.12），smoke 构建成功（`raw/d6_pyinstaller_feasibility.json` 的 `smoke.pyinstaller_usable`），说明原结论**过强**。已按 §8.2 修正为区分 `/opt/python/*` 与系统 `python3`。
 
 **12 条采集期缺陷留档。** 全部记录在 [`audit/experiment_design_notes.md`](audit/experiment_design_notes.md)，共同特征是**静默产生错误数据而不报错**：`str.format` 吃掉 shell 花括号、非 UTF-8 响应导致整轮采集丢失、PREP 前置导致同基座不同语言拿到不同工具链、`curl -L` 后取第一个 `Content-Length` 把可下的 ISO 记成 162 字节、猜测的 URL 伪装成「资源不可获得」、pip 构建隔离让被试名不符实、CWD 遮蔽伪装成扩展编译失败、`-lstdc++fs` 缺失伪装成不支持 C++17、config 清单变更未同步重跑 D1、rootless docker 故障伪装成基座能力不足、`--only` 与 `--merge` 组合抹掉其余基座、只扫 `main` component 找不到 `libc6`。
 
@@ -399,3 +459,5 @@ docker run --rm -v "$PWD:/a" \
 | `t12_desktop_baselines.csv` | 11 个桌面源的 ABI 基线 |
 | `t13_config_vs_measured_glibc.csv` | config 声明与实测的交叉核对 |
 | `t14_rule_progression.csv` | 三级规则的逐格预测与实际 |
+| `t15_py_real_floor.csv` | 三类 PyInstaller 被试的真实 ABI 地板与 pip 选中的分发件 |
+| `t16_pyinstaller_feasibility.csv` | 逐基座的解释器数、`Py_ENABLE_SHARED` 与 smoke 结果 |

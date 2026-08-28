@@ -99,6 +99,59 @@ for row in table("t11_iso_availability.csv"):
 if "n_glibc_prediction_mismatches" in S:
     a("glibc 地板规则反例数", num(S["n_glibc_prediction_mismatches"]))
 
+# ---------------- 构建与失败机制（评审指出此前完全未覆盖） ----------------
+a("构建失败数", num(S["n_builds_failed"]))
+for k, v in S.get("matrix_verdict_counts", {}).items():
+    a(f"矩阵判定 {k} 的计数", num(v))
+
+# ---------------- 三级规则的计数与方向 ----------------
+for lvl in ("a", "b", "c"):
+    key = f"n_rule_{lvl}_mismatches"
+    if key in S:
+        a(f"规则 {lvl.upper()} 反例数", num(S[key]))
+if "n_rule_c_false_pass" in S:
+    a("规则 C 漏报数", num(S["n_rule_c_false_pass"]))
+    a("规则 C 误伤数", num(S["n_rule_c_false_fail"]))
+for lvl, d in (S.get("rule_direction") or {}).items():
+    a(f"规则 {lvl} 的漏报数", num(d["false_pass"]))
+
+# ---------------- 各基座的覆盖率（此前完全未覆盖） ----------------
+for row in table("t05_base_coverage.csv"):
+    a(f"基座 {row['base_id']} 的格通过率", f"{row['pass_pct']}%")
+    a(f"基座 {row['base_id']} 全目标通过的语言数", row["n_langs_full_coverage"])
+
+# ---------------- 目标接受度 ----------------
+_seen_acc = set()
+for row in table("t08_target_acceptance.csv"):
+    p_ = f"{row['accept_pct']}%"
+    if p_ not in _seen_acc:
+        _seen_acc.add(p_)
+        a(f"接受度档位 {p_}（{row['target_id']} 等）", p_)
+
+# ---------------- 桌面源与可获得性 ----------------
+for k, label in (("n_desktop_sources_probed", "桌面源探测数"),
+                 ("n_desktop_sources_accessible", "桌面源可访问数"),
+                 ("n_desktop_sources_denied", "桌面源被拒数"),
+                 ("kylin_trial_download_entries", "麒麟试用页入口数"),
+                 ("kylin_trial_distinct_tokens", "麒麟不同 token 数")):
+    if k in S:
+        a(label, num(S[k]))
+
+# ---------------- 桌面版基线版本号必须逐字出现 ----------------
+for row in table("t12_desktop_baselines.csv"):
+    if row.get("libc6"):
+        a(f"桌面 {row['source_id']} 的 libc6", row["libc6"])
+
+# ---------------- Python 真实地板（此前整章绕过 derived 层） ----------------
+for row in table("t15_py_real_floor.csv"):
+    if row.get("real_glibc_max") and row["real_glibc_max"] != "none":
+        a(f"{row['base_id']}/{row['variant']} 的真实 glibc 地板", row["real_glibc_max"])
+
+# ---------------- PyInstaller 可行性 ----------------
+for row in table("t16_pyinstaller_feasibility.csv"):
+    if row.get("n_interpreters"):
+        a(f"{row['base_id']} 的解释器数", row["n_interpreters"])
+
 # ---------------- 产物完整性：磁盘上的字节必须与采集时记录的 SHA-256 一致 ----------------
 # 这条不是核对正文，而是核对证据本身。采集脚本被中断重跑时，artifacts/ 里可能残留
 # 上一轮的文件；若某个产物的 sha256 与 raw/d2_builds.json 不符，说明矩阵结果对应的

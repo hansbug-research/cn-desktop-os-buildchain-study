@@ -1,0 +1,2451 @@
+{
+  "collected_at": "2026-08-28T18:02:51Z",
+  "why": "onefile 形态的静态符号扫描只能看到外层 bootloader；本组用 --onedir 重建并扫描 dist 下每一个 ELF，取全局最大值作为真实 ABI 地板。",
+  "records": [
+    {
+      "base_id": "ml2014",
+      "image": "quay.io/pypa/manylinux2014_x86_64",
+      "probed_image": "cnstudy-prep/ml2014:latest",
+      "digest": "sha256:dd7447c639002df27c8d061babd03eaec15a95781277f470843f9a80048a8e0d",
+      "interpreter_candidates": [
+        {
+          "path": "python3.11",
+          "version": "3.11",
+          "shared": "0"
+        },
+        {
+          "path": "python3.12",
+          "version": "3.12",
+          "shared": "0"
+        },
+        {
+          "path": "/opt/python/cp39-cp39/bin/python3",
+          "version": "3.9",
+          "shared": "0"
+        }
+      ],
+      "chosen_interpreter": {
+        "path": "python3.11",
+        "version": "3.11",
+        "shared": "0"
+      },
+      "variants": {
+        "py": {
+          "exit_code": 92,
+          "elves": [],
+          "dists": [],
+          "stdout_tail": "PYVER=3.11.16\nPYI=6.22.2\nBUILD_FAIL\nERROR: Python was built without a shared library, which is required by PyInstaller. If you built Python from source, rebuild it with the `--enable-shared` option.\n",
+          "stderr_tail": "",
+          "pyver": "3.11.16",
+          "pyi": "6.22.2",
+          "failure_stage": "BUILD_FAIL"
+        },
+        "py_native": {
+          "exit_code": 92,
+          "elves": [],
+          "dists": [],
+          "stdout_tail": "PYVER=3.11.16\nPYI=6.22.2\nBUILD_FAIL\nERROR: Python was built without a shared library, which is required by PyInstaller. If you built Python from source, rebuild it with the `--enable-shared` option.\n",
+          "stderr_tail": "",
+          "pyver": "3.11.16",
+          "pyi": "6.22.2",
+          "failure_stage": "BUILD_FAIL"
+        },
+        "py_wheels": {
+          "exit_code": 92,
+          "elves": [],
+          "dists": [
+            "cryptography-50.0.1-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+            "lxml-6.1.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+            "numpy-2.4.6.tar.gz",
+            "pydantic-2.13.5-py3-none-any.whl",
+            "pydantic_core-2.48.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+          ],
+          "stdout_tail": "PYVER=3.11.16\nPYI=6.22.2\nDIST=cryptography-50.0.1-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl\nDIST=lxml-6.1.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl\nDIST=numpy-2.4.6.tar.gz\nDIST=pydantic-2.13.5-py3-none-any.whl\nDIST=pydantic_core-2.48.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl\nDEPVER=numpy 2.4.6 cryptography 50.0.1 pydantic 2.13.5\nBUILD_FAIL\n115 WARNING: Failed to collect submodules for 'numpy.f2py.tests' because importing 'numpy.f2py.tests' raised: ModuleNotFoundError: No module named 'pytest'\nERROR: Python was built without a shared library, which is required by PyInstaller. If you built Python from source, rebuild it with the `--enable-shared` option.\n",
+          "stderr_tail": "",
+          "pyver": "3.11.16",
+          "pyi": "6.22.2",
+          "depver": "numpy 2.4.6 cryptography 50.0.1 pydantic 2.13.5",
+          "failure_stage": "BUILD_FAIL"
+        }
+      }
+    },
+    {
+      "base_id": "ml_2_28",
+      "image": "quay.io/pypa/manylinux_2_28_x86_64",
+      "probed_image": "cnstudy-prep/ml_2_28:latest",
+      "digest": "sha256:669558bdc7359fc249a63750c8c7101ac4fcbffb0a95ca7ab4fbc1829ca2d0c3",
+      "interpreter_candidates": [
+        {
+          "path": "python3.11",
+          "version": "3.11",
+          "shared": "0"
+        },
+        {
+          "path": "python3.12",
+          "version": "3.12",
+          "shared": "0"
+        },
+        {
+          "path": "/opt/python/cp39-cp39/bin/python3",
+          "version": "3.9",
+          "shared": "0"
+        },
+        {
+          "path": "python3",
+          "version": "3.12",
+          "shared": "1"
+        }
+      ],
+      "chosen_interpreter": {
+        "path": "python3",
+        "version": "3.12",
+        "shared": "1"
+      },
+      "variants": {
+        "py": {
+          "exit_code": 0,
+          "elves": [
+            {
+              "file": "_internal/liblzma.so.5",
+              "glibc_max": "GLIBC_2.17",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/libcrypto.so.1.1",
+              "glibc_max": "GLIBC_2.17",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/libmpdec.so.3",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/libpython3.12.so.1.0",
+              "glibc_max": "GLIBC_2.28",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/libssl.so.1.1",
+              "glibc_max": "GLIBC_2.17",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/libz.so.1",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/libffi.so.6",
+              "glibc_max": "GLIBC_2.27",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_pickle.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_bisect.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_contextvars.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.2.5",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_codecs_tw.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_hashlib.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_codecs_hk.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_socket.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.10",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_codecs_iso2022.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/binascii.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_bz2.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/select.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.15",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_codecs_cn.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_codecs_kr.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_statistics.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.2.5",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/fcntl.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.28",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_ssl.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/zlib.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_csv.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_lzma.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_opcode.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/resource.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.13",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_multibytecodec.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/grp.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/array.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_codecs_jp.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_struct.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_ctypes.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_random.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_datetime.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/unicodedata.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_posixsubprocess.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_blake2.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.25",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/math.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_json.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_heapq.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.2.5",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_decimal.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/libbz2.so.1",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "v",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            }
+          ],
+          "dists": [],
+          "stdout_tail": "_internal/python3.12/lib-dynload/_codecs_kr.cpython-312-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/python3.12/lib-dynload/_statistics.cpython-312-x86_64-linux-gnu.so|GLIBC_2.2.5|none|none\nELF|_internal/python3.12/lib-dynload/fcntl.cpython-312-x86_64-linux-gnu.so|GLIBC_2.28|none|none\nELF|_internal/python3.12/lib-dynload/_ssl.cpython-312-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/python3.12/lib-dynload/zlib.cpython-312-x86_64-linux-gnu.so|GLIBC_2.14|none|none\nELF|_internal/python3.12/lib-dynload/_csv.cpython-312-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/python3.12/lib-dynload/_lzma.cpython-312-x86_64-linux-gnu.so|GLIBC_2.14|none|none\nELF|_internal/python3.12/lib-dynload/_opcode.cpython-312-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/python3.12/lib-dynload/resource.cpython-312-x86_64-linux-gnu.so|GLIBC_2.13|none|none\nELF|_internal/python3.12/lib-dynload/_multibytecodec.cpython-312-x86_64-linux-gnu.so|GLIBC_2.14|none|none\nELF|_internal/python3.12/lib-dynload/grp.cpython-312-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/python3.12/lib-dynload/array.cpython-312-x86_64-linux-gnu.so|GLIBC_2.14|none|none\nELF|_internal/python3.12/lib-dynload/_codecs_jp.cpython-312-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/python3.12/lib-dynload/_struct.cpython-312-x86_64-linux-gnu.so|GLIBC_2.14|none|none\nELF|_internal/python3.12/lib-dynload/_ctypes.cpython-312-x86_64-linux-gnu.so|GLIBC_2.14|none|none\nELF|_internal/python3.12/lib-dynload/_random.cpython-312-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/python3.12/lib-dynload/_datetime.cpython-312-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/python3.12/lib-dynload/unicodedata.cpython-312-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/python3.12/lib-dynload/_posixsubprocess.cpython-312-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/python3.12/lib-dynload/_blake2.cpython-312-x86_64-linux-gnu.so|GLIBC_2.25|none|none\nELF|_internal/python3.12/lib-dynload/math.cpython-312-x86_64-linux-gnu.so|GLIBC_2.14|none|none\nELF|_internal/python3.12/lib-dynload/_json.cpython-312-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/python3.12/lib-dynload/_heapq.cpython-312-x86_64-linux-gnu.so|GLIBC_2.2.5|none|none\nELF|_internal/python3.12/lib-dynload/_decimal.cpython-312-x86_64-linux-gnu.so|GLIBC_2.14|none|none\nELF|_internal/libbz2.so.1|GLIBC_2.4|none|none\nELF|v|GLIBC_2.14|none|none\nN_ELF=45\nREAL_GLIBC_MAX=GLIBC_2.28\nREAL_GLIBCXX_MAX=none\nREAL_CXXABI_MAX=none\n",
+          "stderr_tail": "",
+          "pyver": "3.12.13",
+          "pyi": "6.22.2",
+          "n_elf": "45",
+          "real_glibc_max": "GLIBC_2.28",
+          "real_glibcxx_max": "none",
+          "real_cxxabi_max": "none"
+        },
+        "py_native": {
+          "exit_code": 93,
+          "elves": [],
+          "dists": [],
+          "stdout_tail": "ow -Wsign-compare -DDYNAMIC_ANNOTATIONS_ENABLED=1 -DNDEBUG -O2 -g -pipe -Wall -Werror=format-security -Wp,-D_FORTIFY_SOURCE=2 -Wp,-D_GLIBCXX_ASSERTIONS -fexceptions -fstack-protector-strong -grecord-gcc-switches -m64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -O2 -g -pipe -Wall -Werror=format-security -Wp,-D_FORTIFY_SOURCE=2 -Wp,-D_GLIBCXX_ASSERTIONS -fexceptions -fstack-protector-strong -grecord-gcc-switches -m64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -O2 -g -pipe -Wall -Werror=format-security -Wp,-D_FORTIFY_SOURCE=2 -Wp,-D_GLIBCXX_ASSERTIONS -fexceptions -fstack-protector-strong -grecord-gcc-switches -m64 -mtune=generic -fasynchronous-unwind-tables -fstack-clash-protection -fcf-protection -fPIC -I/tmp/v/include -I/usr/include/python3.12 -c cext.c -o build/temp.linux-x86_64-cpython-312/cext.o\n      cext.c:3:10: fatal error: Python.h: No such file or directory\n          3 | #include <Python.h>\n            |          ^~~~~~~~~~\n      compilation terminated.\n      error: Command '['gcc', '-pthread', '-fno-strict-overflow', '-Wsign-compare', '-DDYNAMIC_ANNOTATIONS_ENABLED=1', '-DNDEBUG', '-O2', '-g', '-pipe', '-Wall', '-Werror=format-security', '-Wp,-D_FORTIFY_SOURCE=2', '-Wp,-D_GLIBCXX_ASSERTIONS', '-fexceptions', '-fstack-protector-strong', '-grecord-gcc-switches', '-m64', '-mtune=generic', '-fasynchronous-unwind-tables', '-fstack-clash-protection', '-fcf-protection', '-O2', '-g', '-pipe', '-Wall', '-Werror=format-security', '-Wp,-D_FORTIFY_SOURCE=2', '-Wp,-D_GLIBCXX_ASSERTIONS', '-fexceptions', '-fstack-protector-strong', '-grecord-gcc-switches', '-m64', '-mtune=generic', '-fasynchronous-unwind-tables', '-fstack-clash-protection', '-fcf-protection', '-O2', '-g', '-pipe', '-Wall', '-Werror=format-security', '-Wp,-D_FORTIFY_SOURCE=2', '-Wp,-D_GLIBCXX_ASSERTIONS', '-fexceptions', '-fstack-protector-strong', '-grecord-gcc-switches', '-m64', '-mtune=generic', '-fasynchronous-unwind-tables', '-fstack-clash-protection', '-fcf-protection', '-fPIC', '-I/tmp/v/include', '-I/usr/include/python3.12', '-c', 'cext.c', '-o', 'build/temp.linux-x86_64-cpython-312/cext.o']' returned non-zero exit status 1.\n      [end of output]\n  \n  note: This error originates from a subprocess, and is likely not a problem with pip.\n  ERROR: Failed building wheel for nativepkg\nerror: failed-wheel-build-for-install\n\n× Failed to build installable wheels for some pyproject.toml based projects\n╰─> nativepkg\n",
+          "stderr_tail": "",
+          "pyver": "3.12.13",
+          "pyi": "6.22.2",
+          "failure_stage": "EXT_FAIL"
+        },
+        "py_wheels": {
+          "exit_code": 0,
+          "elves": [
+            {
+              "file": "_internal/numpy/fft/_pocketfft_umath.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "GLIBCXX_3.4.21",
+              "cxxabi_max": "CXXABI_1.3.9"
+            },
+            {
+              "file": "_internal/numpy/_core/_operand_flag_tests.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "none",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/numpy/_core/_umath_tests.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/numpy/_core/_multiarray_umath.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.27",
+              "glibcxx_max": "GLIBCXX_3.4.21",
+              "cxxabi_max": "CXXABI_1.3.9"
+            },
+            {
+              "file": "_internal/numpy/_core/_simd.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/numpy/_core/_rational_tests.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/numpy/_core/_struct_ufunc_tests.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "none",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/numpy/_core/_multiarray_tests.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.27",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/numpy/linalg/lapack_lite.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "none",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/numpy/linalg/_umath_linalg.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.27",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/numpy/random/_pcg64.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/numpy/random/_common.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/numpy/random/bit_generator.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/numpy/random/_sfc64.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.2.5",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/numpy/random/_philox.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/numpy/random/_mt19937.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/numpy/random/mtrand.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.27",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/numpy/random/_generator.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.27",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/numpy/random/_bounded_integers.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.27",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/liblzma.so.5",
+              "glibc_max": "GLIBC_2.17",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/_cffi_backend.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/libgcc_s.so.1",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/libcrypto.so.1.1",
+              "glibc_max": "GLIBC_2.17",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/libmpdec.so.3",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/libexpat.so.1",
+              "glibc_max": "GLIBC_2.25",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/libpython3.12.so.1.0",
+              "glibc_max": "GLIBC_2.28",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/cryptography/hazmat/bindings/_rust.abi3.so",
+              "glibc_max": "GLIBC_2.28",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/pydantic_core/_pydantic_core.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/lxml/_elementpath.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/lxml/sax.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/lxml/objectify.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.25",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/lxml/etree.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.25",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/lxml/html/_difflib.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/lxml/html/diff.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/lxml/builder.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/libssl.so.1.1",
+              "glibc_max": "GLIBC_2.17",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/numpy.libs/libscipy_openblas64_-61654e39.so",
+              "glibc_max": "GLIBC_2.27",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/numpy.libs/libgfortran-83c28eba-468e71e5.so.5.0.0",
+              "glibc_max": "GLIBC_2.27",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/numpy.libs/libquadmath-2284e583-a9307bba.so.0.0.0",
+              "glibc_max": "GLIBC_2.23",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/libz.so.1",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/libffi.so.6",
+              "glibc_max": "GLIBC_2.27",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/libuuid.so.1",
+              "glibc_max": "GLIBC_2.28",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_pickle.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_bisect.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_contextvars.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.2.5",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/mmap.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_codecs_tw.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/termios.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_hashlib.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/readline.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.15",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_uuid.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/syslog.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_codecs_hk.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_multiprocessing.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_socket.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.10",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_codecs_iso2022.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/binascii.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_bz2.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/select.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.15",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_posixshmem.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_codecs_cn.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_codecs_kr.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_statistics.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.2.5",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/fcntl.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.28",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_ssl.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/zlib.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_csv.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_lzma.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_opcode.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/resource.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.13",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/pyexpat.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_multibytecodec.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/grp.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/array.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_codecs_jp.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_struct.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_ctypes.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_random.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_datetime.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/unicodedata.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_posixsubprocess.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_asyncio.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_blake2.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.25",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_queue.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_zoneinfo.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/math.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_json.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_heapq.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.2.5",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.12/lib-dynload/_decimal.cpython-312-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/libreadline.so.7",
+              "glibc_max": "GLIBC_2.15",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/libtinfo.so.6",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/libstdc++.so.6",
+              "glibc_max": "GLIBC_2.18",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/libbz2.so.1",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "v",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            }
+          ],
+          "dists": [
+            "cryptography-50.0.1-cp311-abi3-manylinux_2_28_x86_64.whl",
+            "lxml-6.1.2-cp312-cp312-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl",
+            "numpy-2.5.2-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+            "pydantic-2.13.5-py3-none-any.whl",
+            "pydantic_core-2.48.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+          ],
+          "stdout_tail": "IBC_2.4|none|none\nELF|_internal/python3.12/lib-dynload/_lzma.cpython-312-x86_64-linux-gnu.so|GLIBC_2.14|none|none\nELF|_internal/python3.12/lib-dynload/_opcode.cpython-312-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/python3.12/lib-dynload/resource.cpython-312-x86_64-linux-gnu.so|GLIBC_2.13|none|none\nELF|_internal/python3.12/lib-dynload/pyexpat.cpython-312-x86_64-linux-gnu.so|GLIBC_2.14|none|none\nELF|_internal/python3.12/lib-dynload/_multibytecodec.cpython-312-x86_64-linux-gnu.so|GLIBC_2.14|none|none\nELF|_internal/python3.12/lib-dynload/grp.cpython-312-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/python3.12/lib-dynload/array.cpython-312-x86_64-linux-gnu.so|GLIBC_2.14|none|none\nELF|_internal/python3.12/lib-dynload/_codecs_jp.cpython-312-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/python3.12/lib-dynload/_struct.cpython-312-x86_64-linux-gnu.so|GLIBC_2.14|none|none\nELF|_internal/python3.12/lib-dynload/_ctypes.cpython-312-x86_64-linux-gnu.so|GLIBC_2.14|none|none\nELF|_internal/python3.12/lib-dynload/_random.cpython-312-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/python3.12/lib-dynload/_datetime.cpython-312-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/python3.12/lib-dynload/unicodedata.cpython-312-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/python3.12/lib-dynload/_posixsubprocess.cpython-312-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/python3.12/lib-dynload/_asyncio.cpython-312-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/python3.12/lib-dynload/_blake2.cpython-312-x86_64-linux-gnu.so|GLIBC_2.25|none|none\nELF|_internal/python3.12/lib-dynload/_queue.cpython-312-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/python3.12/lib-dynload/_zoneinfo.cpython-312-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/python3.12/lib-dynload/math.cpython-312-x86_64-linux-gnu.so|GLIBC_2.14|none|none\nELF|_internal/python3.12/lib-dynload/_json.cpython-312-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/python3.12/lib-dynload/_heapq.cpython-312-x86_64-linux-gnu.so|GLIBC_2.2.5|none|none\nELF|_internal/python3.12/lib-dynload/_decimal.cpython-312-x86_64-linux-gnu.so|GLIBC_2.14|none|none\nELF|_internal/libreadline.so.7|GLIBC_2.15|none|none\nELF|_internal/libtinfo.so.6|GLIBC_2.14|none|none\nELF|_internal/libstdc++.so.6|GLIBC_2.18|none|none\nELF|_internal/libbz2.so.1|GLIBC_2.4|none|none\nELF|v|GLIBC_2.14|none|none\nN_ELF=94\nREAL_GLIBC_MAX=GLIBC_2.28\nREAL_GLIBCXX_MAX=GLIBCXX_3.4.21\nREAL_CXXABI_MAX=CXXABI_1.3.9\n",
+          "stderr_tail": "",
+          "pyver": "3.12.13",
+          "pyi": "6.22.2",
+          "depver": "numpy 2.5.2 cryptography 50.0.1 pydantic 2.13.5",
+          "n_elf": "94",
+          "real_glibc_max": "GLIBC_2.28",
+          "real_glibcxx_max": "GLIBCXX_3.4.21",
+          "real_cxxabi_max": "CXXABI_1.3.9"
+        }
+      }
+    },
+    {
+      "base_id": "rocky8",
+      "image": "rockylinux:8",
+      "probed_image": "cnstudy-prep/rocky8:latest",
+      "digest": "sha256:5f1081ad623abe648942c961e5e696047f52a440561d666f3378e6083b2c839e",
+      "interpreter_candidates": [
+        {
+          "path": "python3.11",
+          "version": "3.11",
+          "shared": "1"
+        },
+        {
+          "path": "python3",
+          "version": "3.11",
+          "shared": "1"
+        }
+      ],
+      "chosen_interpreter": {
+        "path": "python3.11",
+        "version": "3.11",
+        "shared": "1"
+      },
+      "variants": {
+        "py": {
+          "exit_code": 0,
+          "elves": [
+            {
+              "file": "_internal/liblzma.so.5",
+              "glibc_max": "GLIBC_2.17",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/libcrypto.so.1.1",
+              "glibc_max": "GLIBC_2.17",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/libmpdec.so.3",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/libssl.so.1.1",
+              "glibc_max": "GLIBC_2.17",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/libz.so.1",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/libpython3.11.so.1.0",
+              "glibc_max": "GLIBC_2.28",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/libffi.so.6",
+              "glibc_max": "GLIBC_2.27",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_pickle.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_posixsubprocess.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_heapq.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.2.5",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_lzma.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/zlib.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_codecs_hk.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_typing.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.2.5",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_csv.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/fcntl.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.28",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_random.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_hashlib.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/select.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.15",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/binascii.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_blake2.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.25",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_contextvars.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.2.5",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_json.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_codecs_tw.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_decimal.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_codecs_kr.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_ssl.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/resource.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.13",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_datetime.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/unicodedata.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/array.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_struct.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_bisect.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_codecs_cn.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_multibytecodec.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_bz2.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/grp.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_ctypes.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_codecs_iso2022.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_statistics.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.2.5",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_socket.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.10",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_codecs_jp.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/math.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_opcode.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/libbz2.so.1",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "v",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            }
+          ],
+          "dists": [],
+          "stdout_tail": "11/lib-dynload/_blake2.cpython-311-x86_64-linux-gnu.so|GLIBC_2.25|none|none\nELF|_internal/python3.11/lib-dynload/_contextvars.cpython-311-x86_64-linux-gnu.so|GLIBC_2.2.5|none|none\nELF|_internal/python3.11/lib-dynload/_json.cpython-311-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/python3.11/lib-dynload/_codecs_tw.cpython-311-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/python3.11/lib-dynload/_decimal.cpython-311-x86_64-linux-gnu.so|GLIBC_2.14|none|none\nELF|_internal/python3.11/lib-dynload/_codecs_kr.cpython-311-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/python3.11/lib-dynload/_ssl.cpython-311-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/python3.11/lib-dynload/resource.cpython-311-x86_64-linux-gnu.so|GLIBC_2.13|none|none\nELF|_internal/python3.11/lib-dynload/_datetime.cpython-311-x86_64-linux-gnu.so|GLIBC_2.14|none|none\nELF|_internal/python3.11/lib-dynload/unicodedata.cpython-311-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/python3.11/lib-dynload/array.cpython-311-x86_64-linux-gnu.so|GLIBC_2.14|none|none\nELF|_internal/python3.11/lib-dynload/_struct.cpython-311-x86_64-linux-gnu.so|GLIBC_2.14|none|none\nELF|_internal/python3.11/lib-dynload/_bisect.cpython-311-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/python3.11/lib-dynload/_codecs_cn.cpython-311-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/python3.11/lib-dynload/_multibytecodec.cpython-311-x86_64-linux-gnu.so|GLIBC_2.14|none|none\nELF|_internal/python3.11/lib-dynload/_bz2.cpython-311-x86_64-linux-gnu.so|GLIBC_2.14|none|none\nELF|_internal/python3.11/lib-dynload/grp.cpython-311-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/python3.11/lib-dynload/_ctypes.cpython-311-x86_64-linux-gnu.so|GLIBC_2.14|none|none\nELF|_internal/python3.11/lib-dynload/_codecs_iso2022.cpython-311-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/python3.11/lib-dynload/_statistics.cpython-311-x86_64-linux-gnu.so|GLIBC_2.2.5|none|none\nELF|_internal/python3.11/lib-dynload/_socket.cpython-311-x86_64-linux-gnu.so|GLIBC_2.10|none|none\nELF|_internal/python3.11/lib-dynload/_codecs_jp.cpython-311-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/python3.11/lib-dynload/math.cpython-311-x86_64-linux-gnu.so|GLIBC_2.14|none|none\nELF|_internal/python3.11/lib-dynload/_opcode.cpython-311-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/libbz2.so.1|GLIBC_2.4|none|none\nELF|v|GLIBC_2.14|none|none\nN_ELF=46\nREAL_GLIBC_MAX=GLIBC_2.28\nREAL_GLIBCXX_MAX=none\nREAL_CXXABI_MAX=none\n",
+          "stderr_tail": "",
+          "pyver": "3.11.13",
+          "pyi": "6.22.2",
+          "n_elf": "46",
+          "real_glibc_max": "GLIBC_2.28",
+          "real_glibcxx_max": "none",
+          "real_cxxabi_max": "none"
+        },
+        "py_native": {
+          "exit_code": 0,
+          "elves": [
+            {
+              "file": "_internal/liblzma.so.5",
+              "glibc_max": "GLIBC_2.17",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/libgcc_s.so.1",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/libcrypto.so.1.1",
+              "glibc_max": "GLIBC_2.17",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/libmpdec.so.3",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/libssl.so.1.1",
+              "glibc_max": "GLIBC_2.17",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/nativepkg/pybext.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "GLIBCXX_3.4.21",
+              "cxxabi_max": "CXXABI_1.3.9"
+            },
+            {
+              "file": "_internal/nativepkg/cymod.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/nativepkg/cext.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/libz.so.1",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/libpython3.11.so.1.0",
+              "glibc_max": "GLIBC_2.28",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_pickle.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_posixsubprocess.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_heapq.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.2.5",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_lzma.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/zlib.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_codecs_hk.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_typing.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.2.5",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_csv.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/fcntl.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.28",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_random.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_hashlib.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/select.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.15",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/binascii.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_blake2.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.25",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_contextvars.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.2.5",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_json.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_codecs_tw.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_decimal.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_codecs_kr.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/resource.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.13",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_datetime.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/unicodedata.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/array.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_struct.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_bisect.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_codecs_cn.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_multibytecodec.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_bz2.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/grp.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_codecs_iso2022.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_statistics.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.2.5",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_socket.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.10",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_codecs_jp.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/math.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_opcode.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/libstdc++.so.6",
+              "glibc_max": "GLIBC_2.18",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/libbz2.so.1",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "v",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            }
+          ],
+          "dists": [],
+          "stdout_tail": "one\nELF|_internal/python3.11/lib-dynload/binascii.cpython-311-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/python3.11/lib-dynload/_blake2.cpython-311-x86_64-linux-gnu.so|GLIBC_2.25|none|none\nELF|_internal/python3.11/lib-dynload/_contextvars.cpython-311-x86_64-linux-gnu.so|GLIBC_2.2.5|none|none\nELF|_internal/python3.11/lib-dynload/_json.cpython-311-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/python3.11/lib-dynload/_codecs_tw.cpython-311-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/python3.11/lib-dynload/_decimal.cpython-311-x86_64-linux-gnu.so|GLIBC_2.14|none|none\nELF|_internal/python3.11/lib-dynload/_codecs_kr.cpython-311-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/python3.11/lib-dynload/resource.cpython-311-x86_64-linux-gnu.so|GLIBC_2.13|none|none\nELF|_internal/python3.11/lib-dynload/_datetime.cpython-311-x86_64-linux-gnu.so|GLIBC_2.14|none|none\nELF|_internal/python3.11/lib-dynload/unicodedata.cpython-311-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/python3.11/lib-dynload/array.cpython-311-x86_64-linux-gnu.so|GLIBC_2.14|none|none\nELF|_internal/python3.11/lib-dynload/_struct.cpython-311-x86_64-linux-gnu.so|GLIBC_2.14|none|none\nELF|_internal/python3.11/lib-dynload/_bisect.cpython-311-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/python3.11/lib-dynload/_codecs_cn.cpython-311-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/python3.11/lib-dynload/_multibytecodec.cpython-311-x86_64-linux-gnu.so|GLIBC_2.14|none|none\nELF|_internal/python3.11/lib-dynload/_bz2.cpython-311-x86_64-linux-gnu.so|GLIBC_2.14|none|none\nELF|_internal/python3.11/lib-dynload/grp.cpython-311-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/python3.11/lib-dynload/_codecs_iso2022.cpython-311-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/python3.11/lib-dynload/_statistics.cpython-311-x86_64-linux-gnu.so|GLIBC_2.2.5|none|none\nELF|_internal/python3.11/lib-dynload/_socket.cpython-311-x86_64-linux-gnu.so|GLIBC_2.10|none|none\nELF|_internal/python3.11/lib-dynload/_codecs_jp.cpython-311-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/python3.11/lib-dynload/math.cpython-311-x86_64-linux-gnu.so|GLIBC_2.14|none|none\nELF|_internal/python3.11/lib-dynload/_opcode.cpython-311-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/libstdc++.so.6|GLIBC_2.18|none|none\nELF|_internal/libbz2.so.1|GLIBC_2.4|none|none\nELF|v|GLIBC_2.14|none|none\nN_ELF=48\nREAL_GLIBC_MAX=GLIBC_2.28\nREAL_GLIBCXX_MAX=GLIBCXX_3.4.21\nREAL_CXXABI_MAX=CXXABI_1.3.9\n",
+          "stderr_tail": "",
+          "pyver": "3.11.13",
+          "pyi": "6.22.2",
+          "n_elf": "48",
+          "real_glibc_max": "GLIBC_2.28",
+          "real_glibcxx_max": "GLIBCXX_3.4.21",
+          "real_cxxabi_max": "CXXABI_1.3.9"
+        },
+        "py_wheels": {
+          "exit_code": 0,
+          "elves": [
+            {
+              "file": "_internal/numpy/fft/_pocketfft_umath.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "GLIBCXX_3.4.21",
+              "cxxabi_max": "CXXABI_1.3.9"
+            },
+            {
+              "file": "_internal/numpy/_core/_simd.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/numpy/_core/_struct_ufunc_tests.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "none",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/numpy/_core/_umath_tests.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/numpy/_core/_multiarray_umath.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.27",
+              "glibcxx_max": "GLIBCXX_3.4.21",
+              "cxxabi_max": "CXXABI_1.3.9"
+            },
+            {
+              "file": "_internal/numpy/_core/_operand_flag_tests.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "none",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/numpy/_core/_multiarray_tests.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.27",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/numpy/_core/_rational_tests.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/numpy/linalg/lapack_lite.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "none",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/numpy/linalg/_umath_linalg.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.27",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/numpy/random/_pcg64.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/numpy/random/_mt19937.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/numpy/random/_philox.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/numpy/random/_sfc64.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.2.5",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/numpy/random/_generator.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.27",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/numpy/random/_bounded_integers.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.27",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/numpy/random/bit_generator.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/numpy/random/_common.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/numpy/random/mtrand.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.27",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/liblzma.so.5",
+              "glibc_max": "GLIBC_2.17",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/libgcc_s.so.1",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/libcrypto.so.1.1",
+              "glibc_max": "GLIBC_2.17",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/libmpdec.so.3",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/_cffi_backend.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/libexpat.so.1",
+              "glibc_max": "GLIBC_2.25",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/cryptography/hazmat/bindings/_rust.abi3.so",
+              "glibc_max": "GLIBC_2.28",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/pydantic_core/_pydantic_core.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/lxml/objectify.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.25",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/lxml/_elementpath.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/lxml/builder.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/lxml/sax.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/lxml/etree.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.25",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/lxml/html/_difflib.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/lxml/html/diff.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/libssl.so.1.1",
+              "glibc_max": "GLIBC_2.17",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/numpy.libs/libscipy_openblas64_-32a4b2a6.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/numpy.libs/libgfortran-040039e1-0352e75f.so.5.0.0",
+              "glibc_max": "GLIBC_2.17",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/numpy.libs/libquadmath-96973f99-934c22de.so.0.0.0",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/libz.so.1",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/libpython3.11.so.1.0",
+              "glibc_max": "GLIBC_2.28",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/libffi.so.6",
+              "glibc_max": "GLIBC_2.27",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/libuuid.so.1",
+              "glibc_max": "GLIBC_2.28",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/syslog.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_pickle.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_posixsubprocess.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_heapq.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.2.5",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_multiprocessing.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_lzma.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/zlib.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_zoneinfo.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_codecs_hk.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_typing.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.2.5",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/readline.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.15",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_csv.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/fcntl.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.28",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_random.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_hashlib.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/select.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.15",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/binascii.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_blake2.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.25",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_posixshmem.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_contextvars.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.2.5",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_json.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/pyexpat.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_codecs_tw.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_decimal.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_codecs_kr.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_ssl.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/resource.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.13",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_datetime.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/unicodedata.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/array.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_struct.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_asyncio.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_bisect.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_queue.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_codecs_cn.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_multibytecodec.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_bz2.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_curses.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/grp.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_ctypes.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/termios.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_uuid.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/mmap.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_codecs_iso2022.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_statistics.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.2.5",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_socket.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.10",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_codecs_jp.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/math.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/python3.11/lib-dynload/_opcode.cpython-311-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/libreadline.so.7",
+              "glibc_max": "GLIBC_2.15",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/libtinfo.so.6",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/libstdc++.so.6",
+              "glibc_max": "GLIBC_2.18",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/libbz2.so.1",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "_internal/libncursesw.so.6",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "v",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            }
+          ],
+          "dists": [
+            "cryptography-50.0.1-cp311-abi3-manylinux_2_28_x86_64.whl",
+            "lxml-6.1.2-cp311-cp311-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl",
+            "numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+            "pydantic-2.13.5-py3-none-any.whl",
+            "pydantic_core-2.48.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+          ],
+          "stdout_tail": "nload/_datetime.cpython-311-x86_64-linux-gnu.so|GLIBC_2.14|none|none\nELF|_internal/python3.11/lib-dynload/unicodedata.cpython-311-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/python3.11/lib-dynload/array.cpython-311-x86_64-linux-gnu.so|GLIBC_2.14|none|none\nELF|_internal/python3.11/lib-dynload/_struct.cpython-311-x86_64-linux-gnu.so|GLIBC_2.14|none|none\nELF|_internal/python3.11/lib-dynload/_asyncio.cpython-311-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/python3.11/lib-dynload/_bisect.cpython-311-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/python3.11/lib-dynload/_queue.cpython-311-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/python3.11/lib-dynload/_codecs_cn.cpython-311-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/python3.11/lib-dynload/_multibytecodec.cpython-311-x86_64-linux-gnu.so|GLIBC_2.14|none|none\nELF|_internal/python3.11/lib-dynload/_bz2.cpython-311-x86_64-linux-gnu.so|GLIBC_2.14|none|none\nELF|_internal/python3.11/lib-dynload/_curses.cpython-311-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/python3.11/lib-dynload/grp.cpython-311-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/python3.11/lib-dynload/_ctypes.cpython-311-x86_64-linux-gnu.so|GLIBC_2.14|none|none\nELF|_internal/python3.11/lib-dynload/termios.cpython-311-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/python3.11/lib-dynload/_uuid.cpython-311-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/python3.11/lib-dynload/mmap.cpython-311-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/python3.11/lib-dynload/_codecs_iso2022.cpython-311-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/python3.11/lib-dynload/_statistics.cpython-311-x86_64-linux-gnu.so|GLIBC_2.2.5|none|none\nELF|_internal/python3.11/lib-dynload/_socket.cpython-311-x86_64-linux-gnu.so|GLIBC_2.10|none|none\nELF|_internal/python3.11/lib-dynload/_codecs_jp.cpython-311-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/python3.11/lib-dynload/math.cpython-311-x86_64-linux-gnu.so|GLIBC_2.14|none|none\nELF|_internal/python3.11/lib-dynload/_opcode.cpython-311-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|_internal/libreadline.so.7|GLIBC_2.15|none|none\nELF|_internal/libtinfo.so.6|GLIBC_2.14|none|none\nELF|_internal/libstdc++.so.6|GLIBC_2.18|none|none\nELF|_internal/libbz2.so.1|GLIBC_2.4|none|none\nELF|_internal/libncursesw.so.6|GLIBC_2.14|none|none\nELF|v|GLIBC_2.14|none|none\nN_ELF=97\nREAL_GLIBC_MAX=GLIBC_2.28\nREAL_GLIBCXX_MAX=GLIBCXX_3.4.21\nREAL_CXXABI_MAX=CXXABI_1.3.9\n",
+          "stderr_tail": "",
+          "pyver": "3.11.13",
+          "pyi": "6.22.2",
+          "depver": "numpy 2.4.6 cryptography 50.0.1 pydantic 2.13.5",
+          "n_elf": "97",
+          "real_glibc_max": "GLIBC_2.28",
+          "real_glibcxx_max": "GLIBCXX_3.4.21",
+          "real_cxxabi_max": "CXXABI_1.3.9"
+        }
+      }
+    },
+    {
+      "base_id": "ubuntu1804",
+      "image": "ubuntu:18.04",
+      "probed_image": "cnstudy-prep/ubuntu1804:latest",
+      "digest": "sha256:10b116fa675d8575bb4bbacf925d1b8ec4ab58de96749b272d92c14e421f66c9",
+      "interpreter_candidates": [
+        {
+          "path": "python3",
+          "version": "3.6",
+          "shared": "1"
+        }
+      ],
+      "chosen_interpreter": {
+        "path": "python3",
+        "version": "3.6",
+        "shared": "1"
+      },
+      "variants": {
+        "py": {
+          "exit_code": 0,
+          "elves": [
+            {
+              "file": "liblzma.so.5",
+              "glibc_max": "GLIBC_2.17",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "libcrypto.so.1.1",
+              "glibc_max": "GLIBC_2.25",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "libexpat.so.1",
+              "glibc_max": "GLIBC_2.25",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "libpython3.6m.so.1.0",
+              "glibc_max": "GLIBC_2.25",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "libssl.so.1.1",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "libtinfo.so.5",
+              "glibc_max": "GLIBC_2.16",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "libz.so.1",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "libffi.so.6",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "v",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "libreadline.so.7",
+              "glibc_max": "GLIBC_2.15",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "lib-dynload/_codecs_hk.cpython-36m-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "lib-dynload/_codecs_iso2022.cpython-36m-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.2.5",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "lib-dynload/_codecs_jp.cpython-36m-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "lib-dynload/_lzma.cpython-36m-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "lib-dynload/_codecs_cn.cpython-36m-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "lib-dynload/_bz2.cpython-36m-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "lib-dynload/resource.cpython-36m-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.13",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "lib-dynload/_json.cpython-36m-x86_64-linux-gnu.so",
+              "glibc_max": "none",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "lib-dynload/readline.cpython-36m-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.15",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "lib-dynload/_multibytecodec.cpython-36m-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "lib-dynload/_ctypes.cpython-36m-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.14",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "lib-dynload/_opcode.cpython-36m-x86_64-linux-gnu.so",
+              "glibc_max": "none",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "lib-dynload/termios.cpython-36m-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "lib-dynload/_ssl.cpython-36m-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "lib-dynload/_codecs_kr.cpython-36m-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "lib-dynload/_hashlib.cpython-36m-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "lib-dynload/_codecs_tw.cpython-36m-x86_64-linux-gnu.so",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            },
+            {
+              "file": "libbz2.so.1.0",
+              "glibc_max": "GLIBC_2.4",
+              "glibcxx_max": "none",
+              "cxxabi_max": "none"
+            }
+          ],
+          "dists": [],
+          "stdout_tail": "PYVER=3.6.9\nPYI=4.10\nELF|liblzma.so.5|GLIBC_2.17|none|none\nELF|libcrypto.so.1.1|GLIBC_2.25|none|none\nELF|libexpat.so.1|GLIBC_2.25|none|none\nELF|libpython3.6m.so.1.0|GLIBC_2.25|none|none\nELF|libssl.so.1.1|GLIBC_2.14|none|none\nELF|libtinfo.so.5|GLIBC_2.16|none|none\nELF|libz.so.1|GLIBC_2.14|none|none\nELF|libffi.so.6|GLIBC_2.14|none|none\nELF|v|GLIBC_2.14|none|none\nELF|libreadline.so.7|GLIBC_2.15|none|none\nELF|lib-dynload/_codecs_hk.cpython-36m-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|lib-dynload/_codecs_iso2022.cpython-36m-x86_64-linux-gnu.so|GLIBC_2.2.5|none|none\nELF|lib-dynload/_codecs_jp.cpython-36m-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|lib-dynload/_lzma.cpython-36m-x86_64-linux-gnu.so|GLIBC_2.14|none|none\nELF|lib-dynload/_codecs_cn.cpython-36m-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|lib-dynload/_bz2.cpython-36m-x86_64-linux-gnu.so|GLIBC_2.14|none|none\nELF|lib-dynload/resource.cpython-36m-x86_64-linux-gnu.so|GLIBC_2.13|none|none\nELF|lib-dynload/_json.cpython-36m-x86_64-linux-gnu.so|none|none|none\nELF|lib-dynload/readline.cpython-36m-x86_64-linux-gnu.so|GLIBC_2.15|none|none\nELF|lib-dynload/_multibytecodec.cpython-36m-x86_64-linux-gnu.so|GLIBC_2.14|none|none\nELF|lib-dynload/_ctypes.cpython-36m-x86_64-linux-gnu.so|GLIBC_2.14|none|none\nELF|lib-dynload/_opcode.cpython-36m-x86_64-linux-gnu.so|none|none|none\nELF|lib-dynload/termios.cpython-36m-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|lib-dynload/_ssl.cpython-36m-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|lib-dynload/_codecs_kr.cpython-36m-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|lib-dynload/_hashlib.cpython-36m-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|lib-dynload/_codecs_tw.cpython-36m-x86_64-linux-gnu.so|GLIBC_2.4|none|none\nELF|libbz2.so.1.0|GLIBC_2.4|none|none\nN_ELF=28\nREAL_GLIBC_MAX=GLIBC_2.25\nREAL_GLIBCXX_MAX=none\nREAL_CXXABI_MAX=none\n",
+          "stderr_tail": "",
+          "pyver": "3.6.9",
+          "pyi": "4.10",
+          "n_elf": "28",
+          "real_glibc_max": "GLIBC_2.25",
+          "real_glibcxx_max": "none",
+          "real_cxxabi_max": "none"
+        },
+        "py_native": {
+          "exit_code": 125,
+          "elves": [],
+          "dists": [],
+          "stdout_tail": "PYVER=3.6.9\n",
+          "stderr_tail": "time=\"2026-08-29T02:10:36+08:00\" level=error msg=\"Error waiting for container: Canceled: grpc: the client connection is closing: context canceled\"\n",
+          "pyver": "3.6.9"
+        },
+        "py_wheels": {
+          "exit_code": 1,
+          "elves": [],
+          "dists": [],
+          "stdout_tail": "",
+          "stderr_tail": "failed to connect to the docker API at unix:///run/user/101614158/docker.sock; check if the path is correct and if the daemon is running: dial unix /run/user/101614158/docker.sock: connect: no such file or directory\n"
+        }
+      }
+    },
+    {
+      "base_id": "ubuntu2004",
+      "image": "ubuntu:20.04",
+      "probed_image": "ubuntu:20.04",
+      "digest": null,
+      "interpreter_candidates": [],
+      "chosen_interpreter": null,
+      "variants": {}
+    },
+    {
+      "base_id": "ubuntu2204",
+      "image": "ubuntu:22.04",
+      "probed_image": "ubuntu:22.04",
+      "digest": null,
+      "interpreter_candidates": [],
+      "chosen_interpreter": null,
+      "variants": {}
+    },
+    {
+      "base_id": "ubuntu2404",
+      "image": "ubuntu:24.04",
+      "probed_image": "ubuntu:24.04",
+      "digest": null,
+      "interpreter_candidates": [],
+      "chosen_interpreter": null,
+      "variants": {}
+    }
+  ]
+}

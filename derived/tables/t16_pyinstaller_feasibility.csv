@@ -1,0 +1,8 @@
+base_id,n_interpreters,n_shared_interpreters,has_shared_python,smoke_usable,smoke_interpreter,pyinstaller_version
+ml2014,10,0,False,False,/opt/python/cp310-cp310/bin/python3,6.22.2
+ml_2_28,12,2,True,True,/usr/bin/python3.12,6.22.2
+rocky8,2,2,True,True,/usr/bin/python3.11,6.22.2
+ubuntu1804,1,1,True,True,/usr/bin/python3,4.10
+ubuntu2004,1,1,True,True,/usr/bin/python3,6.22.2
+ubuntu2204,2,2,True,True,/usr/bin/python3.10,6.22.2
+ubuntu2404,2,2,True,True,/usr/bin/python3.12,6.22.2

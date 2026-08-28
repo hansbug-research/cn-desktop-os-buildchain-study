@@ -1,0 +1,377 @@
+{
+  "collected_at": "2026-08-28T16:53:17Z",
+  "bases": [
+    {
+      "base_id": "ml2014",
+      "image": "quay.io/pypa/manylinux2014_x86_64",
+      "probed_image": "cnstudy-prep/ml2014:latest",
+      "used_prep_image": true,
+      "digest": "sha256:dd7447c639002df27c8d061babd03eaec15a95781277f470843f9a80048a8e0d",
+      "interpreters": [
+        {
+          "path": "/opt/python/cp310-cp310/bin/python3",
+          "version": "3.10.21",
+          "py_enable_shared": "0",
+          "ldlibrary": "libpython3.10.a",
+          "libpython_so": "none"
+        },
+        {
+          "path": "/opt/python/cp311-cp311/bin/python3",
+          "version": "3.11.16",
+          "py_enable_shared": "0",
+          "ldlibrary": "libpython3.11.a",
+          "libpython_so": "none"
+        },
+        {
+          "path": "/opt/python/cp312-cp312/bin/python3",
+          "version": "3.12.14",
+          "py_enable_shared": "0",
+          "ldlibrary": "libpython3.12.a",
+          "libpython_so": "none"
+        },
+        {
+          "path": "/opt/python/cp313-cp313/bin/python3",
+          "version": "3.13.15",
+          "py_enable_shared": "0",
+          "ldlibrary": "libpython3.13.a",
+          "libpython_so": "none"
+        },
+        {
+          "path": "/opt/python/cp314-cp314/bin/python3",
+          "version": "3.14.7",
+          "py_enable_shared": "0",
+          "ldlibrary": "libpython3.14.a",
+          "libpython_so": "none"
+        },
+        {
+          "path": "/opt/python/cp314-cp314t/bin/python3",
+          "version": "3.14.7",
+          "py_enable_shared": "0",
+          "ldlibrary": "libpython3.14t.a",
+          "libpython_so": "none"
+        },
+        {
+          "path": "/opt/python/cp315-cp315/bin/python3",
+          "version": "3.15.0",
+          "py_enable_shared": "0",
+          "ldlibrary": "libpython3.15.a",
+          "libpython_so": "none"
+        },
+        {
+          "path": "/opt/python/cp315-cp315t/bin/python3",
+          "version": "3.15.0",
+          "py_enable_shared": "0",
+          "ldlibrary": "libpython3.15t.a",
+          "libpython_so": "none"
+        },
+        {
+          "path": "/opt/python/cp39-cp39/bin/python3",
+          "version": "3.9.25",
+          "py_enable_shared": "0",
+          "ldlibrary": "libpython3.9.a",
+          "libpython_so": "none"
+        },
+        {
+          "path": "/opt/python/pp311-pypy311_pp73/bin/python3",
+          "version": "3.11.15",
+          "py_enable_shared": "0",
+          "ldlibrary": "libpypy3.11-c.so",
+          "libpython_so": "none"
+        }
+      ],
+      "any_libpython_so": null,
+      "smoke": {
+        "interpreter": "/opt/python/cp310-cp310/bin/python3",
+        "exit_code": 92,
+        "stdout": "PYINSTALLER_VERSION=6.22.2\nPYINSTALLER_BUILD_FAIL\nERROR: Python was built without a shared library, which is required by PyInstaller. If you built Python from source, rebuild it with the `--enable-shared` option.\n",
+        "stderr_tail": "",
+        "pyinstaller_usable": false,
+        "pyinstaller_version": "6.22.2",
+        "failure_stage": "PYINSTALLER_BUILD_FAIL"
+      },
+      "enum_exit": 0,
+      "enum_raw": "PY|/opt/python/cp310-cp310/bin/python3|3.10.21|0|libpython3.10.a|none\nPY|/opt/python/cp311-cp311/bin/python3|3.11.16|0|libpython3.11.a|none\nPY|/opt/python/cp312-cp312/bin/python3|3.12.14|0|libpython3.12.a|none\nPY|/opt/python/cp313-cp313/bin/python3|3.13.15|0|libpython3.13.a|none\nPY|/opt/python/cp314-cp314/bin/python3|3.14.7|0|libpython3.14.a|none\nPY|/opt/python/cp314-cp314t/bin/python3|3.14.7|0|libpython3.14t.a|none\nPY|/opt/python/cp315-cp315/bin/python3|3.15.0|0|libpython3.15.a|none\nPY|/opt/python/cp315-cp315t/bin/python3|3.15.0|0|libpython3.15t.a|none\nPY|/opt/python/cp39-cp39/bin/python3|3.9.25|0|libpython3.9.a|none\nPY|/opt/python/pp311-pypy311_pp73/bin/python3|3.11.15|0|libpypy3.11-c.so|none\nANY_LIBPYTHON_SO=\n",
+      "n_interpreters": 10,
+      "n_shared_interpreters": 0,
+      "has_shared_python": false
+    },
+    {
+      "base_id": "ml_2_28",
+      "image": "quay.io/pypa/manylinux_2_28_x86_64",
+      "probed_image": "cnstudy-prep/ml_2_28:latest",
+      "used_prep_image": true,
+      "digest": "sha256:669558bdc7359fc249a63750c8c7101ac4fcbffb0a95ca7ab4fbc1829ca2d0c3",
+      "interpreters": [
+        {
+          "path": "/opt/python/cp310-cp310/bin/python3",
+          "version": "3.10.21",
+          "py_enable_shared": "0",
+          "ldlibrary": "libpython3.10.a",
+          "libpython_so": "none"
+        },
+        {
+          "path": "/opt/python/cp311-cp311/bin/python3",
+          "version": "3.11.16",
+          "py_enable_shared": "0",
+          "ldlibrary": "libpython3.11.a",
+          "libpython_so": "none"
+        },
+        {
+          "path": "/opt/python/cp312-cp312/bin/python3",
+          "version": "3.12.14",
+          "py_enable_shared": "0",
+          "ldlibrary": "libpython3.12.a",
+          "libpython_so": "none"
+        },
+        {
+          "path": "/opt/python/cp313-cp313/bin/python3",
+          "version": "3.13.15",
+          "py_enable_shared": "0",
+          "ldlibrary": "libpython3.13.a",
+          "libpython_so": "none"
+        },
+        {
+          "path": "/opt/python/cp314-cp314/bin/python3",
+          "version": "3.14.7",
+          "py_enable_shared": "0",
+          "ldlibrary": "libpython3.14.a",
+          "libpython_so": "none"
+        },
+        {
+          "path": "/opt/python/cp314-cp314t/bin/python3",
+          "version": "3.14.7",
+          "py_enable_shared": "0",
+          "ldlibrary": "libpython3.14t.a",
+          "libpython_so": "none"
+        },
+        {
+          "path": "/opt/python/cp315-cp315/bin/python3",
+          "version": "3.15.0",
+          "py_enable_shared": "0",
+          "ldlibrary": "libpython3.15.a",
+          "libpython_so": "none"
+        },
+        {
+          "path": "/opt/python/cp315-cp315t/bin/python3",
+          "version": "3.15.0",
+          "py_enable_shared": "0",
+          "ldlibrary": "libpython3.15t.a",
+          "libpython_so": "none"
+        },
+        {
+          "path": "/opt/python/cp39-cp39/bin/python3",
+          "version": "3.9.25",
+          "py_enable_shared": "0",
+          "ldlibrary": "libpython3.9.a",
+          "libpython_so": "none"
+        },
+        {
+          "path": "/opt/python/pp311-pypy311_pp73/bin/python3",
+          "version": "3.11.15",
+          "py_enable_shared": "0",
+          "ldlibrary": "libpypy3.11-c.so",
+          "libpython_so": "none"
+        },
+        {
+          "path": "/usr/bin/python3.12",
+          "version": "3.12.13",
+          "py_enable_shared": "1",
+          "ldlibrary": "libpython3.12.so",
+          "libpython_so": "/usr/lib64/libpython3.12.so.1.0"
+        },
+        {
+          "path": "/usr/bin/python3",
+          "version": "3.12.13",
+          "py_enable_shared": "1",
+          "ldlibrary": "libpython3.12.so",
+          "libpython_so": "/usr/lib64/libpython3.12.so.1.0"
+        }
+      ],
+      "any_libpython_so": "/usr/lib64/libpython3.6m.so.1.0 /usr/lib64/libpython3.so /usr/lib64/libpython3.12.so.1.0",
+      "smoke": {
+        "interpreter": "/usr/bin/python3.12",
+        "exit_code": 0,
+        "stdout": "PYINSTALLER_VERSION=6.22.2\nSMOKE_OK\nSMOKE_RUN_OK\n",
+        "stderr_tail": "",
+        "pyinstaller_usable": true,
+        "pyinstaller_version": "6.22.2"
+      },
+      "enum_exit": 0,
+      "enum_raw": "PY|/opt/python/cp310-cp310/bin/python3|3.10.21|0|libpython3.10.a|none\nPY|/opt/python/cp311-cp311/bin/python3|3.11.16|0|libpython3.11.a|none\nPY|/opt/python/cp312-cp312/bin/python3|3.12.14|0|libpython3.12.a|none\nPY|/opt/python/cp313-cp313/bin/python3|3.13.15|0|libpython3.13.a|none\nPY|/opt/python/cp314-cp314/bin/python3|3.14.7|0|libpython3.14.a|none\nPY|/opt/python/cp314-cp314t/bin/python3|3.14.7|0|libpython3.14t.a|none\nPY|/opt/python/cp315-cp315/bin/python3|3.15.0|0|libpython3.15.a|none\nPY|/opt/python/cp315-cp315t/bin/python3|3.15.0|0|libpython3.15t.a|none\nPY|/opt/python/cp39-cp39/bin/python3|3.9.25|0|libpython3.9.a|none\nPY|/opt/python/pp311-pypy311_pp73/bin/python3|3.11.15|0|libpypy3.11-c.so|none\nPY|/usr/bin/python3.12|3.12.13|1|libpython3.12.so|/usr/lib64/libpython3.12.so.1.0\nPY|/usr/bin/python3|3.12.13|1|libpython3.12.so|/usr/lib64/libpython3.12.so.1.0\nANY_LIBPYTHON_SO=/usr/lib64/libpython3.6m.so.1.0 /usr/lib64/libpython3.so /usr/lib64/libpython3.12.so.1.0 \n",
+      "n_interpreters": 12,
+      "n_shared_interpreters": 2,
+      "has_shared_python": true
+    },
+    {
+      "base_id": "rocky8",
+      "image": "rockylinux:8",
+      "probed_image": "cnstudy-prep/rocky8:latest",
+      "used_prep_image": true,
+      "digest": "sha256:5f1081ad623abe648942c961e5e696047f52a440561d666f3378e6083b2c839e",
+      "interpreters": [
+        {
+          "path": "/usr/bin/python3.11",
+          "version": "3.11.13",
+          "py_enable_shared": "1",
+          "ldlibrary": "libpython3.11.so",
+          "libpython_so": "/usr/lib64/libpython3.11.so"
+        },
+        {
+          "path": "/usr/bin/python3",
+          "version": "3.11.13",
+          "py_enable_shared": "1",
+          "ldlibrary": "libpython3.11.so",
+          "libpython_so": "/usr/lib64/libpython3.11.so"
+        }
+      ],
+      "any_libpython_so": "/usr/lib64/libpython3.6m.so.1.0 /usr/lib64/libpython3.so /usr/lib64/libpython3.11.so.1.0",
+      "smoke": {
+        "interpreter": "/usr/bin/python3.11",
+        "exit_code": 0,
+        "stdout": "PYINSTALLER_VERSION=6.22.2\nSMOKE_OK\nSMOKE_RUN_OK\n",
+        "stderr_tail": "",
+        "pyinstaller_usable": true,
+        "pyinstaller_version": "6.22.2"
+      },
+      "enum_exit": 0,
+      "enum_raw": "PY|/usr/bin/python3.11|3.11.13|1|libpython3.11.so|/usr/lib64/libpython3.11.so\nPY|/usr/bin/python3|3.11.13|1|libpython3.11.so|/usr/lib64/libpython3.11.so\nANY_LIBPYTHON_SO=/usr/lib64/libpython3.6m.so.1.0 /usr/lib64/libpython3.so /usr/lib64/libpython3.11.so.1.0 \n",
+      "n_interpreters": 2,
+      "n_shared_interpreters": 2,
+      "has_shared_python": true
+    },
+    {
+      "base_id": "ubuntu1804",
+      "image": "ubuntu:18.04",
+      "probed_image": "cnstudy-prep/ubuntu1804:latest",
+      "used_prep_image": true,
+      "digest": "sha256:10b116fa675d8575bb4bbacf925d1b8ec4ab58de96749b272d92c14e421f66c9",
+      "interpreters": [
+        {
+          "path": "/usr/bin/python3",
+          "version": "3.6.9",
+          "py_enable_shared": "1",
+          "ldlibrary": "libpython3.6m.so",
+          "libpython_so": "none"
+        }
+      ],
+      "any_libpython_so": "/usr/lib/x86_64-linux-gnu/libpython3.6m.so /usr/lib/x86_64-linux-gnu/libpython3.6m.so.1.0 /usr/lib/x86_64-linux-gnu/libpython3.6m.so.1",
+      "smoke": {
+        "interpreter": "/usr/bin/python3",
+        "exit_code": 0,
+        "stdout": "PYINSTALLER_VERSION=4.10\nSMOKE_OK\nSMOKE_RUN_OK\n",
+        "stderr_tail": "",
+        "pyinstaller_usable": true,
+        "pyinstaller_version": "4.10"
+      },
+      "enum_exit": 0,
+      "enum_raw": "PY|/usr/bin/python3|3.6.9|1|libpython3.6m.so|none\nANY_LIBPYTHON_SO=/usr/lib/x86_64-linux-gnu/libpython3.6m.so /usr/lib/x86_64-linux-gnu/libpython3.6m.so.1.0 /usr/lib/x86_64-linux-gnu/libpython3.6m.so.1 \n",
+      "n_interpreters": 1,
+      "n_shared_interpreters": 1,
+      "has_shared_python": true
+    },
+    {
+      "base_id": "ubuntu2004",
+      "image": "ubuntu:20.04",
+      "probed_image": "cnstudy-prep/ubuntu2004:latest",
+      "used_prep_image": true,
+      "digest": "sha256:4c8b60c599e09b7d79f1eecca902bbd4a4ee60a3b74b56a4cb6497a2af92d0ed",
+      "interpreters": [
+        {
+          "path": "/usr/bin/python3",
+          "version": "3.8.10",
+          "py_enable_shared": "1",
+          "ldlibrary": "libpython3.8.so",
+          "libpython_so": "none"
+        }
+      ],
+      "any_libpython_so": "/usr/lib/x86_64-linux-gnu/libpython3.8.so.1 /usr/lib/x86_64-linux-gnu/libpython3.8.so /usr/lib/x86_64-linux-gnu/libpython3.8.so.1.0",
+      "smoke": {
+        "interpreter": "/usr/bin/python3",
+        "exit_code": 0,
+        "stdout": "PYINSTALLER_VERSION=6.22.2\nSMOKE_OK\nSMOKE_RUN_OK\n",
+        "stderr_tail": "",
+        "pyinstaller_usable": true,
+        "pyinstaller_version": "6.22.2"
+      },
+      "enum_exit": 0,
+      "enum_raw": "PY|/usr/bin/python3|3.8.10|1|libpython3.8.so|none\nANY_LIBPYTHON_SO=/usr/lib/x86_64-linux-gnu/libpython3.8.so.1 /usr/lib/x86_64-linux-gnu/libpython3.8.so /usr/lib/x86_64-linux-gnu/libpython3.8.so.1.0 \n",
+      "n_interpreters": 1,
+      "n_shared_interpreters": 1,
+      "has_shared_python": true
+    },
+    {
+      "base_id": "ubuntu2204",
+      "image": "ubuntu:22.04",
+      "probed_image": "cnstudy-prep/ubuntu2204:latest",
+      "used_prep_image": true,
+      "digest": "sha256:dd274ae7ddb579a018dc2bd4277c213a4e807f9653d6a9e24059cfbb7aac96c6",
+      "interpreters": [
+        {
+          "path": "/usr/bin/python3.10",
+          "version": "3.10.12",
+          "py_enable_shared": "1",
+          "ldlibrary": "libpython3.10.so",
+          "libpython_so": "/usr/lib/x86_64-linux-gnu/libpython3.10.so"
+        },
+        {
+          "path": "/usr/bin/python3",
+          "version": "3.10.12",
+          "py_enable_shared": "1",
+          "ldlibrary": "libpython3.10.so",
+          "libpython_so": "/usr/lib/x86_64-linux-gnu/libpython3.10.so"
+        }
+      ],
+      "any_libpython_so": "/usr/lib/x86_64-linux-gnu/libpython3.10.so /usr/lib/x86_64-linux-gnu/libpython3.10.so.1 /usr/lib/x86_64-linux-gnu/libpython3.10.so.1.0",
+      "smoke": {
+        "interpreter": "/usr/bin/python3.10",
+        "exit_code": 0,
+        "stdout": "PYINSTALLER_VERSION=6.22.2\nSMOKE_OK\nSMOKE_RUN_OK\n",
+        "stderr_tail": "",
+        "pyinstaller_usable": true,
+        "pyinstaller_version": "6.22.2"
+      },
+      "enum_exit": 0,
+      "enum_raw": "PY|/usr/bin/python3.10|3.10.12|1|libpython3.10.so|/usr/lib/x86_64-linux-gnu/libpython3.10.so\nPY|/usr/bin/python3|3.10.12|1|libpython3.10.so|/usr/lib/x86_64-linux-gnu/libpython3.10.so\nANY_LIBPYTHON_SO=/usr/lib/x86_64-linux-gnu/libpython3.10.so /usr/lib/x86_64-linux-gnu/libpython3.10.so.1 /usr/lib/x86_64-linux-gnu/libpython3.10.so.1.0 \n",
+      "n_interpreters": 2,
+      "n_shared_interpreters": 2,
+      "has_shared_python": true
+    },
+    {
+      "base_id": "ubuntu2404",
+      "image": "ubuntu:24.04",
+      "probed_image": "cnstudy-prep/ubuntu2404:latest",
+      "used_prep_image": true,
+      "digest": "sha256:0f78a76a2fed177266de73ec1d8015e84de15cde8f51c3af7434f157e052d085",
+      "interpreters": [
+        {
+          "path": "/usr/bin/python3.12",
+          "version": "3.12.3",
+          "py_enable_shared": "1",
+          "ldlibrary": "libpython3.12.so",
+          "libpython_so": "/usr/lib/x86_64-linux-gnu/libpython3.12.so"
+        },
+        {
+          "path": "/usr/bin/python3",
+          "version": "3.12.3",
+          "py_enable_shared": "1",
+          "ldlibrary": "libpython3.12.so",
+          "libpython_so": "/usr/lib/x86_64-linux-gnu/libpython3.12.so"
+        }
+      ],
+      "any_libpython_so": "/usr/lib/x86_64-linux-gnu/libpython3.12.so.1.0 /usr/lib/x86_64-linux-gnu/libpython3.12.so /usr/lib/x86_64-linux-gnu/libpython3.12.so.1",
+      "smoke": {
+        "interpreter": "/usr/bin/python3.12",
+        "exit_code": 0,
+        "stdout": "PYINSTALLER_VERSION=6.22.2\nSMOKE_OK\nSMOKE_RUN_OK\n",
+        "stderr_tail": "",
+        "pyinstaller_usable": true,
+        "pyinstaller_version": "6.22.2"
+      },
+      "enum_exit": 0,
+      "enum_raw": "PY|/usr/bin/python3.12|3.12.3|1|libpython3.12.so|/usr/lib/x86_64-linux-gnu/libpython3.12.so\nPY|/usr/bin/python3|3.12.3|1|libpython3.12.so|/usr/lib/x86_64-linux-gnu/libpython3.12.so\nANY_LIBPYTHON_SO=/usr/lib/x86_64-linux-gnu/libpython3.12.so.1.0 /usr/lib/x86_64-linux-gnu/libpython3.12.so /usr/lib/x86_64-linux-gnu/libpython3.12.so.1 \n",
+      "n_interpreters": 2,
+      "n_shared_interpreters": 2,
+      "has_shared_python": true
+    }
+  ]
+}

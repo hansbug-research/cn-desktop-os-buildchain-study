@@ -1,0 +1,293 @@
+{
+  "_comment": "本文件是整个实验的唯一被试清单。每次改动都会改变 raw/ 下的采集结果，因此它与 raw/manifest.json 一起构成可复现的实验规格。role=base 的镜像用于构建，role=target 的镜像用于运行验证。",
+  "bases": [
+    {
+      "id": "ml2014",
+      "image": "quay.io/pypa/manylinux2014_x86_64",
+      "family": "manylinux",
+      "note": "CentOS 7 底座，PyPA 官方维护，gcc 走 devtoolset"
+    },
+    {
+      "id": "ml_2_28",
+      "image": "quay.io/pypa/manylinux_2_28_x86_64",
+      "family": "manylinux",
+      "note": "AlmaLinux 8 底座，PyPA 官方维护，gcc 走 gcc-toolset"
+    },
+    {
+      "id": "rocky8",
+      "image": "rockylinux:8",
+      "family": "rocky",
+      "note": "AlmaLinux/Rocky 8 系，glibc 2.28 与 manylinux_2_28 同档；但系统 python3.11 是 --enable-shared 构建，因此是本实验里唯一既能压到 2.28 地板、又能跑 PyInstaller 的基座"
+    },
+    {
+      "id": "ubuntu1804",
+      "image": "ubuntu:18.04",
+      "family": "ubuntu",
+      "note": "对照组：Debian 系最低仍可用的 LTS，系统自带 gcc"
+    },
+    {
+      "id": "ubuntu2004",
+      "image": "ubuntu:20.04",
+      "family": "ubuntu",
+      "note": "对照组：跨过 2.28 档但仍在 2.34 断崖以下"
+    },
+    {
+      "id": "ubuntu2204",
+      "image": "ubuntu:22.04",
+      "family": "ubuntu",
+      "note": "对照组：刚跨过 2.34 断崖，用于证明断崖存在"
+    },
+    {
+      "id": "ubuntu2404",
+      "image": "ubuntu:24.04",
+      "family": "ubuntu",
+      "note": "对照组：当前主流 CI 默认档"
+    }
+  ],
+  "targets": [
+    {
+      "id": "kylin_srv_v10sp1",
+      "image": "cr.kylinos.cn/kylin/kylin-server-minimal:v10sp1",
+      "vendor": "麒麟软件",
+      "official": true,
+      "registry": "cr.kylinos.cn",
+      "desktop_counterpart": "银河麒麟桌面 V10 SP1",
+      "counterpart_glibc": "2.31",
+      "counterpart_libstdcxx": "6.0.28",
+      "gate_relation": "conservative"
+    },
+    {
+      "id": "kylin_srv_v10sp2",
+      "image": "cr.kylinos.cn/kylin/kylin-server-minimal:v10sp2",
+      "vendor": "麒麟软件",
+      "official": true,
+      "registry": "cr.kylinos.cn",
+      "desktop_counterpart": "银河麒麟桌面 V10 SP1（SP2 服务器同档）",
+      "counterpart_glibc": "2.31",
+      "counterpart_libstdcxx": "6.0.28",
+      "gate_relation": "conservative"
+    },
+    {
+      "id": "kylin_srv_v10sp3",
+      "image": "cr.kylinos.cn/kylin/kylin-server-minimal:v10sp3",
+      "vendor": "麒麟软件",
+      "official": true,
+      "registry": "cr.kylinos.cn",
+      "desktop_counterpart": "银河麒麟桌面 V10 SP1",
+      "counterpart_glibc": "2.31",
+      "counterpart_libstdcxx": "6.0.28",
+      "gate_relation": "conservative"
+    },
+    {
+      "id": "kylin_srv_v10sp3_2403",
+      "image": "cr.kylinos.cn/kylin/kylin-server-minimal:v10sp3-2403",
+      "vendor": "麒麟软件",
+      "official": true,
+      "registry": "cr.kylinos.cn",
+      "desktop_counterpart": "银河麒麟桌面 V10 SP1 2403",
+      "counterpart_glibc": "2.31",
+      "counterpart_libstdcxx": "6.0.28",
+      "gate_relation": "conservative"
+    },
+    {
+      "id": "kylin_srv_v11_2503",
+      "image": "cr.kylinos.cn/kylin/kylin-server-minimal:v11-2503",
+      "vendor": "麒麟软件",
+      "official": true,
+      "registry": "cr.kylinos.cn",
+      "desktop_counterpart": "银河麒麟桌面 V11 2503 / 2603",
+      "counterpart_glibc": "2.38",
+      "counterpart_libstdcxx": "6.0.32",
+      "gate_relation": "conservative"
+    },
+    {
+      "id": "kylin_srv_micro_v11_2503",
+      "image": "cr.kylinos.cn/kylin/kylin-server-micro:v11-2503",
+      "vendor": "麒麟软件",
+      "official": true,
+      "registry": "cr.kylinos.cn",
+      "desktop_counterpart": "银河麒麟桌面 V11（micro 档，无包管理器）",
+      "counterpart_glibc": "2.38",
+      "counterpart_libstdcxx": "6.0.32",
+      "gate_relation": "conservative"
+    },
+    {
+      "id": "openkylin_20",
+      "image": "openkylin/openkylin:2.0",
+      "vendor": "开放原子基金会",
+      "official": true,
+      "registry": "docker.io",
+      "desktop_counterpart": "openKylin 2.0 SP2；同时是银河麒麟桌面 V11 的同源代理",
+      "counterpart_glibc": "2.38",
+      "counterpart_libstdcxx": "6.0.32",
+      "gate_relation": "equivalent"
+    },
+    {
+      "id": "openkylin_30",
+      "image": "openkylin/openkylin:3.0",
+      "vendor": "开放原子基金会",
+      "official": true,
+      "registry": "docker.io",
+      "desktop_counterpart": "openKylin 3.0",
+      "counterpart_glibc": "2.43",
+      "counterpart_libstdcxx": "6.0.34",
+      "gate_relation": "equivalent"
+    },
+    {
+      "id": "deepin_crimson",
+      "image": "linuxdeepin/deepin:crimson",
+      "vendor": "深之度（统信全资子公司）",
+      "official": true,
+      "registry": "docker.io",
+      "desktop_counterpart": "deepin 25.x",
+      "counterpart_glibc": "2.38",
+      "counterpart_libstdcxx": "6.0.32",
+      "gate_relation": "same_source"
+    },
+    {
+      "id": "deepin_beige",
+      "image": "linuxdeepin/deepin:beige",
+      "vendor": "深之度（统信全资子公司）",
+      "official": true,
+      "registry": "docker.io",
+      "desktop_counterpart": "deepin 23",
+      "counterpart_glibc": "2.38",
+      "counterpart_libstdcxx": "6.0.32",
+      "gate_relation": "same_source"
+    },
+    {
+      "id": "uos_srv_20_1070a",
+      "image": "cnxc/uos:server-20-1070a",
+      "vendor": "统信软件（第三方转发）",
+      "official": false,
+      "registry": "docker.io",
+      "desktop_counterpart": "统信 UOS 桌面 V20 1070",
+      "counterpart_glibc": "2.28",
+      "counterpart_libstdcxx": "6.0.25",
+      "gate_relation": "equivalent",
+      "note": "统信官方 registry.uniontech.com 仅中国大陆网络可达，本机不可达；本镜像内容为 UOS Server 20 1070 A 版，用作可复现替身，其官方性未确证"
+    },
+    {
+      "id": "uos_srv_20_1050a",
+      "image": "cnxc/uos:server-20-1050a",
+      "vendor": "统信软件（第三方转发）",
+      "official": false,
+      "registry": "docker.io",
+      "desktop_counterpart": "统信 UOS 桌面 V20 1050",
+      "counterpart_glibc": "2.28",
+      "counterpart_libstdcxx": "6.0.25",
+      "gate_relation": "equivalent"
+    },
+    {
+      "id": "uos_srv_v20_1070_macrosan",
+      "image": "macrosan/uos:v20-1070",
+      "vendor": "统信软件（第三方转发）",
+      "official": false,
+      "registry": "docker.io",
+      "desktop_counterpart": "统信 UOS 桌面 V20 1070",
+      "counterpart_glibc": "2.28",
+      "counterpart_libstdcxx": "6.0.25",
+      "gate_relation": "equivalent",
+      "note": "第二个独立来源，用于交叉核对 UOS Server 20 的 ABI 数值"
+    },
+    {
+      "id": "openeuler_2003",
+      "image": "openeuler/openeuler:20.03-lts-sp4",
+      "vendor": "openEuler 社区",
+      "official": true,
+      "registry": "docker.io",
+      "desktop_counterpart": "openEuler 20.03（无官方桌面 spin，作 2.28 档参照）",
+      "counterpart_glibc": "2.28",
+      "counterpart_libstdcxx": "6.0.24",
+      "gate_relation": "reference"
+    },
+    {
+      "id": "openeuler_2203",
+      "image": "openeuler/openeuler:22.03-lts-sp4",
+      "vendor": "openEuler 社区",
+      "official": true,
+      "registry": "docker.io",
+      "desktop_counterpart": "openEuler 22.03",
+      "counterpart_glibc": "2.34",
+      "counterpart_libstdcxx": "6.0.28",
+      "gate_relation": "reference"
+    },
+    {
+      "id": "openeuler_2403",
+      "image": "openeuler/openeuler:24.03-lts-sp4",
+      "vendor": "openEuler 社区",
+      "official": true,
+      "registry": "docker.io",
+      "desktop_counterpart": "openEuler 24.03 LTS SP4 桌面 spin（UKUI / DDE / Kiran）",
+      "counterpart_glibc": "2.38",
+      "counterpart_libstdcxx": "6.0.30",
+      "gate_relation": "same_source"
+    },
+    {
+      "id": "openeuler_2509",
+      "image": "openeuler/openeuler:25.09",
+      "vendor": "openEuler 社区",
+      "official": true,
+      "registry": "docker.io",
+      "desktop_counterpart": "openEuler 25.09 DevStation（GNOME）",
+      "counterpart_glibc": "2.38",
+      "counterpart_libstdcxx": "6.0.30",
+      "gate_relation": "same_source"
+    },
+    {
+      "id": "anolis_88",
+      "image": "openanolis/anolisos:8.8",
+      "vendor": "龙蜥社区",
+      "official": true,
+      "registry": "docker.io",
+      "desktop_counterpart": "Anolis OS 8.x（2.28 档参照）",
+      "counterpart_glibc": "2.28",
+      "counterpart_libstdcxx": "6.0.25",
+      "gate_relation": "reference"
+    },
+    {
+      "id": "anolis_234",
+      "image": "openanolis/anolisos:23.4",
+      "vendor": "龙蜥社区",
+      "official": true,
+      "registry": "docker.io",
+      "desktop_counterpart": "Anolis OS 23.4 + DDE 桌面",
+      "counterpart_glibc": "2.38",
+      "counterpart_libstdcxx": "6.0.30",
+      "gate_relation": "same_source"
+    },
+    {
+      "id": "opencloudos9",
+      "image": "opencloudos/opencloudos9-minimal:latest",
+      "vendor": "OpenCloudOS 社区",
+      "official": true,
+      "registry": "docker.io",
+      "desktop_counterpart": "无桌面，作 2.38 rpm 档交叉核对",
+      "counterpart_glibc": "2.38",
+      "counterpart_libstdcxx": "6.0.30",
+      "gate_relation": "reference"
+    }
+  ],
+  "out_of_scope": [
+    {
+      "id": "loongnix_207",
+      "image": "cr.loongnix.cn/loongson/loongnix:20.7",
+      "reason": "loongarch64 old world，x86_64 宿主无 binfmt 转译，无法在本实验环境内执行；ABI 事实以镜像层静态解析记录于 raw/d4_registry.json"
+    },
+    {
+      "id": "loongnix_251",
+      "image": "（无官方容器）",
+      "reason": "Loongnix 25.1 桌面无任何官方或社区容器镜像，只有 ISO"
+    },
+    {
+      "id": "harmonyos_pc",
+      "image": "ghcr.io/hqzing/dockerharmony:6.1",
+      "reason": "arm64 only 且 C 库为 musl 1.2.5，与 glibc 体系不可比；官方 SWR 镜像实测为 Ubuntu 构建容器而非 OHOS 用户态"
+    },
+    {
+      "id": "uos_desktop_v25",
+      "image": "（无任何容器）",
+      "reason": "统信官方 registry 无 V25 与桌面仓库，在线 APT 源全部 HTTP 401，社区镜像全为 Server 版"
+    }
+  ]
+}

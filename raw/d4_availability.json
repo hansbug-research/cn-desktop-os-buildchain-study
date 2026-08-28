@@ -1,0 +1,1236 @@
+{
+  "collected_at": "2026-08-28T14:43:01Z",
+  "vantage": {
+    "note": "本机出口在境外（经本地 v2ray 代理）；中国大陆站点直连，代理仅用于 Docker Hub / quay.io 等国际站点。凡因网络位置导致的不可达，verdict 记为 unreachable_from_vantage。"
+  },
+  "registries": [
+    {
+      "id": "cr_kylinos",
+      "vendor": "麒麟软件",
+      "host": "cr.kylinos.cn",
+      "probes": {
+        "v2_ping": {
+          "url": "https://cr.kylinos.cn/v2/",
+          "method": "GET",
+          "http_code": "401",
+          "body_head": "{\"errors\":[{\"code\":\"UNAUTHORIZED\",\"message\":\"unauthorized: unauthorized\"}]}\n\n",
+          "curl_exit": 0,
+          "stderr": ""
+        },
+        "harbor_projects": {
+          "url": "https://cr.kylinos.cn/api/v2.0/projects?page_size=50",
+          "method": "GET",
+          "http_code": "200",
+          "body_head": "[{\"creation_time\":\"2024-09-27T01:52:13.702Z\",\"current_user_role_ids\":null,\"cve_allowlist\":{\"creation_time\":\"0001-01-01T00:00:00.000Z\",\"id\":45,\"items\":[],\"project_id\":34,\"update_time\":\"0001-01-01T00:00:00.000Z\"},\"metadata\":{\"auto_sbom_generation\":\"false\",\"auto_scan\":\"false\",\"enable_content_trust\":\"false\",\"enable_content_trust_cosign\":\"false\",\"prevent_vul\":\"false\",\"public\":\"true\",\"reuse_sys_cve_allowlist\":\"true\",\"severity\":\"low\"},\"name\":\"basekylin\",\"owner_id\":1,\"owner_name\":\"admin\",\"project_id\":34,\"repo_count\":160,\"update_time\":\"2024-09-27T01:52:13.702Z\"},{\"creation_time\":\"2023-02-02T08:59:34.700Z\",\"current_user_role_ids\":null,\"cve_allowlist\":{\"creation_time\":\"0001-01-01T00:00:00.000Z\",\"id\":8,\"items\":[],\"project_id\":8,\"update_time\":\"0001-01-01T00:00:00.000Z\"},\"metadata\":{\"public\":\"true\"},\"name\":\"bitnami\",\"owner_id\":1,\"owner_name\":\"admin\",\"project_id\":8,\"repo_count\":1,\"update_time\":\"2023-02-02T08:59:34.700Z\"},{\"creation_time\":\"2024-09-27T01:51:51.982Z\",\"current_user_role_ids\":null,\"cve_allowlist\":{\"creation_time\":\"0001-01-01T00:00:00.000Z\",\"id\":43,\"items\":[],\"project_id\":32,\"update_time\":\"0001-01-01T00:00:00.000Z\"},\"metadata\":{\"auto_sbom_generation\":\"false\",\"auto_scan\":\"false\",\"enable_content_trust\":\"false\",\"enable_content_trust_cosign\":\"false\",\"prevent_vul\":\"false\",\"public\":\"true\",\"reuse_sys_cve_allowlist\":\"true\",\"severity\":\"low\"},\"name\":\"eco\",\"owner_id\":1,\"owner_name\":\"admin\",\"project_id\":32,\"repo_count\":107,\"update_time\":\"2024-09-27T01:51:51.982Z\"},{\"creation_time\":\"2023-02-07T08:51:11.664Z\",\"current_user_role_ids\":null,\"cve_allowlist\":{\"creation_time\":\"0001-01-01T00:00:00.000Z\",\"id\":15,\"items\":[],\"project_id\":15,\"update_time\":\"0001-01-01T00:00:00.000Z\"},\"metadata\":{\"public\":\"true\"},\"name\":\"goharbor\",\"owner_id\":1,\"owner_name\":\"admin\",\"project_id\":15,\"repo_count\":18,\"update_time\":\"2023-02-07T08:51:11.664Z\"},{\"creation_time\":\"2023-02-02T08:58:40.156Z\",\"current_user_role_ids\":null,\"cve_allowlist\":{\"creation_time\":\"0001-01-01T00:00:00.000Z\",\"id\":5,\"items\":[],\"project_id\":5,\"update_time\":\"0001-01-01T00:00:00.000Z\"},\"metadata\":{\"public\":\"true\"},\"name\":\"hostos\",\"owner_id\":1,\"owner_name\":\"admin\",\"project_id\":5,\"repo_count\":2,\"update_time\":\"2023-02-02T08:58:40.156Z\"},{\"creation_time\":\"2023-02-02T08:59:58.436Z\",\"current_user_role_ids\":null,\"cve_allowlist\":{\"creation_time\":\"0001-01-01T00:00:00.000Z\",\"id\":10,\"items\":[],\"project_id\":10,\"update_time\":\"0001-01-01T00:00:00.000Z\"},\"metadata\":{\"public\":\"true\"},\"name\":\"ingress-nginx\",\"owner_id\":1,\"owner_name\":\"admin\",\"projec",
+          "curl_exit": 0,
+          "stderr": ""
+        },
+        "harbor_repos_kylin": {
+          "url": "https://cr.kylinos.cn/api/v2.0/projects/kylin/repositories?page_size=100",
+          "method": "GET",
+          "http_code": "200",
+          "body_head": "[{\"artifact_count\":26,\"creation_time\":\"2025-08-27T11:00:14.545Z\",\"id\":583,\"name\":\"kylin/kylin-server-micro\",\"project_id\":35,\"pull_count\":7628,\"update_time\":\"2026-08-28T14:30:25.509Z\"},{\"artifact_count\":38,\"creation_time\":\"2025-08-27T10:59:55.140Z\",\"id\":582,\"name\":\"kylin/kylin-server-minimal\",\"project_id\":35,\"pull_count\":8888,\"update_time\":\"2026-08-28T14:30:45.546Z\"},{\"artifact_count\":44,\"creation_time\":\"2025-08-27T10:59:26.901Z\",\"id\":581,\"name\":\"kylin/kylin-server-init\",\"project_id\":35,\"pull_count\":5636,\"update_time\":\"2026-08-28T12:32:14.725Z\"},{\"artifact_count\":44,\"creation_time\":\"2025-08-27T10:58:57.695Z\",\"id\":580,\"name\":\"kylin/kylin-server-platform\",\"project_id\":35,\"pull_count\":19575,\"update_time\":\"2026-08-28T14:41:25.596Z\"},{\"artifact_count\":1,\"creation_time\":\"2024-10-09T07:24:03.846Z\",\"id\":578,\"name\":\"kylin/kylin-server-v10sp1-micro-aarch64\",\"project_id\":35,\"pull_count\":24,\"update_time\":\"2025-09-23T09:58:13.546Z\"},{\"artifact_count\":1,\"creation_time\":\"2024-10-09T01:56:39.409Z\",\"id\":577,\"name\":\"kylin/kylin-server-v10sp2-init-aarch64\",\"project_id\":35,\"pull_count\":18,\"update_time\":\"2025-09-09T03:50:54.483Z\"},{\"artifact_count\":1,\"creation_time\":\"2024-10-09T01:56:05.026Z\",\"id\":576,\"name\":\"kylin/kylin-server-v10sp2-minimal-x86_64\",\"project_id\":35,\"pull_count\":23,\"update_time\":\"2026-01-05T07:18:07.166Z\"},{\"artifact_count\":1,\"creation_time\":\"2024-10-09T01:52:13.142Z\",\"id\":575,\"name\":\"kylin/kylin-server-v10sp3-minimal-aarch64\",\"project_id\":35,\"pull_count\":80,\"update_time\":\"2026-04-23T11:24:24.637Z\"},{\"artifact_count\":1,\"creation_time\":\"2024-09-29T01:21:13.408Z\",\"id\":571,\"name\":\"kylin/kylin-server-v10sp2-x86_64\",\"project_id\":35,\"pull_count\":91,\"update_time\":\"2026-07-16T03:23:02.520Z\"},{\"artifact_count\":1,\"creation_time\":\"2024-09-29T01:17:21.333Z\",\"id\":570,\"name\":\"kylin/kylin-server-v10sp2-aarch64\",\"project_id\":35,\"pull_count\":80,\"update_time\":\"2025-12-05T06:57:11.372Z\"},{\"artifact_count\":1,\"creation_time\":\"2024-09-29T01:13:01.152Z\",\"id\":569,\"name\":\"kylin/kylin-server-v10sp2-init-x86_64\",\"project_id\":35,\"pull_count\":26,\"update_time\":\"2026-07-22T07:09:35.495Z\"},{\"artifact_count\":1,\"creation_time\":\"2024-09-29T00:55:25.196Z\",\"id\":567,\"name\":\"kylin/kylin-server-v10sp1-micro-x86_64\",\"project_id\":35,\"pull_count\":27,\"update_time\":\"2025-09-19T00:51:06.564Z\"},{\"artifact_count\":1,\"creation_time\":\"2024-09-29T00:52:43.022Z\",\"id\":566,\"name\":\"kylin/kylin-server-v10sp1-minimal-aarch64\",\"project_id\":35,\"pull_count\":35,\"update_time\":\"2026-06-21T09:20:24.548Z\"},{\"artifact_count\":1",
+          "curl_exit": 0,
+          "stderr": ""
+        },
+        "harbor_search_desktop": {
+          "url": "https://cr.kylinos.cn/api/v2.0/search?q=desktop",
+          "method": "GET",
+          "http_code": "200",
+          "body_head": "{\"project\":[],\"repository\":[]}\n\n",
+          "curl_exit": 0,
+          "stderr": ""
+        },
+        "harbor_search_ukui": {
+          "url": "https://cr.kylinos.cn/api/v2.0/search?q=ukui",
+          "method": "GET",
+          "http_code": "200",
+          "body_head": "{\"project\":[],\"repository\":[]}\n\n",
+          "curl_exit": 0,
+          "stderr": ""
+        }
+      },
+      "www_authenticate": "HTTP/2 401 \ncontent-type: application/json; charset=utf-8\nserver: nginx\ndocker-distribution-api-version: registry/2.0\nset-cookie: sid=56bd1b5770aa3c6c72e69834456ab622; Path=/; HttpOnly\nwww-authenticate: Bearer realm=\"https://cr.kylinos.cn/service/token\",service=\"harbor-registry\"\nx-request-id: 461621fa-ed78-4269-83be-33e93bf42361\nx-frame-options: SAMEORIGIN\nx-content-type-options: nosniff\nx-xss-protection: 1; mode=block\ncontent-security-policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline';\ncontent-length: 76\ndate: Fri, 28 Aug 2026 14:43:03 GMT\neo-log-uuid: 17969138711519277696\neo-cache-status: MISS\n\n\n__EFF__https://cr.kylinos.cn/v2/"
+    },
+    {
+      "id": "uoscr_chinauos",
+      "vendor": "统信软件",
+      "host": "uoscr.chinauos.com",
+      "probes": {
+        "v2_ping": {
+          "url": "https://uoscr.chinauos.com/v2/",
+          "method": "GET",
+          "http_code": "000",
+          "body_head": "\n",
+          "curl_exit": 28,
+          "stderr": "curl: (28) Connection timed out after 40001 milliseconds\n"
+        },
+        "api_projects": {
+          "url": "https://uoscr.chinauos.com/api/v2.0/projects?page_size=50",
+          "method": "GET",
+          "http_code": "000",
+          "body_head": "\n",
+          "curl_exit": 28,
+          "stderr": "curl: (28) Connection timed out after 40002 milliseconds\n"
+        },
+        "api_systeminfo": {
+          "url": "https://uoscr.chinauos.com/api/v2.0/systeminfo",
+          "method": "GET",
+          "http_code": "000",
+          "body_head": "\n",
+          "curl_exit": 28,
+          "stderr": "curl: (28) Connection timed out after 40001 milliseconds\n"
+        }
+      },
+      "www_authenticate": "HTTP/1.1 200 Connection established\n\n\n__EFF__https://uoscr.chinauos.com/v2/"
+    },
+    {
+      "id": "registry_uniontech",
+      "vendor": "统信软件",
+      "host": "registry.uniontech.com",
+      "probes": {
+        "v2_ping": {
+          "url": "https://registry.uniontech.com/v2/",
+          "method": "GET",
+          "http_code": "401",
+          "body_head": "{\"errors\":[{\"code\":\"UNAUTHORIZED\",\"message\":\"unauthorized: unauthorized\"}]}\n\n",
+          "curl_exit": 0,
+          "stderr": ""
+        }
+      },
+      "www_authenticate": "HTTP/1.1 401 Unauthorized\nServer: nginx\nDate: Fri, 28 Aug 2026 14:42:06 GMT\nContent-Type: application/json; charset=utf-8\nContent-Length: 76\nDocker-Distribution-Api-Version: registry/2.0\nSet-Cookie: sid=179f7edb17509428ea202a7f642a62d0; Path=/; HttpOnly\nWww-Authenticate: Bearer realm=\"https://registry.uniontech.com/service/token\",service=\"harbor-registry\"\nX-Request-Id: a84b797f-bfb1-4e6d-bbca-2d13e71166ca\n\n\n__EFF__https://registry.uniontech.com/v2/"
+    },
+    {
+      "id": "cr_loongnix",
+      "vendor": "龙芯中科",
+      "host": "cr.loongnix.cn",
+      "probes": {
+        "v2_ping": {
+          "url": "https://cr.loongnix.cn/v2/",
+          "method": "GET",
+          "http_code": "401",
+          "body_head": "true\n",
+          "curl_exit": 0,
+          "stderr": ""
+        },
+        "quay_public_repos": {
+          "url": "https://cr.loongnix.cn/api/v1/repository?public=true&limit=5",
+          "method": "GET",
+          "http_code": "200",
+          "body_head": "{\"repositories\": [{\"namespace\": \"library\", \"name\": \"alpine\", \"description\": null, \"is_public\": true, \"kind\": \"image\", \"state\": \"NORMAL\"}, {\"namespace\": \"calico\", \"name\": \"bird\", \"description\": null, \"is_public\": true, \"kind\": \"image\", \"state\": \"NORMAL\"}, {\"namespace\": \"calico\", \"name\": \"cni\", \"description\": null, \"is_public\": true, \"kind\": \"image\", \"state\": \"NORMAL\"}, {\"namespace\": \"calico\", \"name\": \"flannel-migration-controller\", \"description\": null, \"is_public\": true, \"kind\": \"image\", \"state\": \"NORMAL\"}, {\"namespace\": \"calico\", \"name\": \"kube-controllers\", \"description\": null, \"is_public\": true, \"kind\": \"image\", \"state\": \"NORMAL\"}, {\"namespace\": \"calico\", \"name\": \"node\", \"description\": null, \"is_public\": true, \"kind\": \"image\", \"state\": \"NORMAL\"}, {\"namespace\": \"calico\", \"name\": \"pod2daemon-flexvol\", \"description\": null, \"is_public\": true, \"kind\": \"image\", \"state\": \"NORMAL\"}, {\"namespace\": \"calico\", \"name\": \"typha\", \"description\": null, \"is_public\": true, \"kind\": \"image\", \"state\": \"NORMAL\"}, {\"namespace\": \"library\", \"name\": \"consul\", \"description\": null, \"is_public\": true, \"kind\": \"image\", \"state\": \"NORMAL\"}, {\"namespace\": \"library\", \"name\": \"coredns\", \"description\": null, \"is_public\": true, \"kind\": \"image\", \"state\": \"NORMAL\"}, {\"namespace\": \"dapr\", \"name\": \"dashboard\", \"description\": null, \"is_public\": true, \"kind\": \"image\", \"state\": \"NORMAL\"}, {\"namespace\": \"library\", \"name\": \"filebeat\", \"description\": null, \"is_public\": true, \"kind\": \"image\", \"state\": \"NORMAL\"}, {\"namespace\": \"library\", \"name\": \"elasticsearch\", \"description\": null, \"is_public\": true, \"kind\": \"image\", \"state\": \"NORMAL\"}, {\"namespace\": \"library\", \"name\": \"etcd\", \"description\": null, \"is_public\": true, \"kind\": \"image\", \"state\": \"NORMAL\"}, {\"namespace\": \"library\", \"name\": \"fluentd\", \"description\": null, \"is_public\": true, \"kind\": \"image\", \"state\": \"NORMAL\"}, {\"namespace\": \"helm\", \"name\": \"tiller\", \"description\": null, \"is_public\": true, \"kind\": \"image\", \"state\": \"NORMAL\"}, {\"namespace\": \"library\", \"name\": \"gogs\", \"description\": null, \"is_public\": true, \"kind\": \"image\", \"state\": \"NORMAL\"}, {\"namespace\": \"harbor\", \"name\": \"chartmuseum-photon\", \"description\": null, \"is_public\": true, \"kind\": \"image\", \"state\": \"NORMAL\"}, {\"namespace\": \"harbor\", \"name\": \"harbor-chartserver-base\", \"description\": null, \"is_public\": true, \"kind\": \"image\", \"state\": \"NORMAL\"}, {\"namespace\": \"harbor\", \"name\": \"harbor-core-base\", \"description\": null, \"is_public\": true, \"kind\": \"image\", \"state\": \"NORMAL\"}, {\"namespace\":",
+          "curl_exit": 0,
+          "stderr": ""
+        }
+      },
+      "www_authenticate": "HTTP/1.1 401 UNAUTHORIZED\nServer: nginx\nDate: Fri, 28 Aug 2026 14:46:16 GMT\nContent-Type: text/html; charset=utf-8\nContent-Length: 4\nConnection: keep-alive\nKeep-Alive: timeout=25\nWWW-Authenticate: Bearer realm=\"https://cr.loongnix.cn/v2/auth\",service=\"cr.loongnix.cn\"\nDocker-Distribution-API-Version: registry/2.0\nX-Download-Options: noopen\nX-Permitted-Cross-Domain-Policies: master-only\n\n\n__EFF__https://cr.loongnix.cn/v2/"
+    }
+  ],
+  "repos": [
+    {
+      "id": "kylin_desktop_10_1",
+      "vendor": "麒麟软件",
+      "kind": "apt",
+      "probes": {
+        "release": {
+          "url": "http://archive.kylinos.cn/kylin/KYLIN-ALL/dists/10.1/Release",
+          "final_url": "http://archive.kylinos.cn/kylin/KYLIN-ALL/dists/10.1/Release",
+          "method": "HEAD(-L)",
+          "http_code": 200,
+          "headers": "HTTP/1.1 200 OK\nLast-Modified: Sat, 11 Apr 2026 14:05:58 GMT\nEtag: \"69da5546-16398\"\nServer: nginx\nDate: Sat, 11 Apr 2026 14:11:34 GMT\nContent-Type: application/octet-stream\nContent-Length: 91032\nAccept-Ranges: bytes\nX-NWS-LOG-UUID: 9595224232741922553\nConnection: keep-alive\nX-Cache-Lookup: Cache Hit\n\n\n__EFF__http://archive.kylinos.cn/kylin/KYLIN-ALL/dists/10.1/Release",
+          "curl_exit": 0,
+          "stderr": "",
+          "wall_s": 0.054
+        },
+        "inrelease": {
+          "url": "http://archive.kylinos.cn/kylin/KYLIN-ALL/dists/10.1/InRelease",
+          "final_url": "http://archive.kylinos.cn/kylin/KYLIN-ALL/dists/10.1/InRelease",
+          "method": "HEAD(-L)",
+          "http_code": 200,
+          "headers": "HTTP/1.1 200 OK\nLast-Modified: Sat, 11 Apr 2026 14:05:58 GMT\nEtag: \"69da5546-1670a\"\nServer: nginx\nDate: Sat, 11 Apr 2026 14:11:17 GMT\nContent-Type: application/octet-stream\nContent-Length: 91914\nAccept-Ranges: bytes\nX-NWS-LOG-UUID: 7946265848039976845\nConnection: keep-alive\nX-Cache-Lookup: Cache Hit\n\n\n__EFF__http://archive.kylinos.cn/kylin/KYLIN-ALL/dists/10.1/InRelease",
+          "curl_exit": 0,
+          "stderr": "",
+          "wall_s": 0.031
+        },
+        "release_gpg": {
+          "url": "http://archive.kylinos.cn/kylin/KYLIN-ALL/dists/10.1/Release.gpg",
+          "final_url": "http://archive.kylinos.cn/kylin/KYLIN-ALL/dists/10.1/Release.gpg",
+          "method": "HEAD(-L)",
+          "http_code": 200,
+          "headers": "HTTP/1.1 200 OK\nLast-Modified: Sat, 11 Apr 2026 14:05:58 GMT\nEtag: \"69da5546-3bb0\"\nServer: nginx\nDate: Mon, 06 Jul 2026 11:04:55 GMT\nContent-Type: application/octet-stream\nContent-Length: 15280\nAccept-Ranges: bytes\nX-NWS-LOG-UUID: 6217035936829111727\nConnection: keep-alive\nX-Cache-Lookup: Cache Hit\n\n\n__EFF__http://archive.kylinos.cn/kylin/KYLIN-ALL/dists/10.1/Release.gpg",
+          "curl_exit": 0,
+          "stderr": "",
+          "wall_s": 0.036
+        }
+      }
+    },
+    {
+      "id": "kylin_desktop_11_0",
+      "vendor": "麒麟软件",
+      "kind": "apt",
+      "probes": {
+        "release": {
+          "url": "http://archive.kylinos.cn/kylin/KYLIN-ALL/dists/11.0/Release",
+          "final_url": "http://archive.kylinos.cn/kylin/KYLIN-ALL/dists/11.0/Release",
+          "method": "HEAD(-L)",
+          "http_code": 200,
+          "headers": "HTTP/1.1 200 OK\nEtag: \"68ac29f4-163d5\"\nServer: nginx\nDate: Sat, 08 Aug 2026 00:05:40 GMT\nContent-Type: application/octet-stream\nX-Cache-Lookup: Cache Hit\nLast-Modified: Mon, 25 Aug 2025 09:16:36 GMT\nContent-Length: 91093\nAccept-Ranges: bytes\nX-NWS-LOG-UUID: 638228112327322445\nConnection: keep-alive\nX-Cache-Lookup: Cache Miss\n\n\n__EFF__http://archive.kylinos.cn/kylin/KYLIN-ALL/dists/11.0/Release",
+          "curl_exit": 0,
+          "stderr": "",
+          "wall_s": 0.153
+        },
+        "inrelease": {
+          "url": "http://archive.kylinos.cn/kylin/KYLIN-ALL/dists/11.0/InRelease",
+          "final_url": "http://archive.kylinos.cn/kylin/KYLIN-ALL/dists/11.0/InRelease",
+          "method": "HEAD(-L)",
+          "http_code": 200,
+          "headers": "HTTP/1.1 200 OK\nEtag: \"68ac29f4-16747\"\nServer: nginx\nDate: Wed, 01 Jul 2026 02:45:40 GMT\nContent-Type: application/octet-stream\nX-Cache-Lookup: Cache Hit\nLast-Modified: Mon, 25 Aug 2025 09:16:36 GMT\nContent-Length: 91975\nAccept-Ranges: bytes\nX-NWS-LOG-UUID: 16625108967907121189\nConnection: keep-alive\nX-Cache-Lookup: Cache Miss\n\n\n__EFF__http://archive.kylinos.cn/kylin/KYLIN-ALL/dists/11.0/InRelease",
+          "curl_exit": 0,
+          "stderr": "",
+          "wall_s": 0.076
+        },
+        "libc6_deb": {
+          "url": "http://archive.kylinos.cn/kylin/KYLIN-ALL/pool/universe/g/glibc/libc6_2.38-1ok6.9k0.5_amd64.deb",
+          "final_url": "http://archive.kylinos.cn/kylin/KYLIN-ALL/pool/universe/g/glibc/libc6_2.38-1ok6.9k0.5_amd64.deb",
+          "method": "HEAD(-L)",
+          "http_code": 200,
+          "headers": "HTTP/1.1 200 OK\nLast-Modified: Wed, 02 Apr 2025 12:15:05 GMT\nEtag: \"67ed2a49-2b9cf0\"\nServer: nginx\nDate: Fri, 28 Aug 2026 14:32:33 GMT\nContent-Type: application/octet-stream\nContent-Length: 2858224\nAccept-Ranges: bytes\nX-NWS-LOG-UUID: 3186533279693853410\nConnection: keep-alive\nX-Cache-Lookup: Cache Hit\n\n\n__EFF__http://archive.kylinos.cn/kylin/KYLIN-ALL/pool/universe/g/glibc/libc6_2.38-1ok6.9k0.5_amd64.deb",
+          "curl_exit": 0,
+          "stderr": "",
+          "wall_s": 0.056
+        }
+      }
+    },
+    {
+      "id": "uos_desktop_professional",
+      "vendor": "统信软件",
+      "kind": "apt",
+      "probes": {
+        "release_eagle": {
+          "url": "https://professional-packages.chinauos.com/desktop-professional/dists/eagle/Release",
+          "final_url": "https://professional-packages.chinauos.com/desktop-professional/dists/eagle/Release",
+          "method": "HEAD(-L)",
+          "http_code": 401,
+          "headers": "HTTP/1.1 200 Connection established\n\nHTTP/2 401 \ndate: Fri, 28 Aug 2026 14:45:37 GMT\ncontent-type: text/html\ncontent-length: 176\n\n\n__EFF__https://professional-packages.chinauos.com/desktop-professional/dists/eagle/Release",
+          "curl_exit": 0,
+          "stderr": "",
+          "wall_s": 4.069
+        },
+        "inrelease_eagle": {
+          "url": "https://professional-packages.chinauos.com/desktop-professional/dists/eagle/InRelease",
+          "final_url": "https://professional-packages.chinauos.com/desktop-professional/dists/eagle/InRelease",
+          "method": "HEAD(-L)",
+          "http_code": 401,
+          "headers": "HTTP/1.1 200 Connection established\n\nHTTP/2 401 \ndate: Fri, 28 Aug 2026 14:45:40 GMT\ncontent-type: text/html\ncontent-length: 176\n\n\n__EFF__https://professional-packages.chinauos.com/desktop-professional/dists/eagle/InRelease",
+          "curl_exit": 0,
+          "stderr": "",
+          "wall_s": 2.093
+        },
+        "release_snipe": {
+          "url": "https://professional-packages.chinauos.com/desktop-professional-V25/dists/snipe/InRelease",
+          "final_url": "https://professional-packages.chinauos.com/desktop-professional-V25/dists/snipe/InRelease",
+          "method": "HEAD(-L)",
+          "http_code": 401,
+          "headers": "HTTP/1.1 200 Connection established\n\nHTTP/2 401 \ndate: Fri, 28 Aug 2026 14:45:43 GMT\ncontent-type: text/html\ncontent-length: 176\n\n\n__EFF__https://professional-packages.chinauos.com/desktop-professional-V25/dists/snipe/InRelease",
+          "curl_exit": 0,
+          "stderr": "",
+          "wall_s": 3.464
+        },
+        "home_eagle": {
+          "url": "https://home-packages.chinauos.com/home/dists/eagle/Release",
+          "final_url": "https://home-packages.chinauos.com/home/dists/eagle/Release",
+          "method": "HEAD(-L)",
+          "http_code": 401,
+          "headers": "HTTP/1.1 200 Connection established\n\nHTTP/2 401 \ndate: Fri, 28 Aug 2026 14:45:47 GMT\ncontent-type: text/html\ncontent-length: 176\n\n\n__EFF__https://home-packages.chinauos.com/home/dists/eagle/Release",
+          "curl_exit": 0,
+          "stderr": "",
+          "wall_s": 3.163
+        }
+      }
+    },
+    {
+      "id": "deepin_community",
+      "vendor": "深之度",
+      "kind": "apt",
+      "probes": {
+        "release_crimson": {
+          "url": "https://community-packages.deepin.com/beige/dists/crimson/Release",
+          "final_url": "https://community-packages.deepin.com/beige/dists/crimson/Release",
+          "method": "HEAD(-L)",
+          "http_code": 200,
+          "headers": "HTTP/1.1 200 Connection established\n\nHTTP/2 200 \nserver: nginx/1.22.1\ndate: Fri, 28 Aug 2026 14:45:48 GMT\ncontent-type: application/octet-stream\ncontent-length: 43168\nlast-modified: Fri, 14 Aug 2026 05:14:41 GMT\netag: \"6a7ea441-a8a0\"\naccept-ranges: bytes\n\n\n__EFF__https://community-packages.deepin.com/beige/dists/crimson/Release",
+          "curl_exit": 0,
+          "stderr": "",
+          "wall_s": 1.844
+        },
+        "release_beige": {
+          "url": "https://community-packages.deepin.com/beige/dists/beige/Release",
+          "final_url": "https://community-packages.deepin.com/beige/dists/beige/Release",
+          "method": "HEAD(-L)",
+          "http_code": 200,
+          "headers": "HTTP/1.1 200 Connection established\n\nHTTP/2 200 \nserver: nginx/1.22.1\ndate: Fri, 28 Aug 2026 14:45:50 GMT\ncontent-type: application/octet-stream\ncontent-length: 40558\nlast-modified: Mon, 03 Aug 2026 05:18:23 GMT\netag: \"6a70249f-9e6e\"\naccept-ranges: bytes\n\n\n__EFF__https://community-packages.deepin.com/beige/dists/beige/Release",
+          "curl_exit": 0,
+          "stderr": "",
+          "wall_s": 1.136
+        }
+      }
+    },
+    {
+      "id": "openkylin_public",
+      "vendor": "开放原子",
+      "kind": "apt",
+      "probes": {
+        "release_nile": {
+          "url": "https://archive.openkylin.top/openkylin/dists/nile/Release",
+          "final_url": "https://archive.openkylin.top/openkylin/dists/nile/Release",
+          "method": "HEAD(-L)",
+          "http_code": 200,
+          "headers": "HTTP/1.1 200 Connection established\n\nHTTP/2 200 \nserver: nginx\ndate: Fri, 28 Aug 2026 14:45:53 GMT\ncontent-type: application/octet-stream\ncontent-length: 32012\nlast-modified: Tue, 28 Jul 2026 02:07:29 GMT\netag: \"6a680ee1-7d0c\"\naccept-ranges: bytes\n\n\n__EFF__https://archive.openkylin.top/openkylin/dists/nile/Release",
+          "curl_exit": 0,
+          "stderr": "",
+          "wall_s": 4.133
+        },
+        "release_huanghe_public": {
+          "url": "https://archive.openkylin.top/openkylin/dists/huanghe/Release",
+          "final_url": "https://archive.openkylin.top/openkylin/dists/huanghe/Release",
+          "method": "HEAD(-L)",
+          "http_code": 200,
+          "headers": "HTTP/1.1 200 Connection established\n\nHTTP/2 200 \nserver: nginx\ndate: Fri, 28 Aug 2026 14:45:55 GMT\ncontent-type: application/octet-stream\ncontent-length: 32021\nlast-modified: Fri, 28 Aug 2026 04:00:19 GMT\netag: \"6a9107d3-7d15\"\naccept-ranges: bytes\n\n\n__EFF__https://archive.openkylin.top/openkylin/dists/huanghe/Release",
+          "curl_exit": 0,
+          "stderr": "",
+          "wall_s": 1.438
+        },
+        "release_huanghe_build": {
+          "url": "http://archive.build.openkylin.top/openkylin/dists/huanghe/Release",
+          "final_url": "http://archive.build.openkylin.top/openkylin/dists/huanghe/Release",
+          "method": "HEAD(-L)",
+          "http_code": 200,
+          "headers": "HTTP/1.1 200 OK\nContent-Length: 42695\nAccept-Ranges: bytes\nConnection: keep-alive\nContent-Type: application/octet-stream\nDate: Fri, 28 Aug 2026 14:45:57 GMT\nEo-Cache-Status: MISS\nEo-Log-Uuid: 9923584538662882635\nEtag: \"6a919c0d-a6c7\"\nKeep-Alive: timeout=4\nLast-Modified: Fri, 28 Aug 2026 14:32:45 GMT\nProxy-Connection: keep-alive\nServer: nginx\n\n\n__EFF__http://archive.build.openkylin.top/openkylin/dists/huanghe/Release",
+          "curl_exit": 0,
+          "stderr": "",
+          "wall_s": 1.888
+        }
+      }
+    },
+    {
+      "id": "loongnix_25",
+      "vendor": "龙芯中科",
+      "kind": "apt",
+      "probes": {
+        "release": {
+          "url": "http://pkg.loongnix.cn/loongnix/25/dists/loongnix-stable/Release",
+          "final_url": "https://pkg.loongnix.cn/loongnix/25/dists/loongnix-stable/Release",
+          "method": "HEAD(-L)",
+          "http_code": 200,
+          "headers": "HTTP/1.1 301 Moved Permanently\nServer: nginx\nDate: Fri, 28 Aug 2026 14:46:40 GMT\nContent-Type: text/html\nContent-Length: 162\nConnection: keep-alive\nKeep-Alive: timeout=25\nLocation: https://pkg.loongnix.cn/loongnix/25/dists/loongnix-stable/Release\n\nHTTP/1.1 200 OK\nServer: nginx\nDate: Fri, 28 Aug 2026 14:46:40 GMT\nContent-Type: application/octet-stream\nContent-Length: 16108\nLast-Modified: Wed, 19 Aug 2026 09:24:16 GMT\nConnection: keep-alive\nKeep-Alive: timeout=25\nETag: \"6a857640-3eec\"\nStrict-Transport-Security: max-age=31536000; includeSubDomains; preload\nX-XSS-Protection: 1; mode=block\nContent-Security-Policy: default-src 'self' 'unsafe-inline';img-src 'self' 'unsafe-inline' data:; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline';connect-src 'self' 'unsafe-inline';font-src 'self' data:;\nContent-Security-Policy: base-uri 'none'\nContent-Security-Policy: frame-ancestors 'self'\nX-Content-Type-Options: nosniff\nX-Frame-Options: SAMEORIGIN\nReferrer-Policy: strict-origin\nX-Download-Options: noopen\nX-Permitted-Cross-Domain-Policies: master-only\nPermissions-Policy: accelerometer=(), camera=(), geolocation=(), microphone=(), payment=(), usb=(), midi=(), notifications=(), push=(), sync-xhr=()\nSet-Cookie: cookie_name=value; Path=/; Secure; HttpOnly; SameSite=Strict\nCross-Origin-Embedder-Policy: require-corp\nCross-Origin-Opener-Policy: same-origin\nCross-Origin-Resource-Policy: same-origin\nAccept-Ranges: bytes\n\n\n__EFF__https://pkg.loongnix.cn/loongnix/25/dist",
+          "curl_exit": 0,
+          "stderr": "",
+          "wall_s": 0.263
+        }
+      }
+    },
+    {
+      "id": "kylinsec_mirror",
+      "vendor": "麒麟信安",
+      "kind": "mixed",
+      "probes": {
+        "mirrorlist_root": {
+          "url": "https://mirrorlists.kylinsec.com.cn/",
+          "final_url": "https://mirrorlists.kylinsec.com.cn/",
+          "method": "HEAD(-L)",
+          "http_code": 403,
+          "headers": "HTTP/1.1 200 Connection established\n\nHTTP/1.1 403 Forbidden\nServer: ESA\nDate: Fri, 28 Aug 2026 14:46:00 GMT\nContent-Type: text/html; charset=utf-8\nConnection: keep-alive\nSet-Cookie: acw_tc=73df2a9917879283605015069ee88c03c49dd9beef8e8a5ce8dd6a07af;path=/;HttpOnly;Secure;SameSite=Lax;Max-Age=3600\nSet-Cookie: cdn_sec_tc=73df2a9917879283605015069ee88c03c49dd9beef8e8a5ce8dd6a07af;path=/;HttpOnly;Secure;SameSite=Lax;Max-Age=3600\nX-Tengine-Error: denied by http_custom\nCache-Control: no-cache\nVia: ens-cache5.cn6841[,403102]\nTiming-Allow-Origin: *\nEagleId: 73df2a9917879283605015069e\n\n\n__EFF__https://mirrorlists.kylinsec.com.cn/",
+          "curl_exit": 0,
+          "stderr": "",
+          "wall_s": 2.449
+        }
+      }
+    }
+  ],
+  "isos": [
+    {
+      "id": "uos_desktop_v25_2500u1_amd64",
+      "vendor": "统信软件",
+      "url": "https://cdimage-download.chinauos.com/desktop-professional/2500u1/beta/uos-desktop-25-professional-2500-amd64-202604.iso",
+      "note": null,
+      "head": {
+        "url": "https://cdimage-download.chinauos.com/desktop-professional/2500u1/beta/uos-desktop-25-professional-2500-amd64-202604.iso",
+        "final_url": "https://cdimage-download.chinauos.com/desktop-professional/2500u1/beta/uos-desktop-25-professional-2500-amd64-202604.iso",
+        "method": "HEAD(-L)",
+        "http_code": 200,
+        "headers": "HTTP/1.1 200 Connection established\n\nHTTP/2 200 \nserver: nginx\ndate: Fri, 28 Aug 2026 14:52:37 GMT\ncontent-type: application/octet-stream\ncontent-length: 7282405376\nlast-modified: Mon, 13 Apr 2026 12:54:08 GMT\netag: \"69dce770-1b210b000\"\naccept-ranges: bytes\n\n\n__EFF__https://cdimage-download.chinauos.com/desktop-professional/2500u1/beta/uos-desktop-25-professional-2500-amd64-202604.iso",
+        "curl_exit": 0,
+        "stderr": "",
+        "wall_s": 2.131
+      },
+      "range": {
+        "url": "https://cdimage-download.chinauos.com/desktop-professional/2500u1/beta/uos-desktop-25-professional-2500-amd64-202604.iso",
+        "method": "GET range 0-1048575",
+        "http_code": "206",
+        "bytes": "1048576",
+        "iso9660_magic_at_32769": "0000000   C   D   0   0   1",
+        "curl_exit": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "uos_desktop_v20_1070_amd64",
+      "vendor": "统信软件",
+      "url": "https://cdimage-download.chinauos.com/desktop-professional/1070/release/uos-desktop-20-professional-1070-amd64.iso",
+      "note": null,
+      "head": {
+        "url": "https://cdimage-download.chinauos.com/desktop-professional/1070/release/uos-desktop-20-professional-1070-amd64.iso",
+        "final_url": "https://cdimage-download.chinauos.com/desktop-professional/1070/release/uos-desktop-20-professional-1070-amd64.iso",
+        "method": "HEAD(-L)",
+        "http_code": 200,
+        "headers": "HTTP/1.1 200 Connection established\n\nHTTP/2 200 \nserver: nginx\ndate: Fri, 28 Aug 2026 14:52:44 GMT\ncontent-type: application/octet-stream\ncontent-length: 5010776064\nlast-modified: Tue, 30 Apr 2024 12:45:28 GMT\netag: \"6630e7e8-12aaa6000\"\naccept-ranges: bytes\n\n\n__EFF__https://cdimage-download.chinauos.com/desktop-professional/1070/release/uos-desktop-20-professional-1070-amd64.iso",
+        "curl_exit": 0,
+        "stderr": "",
+        "wall_s": 2.679
+      },
+      "range": {
+        "url": "https://cdimage-download.chinauos.com/desktop-professional/1070/release/uos-desktop-20-professional-1070-amd64.iso",
+        "method": "GET range 0-1048575",
+        "http_code": "206",
+        "bytes": "1048576",
+        "iso9660_magic_at_32769": "0000000   C   D   0   0   1",
+        "curl_exit": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "deepin_25_2_0_amd64",
+      "vendor": "深之度",
+      "url": "https://cdimage.deepin.com/releases/25.2.0/amd64/deepin-desktop-community-25.2.0-amd64.iso",
+      "note": null,
+      "head": {
+        "url": "https://cdimage.deepin.com/releases/25.2.0/amd64/deepin-desktop-community-25.2.0-amd64.iso",
+        "final_url": "https://cdimage.deepin.com/releases/25.2.0/amd64/deepin-desktop-community-25.2.0-amd64.iso",
+        "method": "HEAD(-L)",
+        "http_code": 200,
+        "headers": "HTTP/1.1 200 Connection established\n\nHTTP/1.1 200 OK\nServer: nginx/1.22.1\nDate: Fri, 28 Aug 2026 14:52:50 GMT\nContent-Type: application/octet-stream\nContent-Length: 6976131072\nLast-Modified: Tue, 07 Jul 2026 05:56:59 GMT\nConnection: keep-alive\nETag: \"6a4c952b-19fcf5000\"\nAccept-Ranges: bytes\n\n\n__EFF__https://cdimage.deepin.com/releases/25.2.0/amd64/deepin-desktop-community-25.2.0-amd64.iso",
+        "curl_exit": 0,
+        "stderr": "",
+        "wall_s": 1.962
+      },
+      "range": {
+        "url": "https://cdimage.deepin.com/releases/25.2.0/amd64/deepin-desktop-community-25.2.0-amd64.iso",
+        "method": "GET range 0-1048575",
+        "http_code": "206",
+        "bytes": "1048576",
+        "iso9660_magic_at_32769": "0000000   C   D   0   0   1",
+        "curl_exit": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "openkylin_3_0_x86",
+      "vendor": "开放原子",
+      "url": "https://releases.openkylin.top/3.0/openKylin-Desktop-V3.0-20260827-x86_64.iso",
+      "note": null,
+      "head": {
+        "url": "https://releases.openkylin.top/3.0/openKylin-Desktop-V3.0-20260827-x86_64.iso",
+        "final_url": "https://releases.openkylin.top/3.0/openKylin-Desktop-V3.0-20260827-x86_64.iso",
+        "method": "HEAD(-L)",
+        "http_code": 200,
+        "headers": "HTTP/1.1 200 Connection established\n\nHTTP/1.1 200 OK\nServer: Tengine\nContent-Type: application/octet-stream\nContent-Length: 8068329472\nConnection: keep-alive\nDate: Fri, 28 Aug 2026 01:53:18 GMT\nLast-Modified: Fri, 28 Aug 2026 01:00:20 GMT\nETag: \"6a90dda4-1e0e8f000\"\nVia: ens-cache6.l2us5[0,0,206-0,H], ens-cache11.l2us5[0,0], ens-cache8.us37[0,0,200-0,H], ens-cache21.us37[2,0]\nAge: 46777\nAli-Swift-Global-Savetime: 1787881999\nX-Cache: HIT TCP_MEM_HIT dirn:-2:-2 mlen:25165824\nX-Swift-SaveTime: Fri, 28 Aug 2026 07:02:08 GMT\nX-Swift-CacheTime: 2573471\nTiming-Allow-Origin: *\nEagleId: 9b6682a917879287769226490e\n\n\n__EFF__https://releases.openkylin.top/3.0/openKylin-Desktop-V3.0-20260827-x86_64.iso",
+        "curl_exit": 0,
+        "stderr": "",
+        "wall_s": 3.346
+      },
+      "range": {
+        "url": "https://releases.openkylin.top/3.0/openKylin-Desktop-V3.0-20260827-x86_64.iso",
+        "method": "GET range 0-1048575",
+        "http_code": "206",
+        "bytes": "1048576",
+        "iso9660_magic_at_32769": "0000000   C   D   0   0   1",
+        "curl_exit": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "loongnix_25_1_loong64_livecd",
+      "vendor": "龙芯中科",
+      "url": "http://pkg.loongnix.cn/loongnix/25/isos/Loongnix-25.1/Loongnix-25.1.livecd.kde-loong64.hybrid.iso",
+      "note": "路径由 pkg.loongnix.cn 目录逐级列举得到（25 系在 /loongnix/25/isos/，与 20 系的 /loongnix/isos/ 不同目录树）",
+      "head": {
+        "url": "http://pkg.loongnix.cn/loongnix/25/isos/Loongnix-25.1/Loongnix-25.1.livecd.kde-loong64.hybrid.iso",
+        "final_url": "https://pkg.loongnix.cn/loongnix/25/isos/Loongnix-25.1/Loongnix-25.1.livecd.kde-loong64.hybrid.iso",
+        "method": "HEAD(-L)",
+        "http_code": 200,
+        "headers": "HTTP/1.1 301 Moved Permanently\nServer: nginx\nDate: Fri, 28 Aug 2026 14:53:44 GMT\nContent-Type: text/html\nContent-Length: 162\nConnection: keep-alive\nKeep-Alive: timeout=25\nLocation: https://pkg.loongnix.cn/loongnix/25/isos/Loongnix-25.1/Loongnix-25.1.livecd.kde-loong64.hybrid.iso\n\nHTTP/1.1 200 OK\nServer: nginx\nDate: Fri, 28 Aug 2026 14:53:44 GMT\nContent-Type: application/octet-stream\nContent-Length: 5858738176\nLast-Modified: Thu, 20 Aug 2026 09:04:42 GMT\nConnection: keep-alive\nKeep-Alive: timeout=25\nETag: \"6a86c32a-15d354000\"\nStrict-Transport-Security: max-age=31536000; includeSubDomains; preload\nX-XSS-Protection: 1; mode=block\nContent-Security-Policy: default-src 'self' 'unsafe-inline';img-src 'self' 'unsafe-inline' data:; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline';connect-src 'self' 'unsafe-inline';font-src 'self' data:;\nContent-Security-Policy: base-uri 'none'\nContent-Security-Policy: frame-ancestors 'self'\nX-Content-Type-Options: nosniff\nX-Frame-Options: SAMEORIGIN\nReferrer-Policy: strict-origin\nX-Download-Options: noopen\nX-Permitted-Cross-Domain-Policies: master-only\nPermissions-Policy: accelerometer=(), camera=(), geolocation=(), microphone=(), payment=(), usb=(), midi=(), notifications=(), push=(), sync-xhr=()\nSet-Cookie: cookie_name=value; Path=/; Secure; HttpOnly; SameSite=Strict\nCross-Origin-Embedder-Policy: require-corp\nCross-Origin-Opener-Policy: same-origin\nCross-Origin-Resource-Policy: same-origin\nAccept-Ranges: bytes\n\n\n__EF",
+        "curl_exit": 0,
+        "stderr": "",
+        "wall_s": 0.26
+      },
+      "range": {
+        "url": "http://pkg.loongnix.cn/loongnix/25/isos/Loongnix-25.1/Loongnix-25.1.livecd.kde-loong64.hybrid.iso",
+        "method": "GET range 0-1048575",
+        "http_code": "206",
+        "bytes": "1048576",
+        "iso9660_magic_at_32769": "0000000   C   D   0   0   1",
+        "curl_exit": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "loongnix_25_1_loong64_dvd",
+      "vendor": "龙芯中科",
+      "url": "http://pkg.loongnix.cn/loongnix/25/isos/Loongnix-25.1/Loongnix-25.1-loong64-DLDVD-1.iso",
+      "note": null,
+      "head": {
+        "url": "http://pkg.loongnix.cn/loongnix/25/isos/Loongnix-25.1/Loongnix-25.1-loong64-DLDVD-1.iso",
+        "final_url": "https://pkg.loongnix.cn/loongnix/25/isos/Loongnix-25.1/Loongnix-25.1-loong64-DLDVD-1.iso",
+        "method": "HEAD(-L)",
+        "http_code": 200,
+        "headers": "HTTP/1.1 301 Moved Permanently\nServer: nginx\nDate: Fri, 28 Aug 2026 14:53:44 GMT\nContent-Type: text/html\nContent-Length: 162\nConnection: keep-alive\nKeep-Alive: timeout=25\nLocation: https://pkg.loongnix.cn/loongnix/25/isos/Loongnix-25.1/Loongnix-25.1-loong64-DLDVD-1.iso\n\nHTTP/1.1 200 OK\nServer: nginx\nDate: Fri, 28 Aug 2026 14:53:44 GMT\nContent-Type: application/octet-stream\nContent-Length: 5576079360\nLast-Modified: Thu, 20 Aug 2026 09:01:04 GMT\nConnection: keep-alive\nKeep-Alive: timeout=25\nETag: \"6a86c250-14c5c3800\"\nStrict-Transport-Security: max-age=31536000; includeSubDomains; preload\nX-XSS-Protection: 1; mode=block\nContent-Security-Policy: default-src 'self' 'unsafe-inline';img-src 'self' 'unsafe-inline' data:; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline';connect-src 'self' 'unsafe-inline';font-src 'self' data:;\nContent-Security-Policy: base-uri 'none'\nContent-Security-Policy: frame-ancestors 'self'\nX-Content-Type-Options: nosniff\nX-Frame-Options: SAMEORIGIN\nReferrer-Policy: strict-origin\nX-Download-Options: noopen\nX-Permitted-Cross-Domain-Policies: master-only\nPermissions-Policy: accelerometer=(), camera=(), geolocation=(), microphone=(), payment=(), usb=(), midi=(), notifications=(), push=(), sync-xhr=()\nSet-Cookie: cookie_name=value; Path=/; Secure; HttpOnly; SameSite=Strict\nCross-Origin-Embedder-Policy: require-corp\nCross-Origin-Opener-Policy: same-origin\nCross-Origin-Resource-Policy: same-origin\nAccept-Ranges: bytes\n\n\n__EFF__https:/",
+        "curl_exit": 0,
+        "stderr": "",
+        "wall_s": 0.204
+      },
+      "range": {
+        "url": "http://pkg.loongnix.cn/loongnix/25/isos/Loongnix-25.1/Loongnix-25.1-loong64-DLDVD-1.iso",
+        "method": "GET range 0-1048575",
+        "http_code": "206",
+        "bytes": "1048576",
+        "iso9660_magic_at_32769": "0000000   C   D   0   0   1",
+        "curl_exit": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "loongnix_20_7_loongarch64_kde",
+      "vendor": "龙芯中科",
+      "url": "http://pkg.loongnix.cn/loongnix/isos/Loongnix-20.7/Loongnix-20.7.livecd.kde.loongarch64.iso",
+      "note": null,
+      "head": {
+        "url": "http://pkg.loongnix.cn/loongnix/isos/Loongnix-20.7/Loongnix-20.7.livecd.kde.loongarch64.iso",
+        "final_url": "https://pkg.loongnix.cn/loongnix/isos/Loongnix-20.7/Loongnix-20.7.livecd.kde.loongarch64.iso",
+        "method": "HEAD(-L)",
+        "http_code": 200,
+        "headers": "HTTP/1.1 301 Moved Permanently\nServer: nginx\nDate: Fri, 28 Aug 2026 14:53:45 GMT\nContent-Type: text/html\nContent-Length: 162\nConnection: keep-alive\nKeep-Alive: timeout=25\nLocation: https://pkg.loongnix.cn/loongnix/isos/Loongnix-20.7/Loongnix-20.7.livecd.kde.loongarch64.iso\n\nHTTP/1.1 200 OK\nServer: nginx\nDate: Fri, 28 Aug 2026 14:53:45 GMT\nContent-Type: application/octet-stream\nContent-Length: 3587981312\nLast-Modified: Fri, 17 Jul 2026 09:13:50 GMT\nConnection: keep-alive\nKeep-Alive: timeout=25\nETag: \"6a59f24e-d5dc4000\"\nStrict-Transport-Security: max-age=31536000; includeSubDomains; preload\nX-XSS-Protection: 1; mode=block\nContent-Security-Policy: default-src 'self' 'unsafe-inline';img-src 'self' 'unsafe-inline' data:; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline';connect-src 'self' 'unsafe-inline';font-src 'self' data:;\nContent-Security-Policy: base-uri 'none'\nContent-Security-Policy: frame-ancestors 'self'\nX-Content-Type-Options: nosniff\nX-Frame-Options: SAMEORIGIN\nReferrer-Policy: strict-origin\nX-Download-Options: noopen\nX-Permitted-Cross-Domain-Policies: master-only\nPermissions-Policy: accelerometer=(), camera=(), geolocation=(), microphone=(), payment=(), usb=(), midi=(), notifications=(), push=(), sync-xhr=()\nSet-Cookie: cookie_name=value; Path=/; Secure; HttpOnly; SameSite=Strict\nCross-Origin-Embedder-Policy: require-corp\nCross-Origin-Opener-Policy: same-origin\nCross-Origin-Resource-Policy: same-origin\nAccept-Ranges: bytes\n\n\n__EFF__http",
+        "curl_exit": 0,
+        "stderr": "",
+        "wall_s": 0.191
+      },
+      "range": {
+        "url": "http://pkg.loongnix.cn/loongnix/isos/Loongnix-20.7/Loongnix-20.7.livecd.kde.loongarch64.iso",
+        "method": "GET range 0-1048575",
+        "http_code": "206",
+        "bytes": "1048576",
+        "iso9660_magic_at_32769": "0000000   C   D   0   0   1",
+        "curl_exit": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "kylin_Kylin-Desktop-V11-2603-Release-20260228-ARM64",
+      "vendor": "麒麟软件",
+      "url": "https://iso.kylinos.cn/web_pungi/download/cdn/jZDL6iwJVUtKQIHClOo4pcRd1eg5qy0T/Kylin-Desktop-V11-2603-Release-20260228-ARM64.iso",
+      "note": "由 https://www.kylinos.cn/support/trial/ → https://iso.kylinos.cn/web_pungi/download/cdn/jZDL6iwJVUtKQIHClOo4pcRd1eg5qy0T/ 两级解析得到；覆盖架构标签 飞腾版",
+      "head": {
+        "url": "https://iso.kylinos.cn/web_pungi/download/cdn/jZDL6iwJVUtKQIHClOo4pcRd1eg5qy0T/Kylin-Desktop-V11-2603-Release-20260228-ARM64.iso",
+        "final_url": "https://iso.kylinos.cn/web_pungi/download/cdn/jZDL6iwJVUtKQIHClOo4pcRd1eg5qy0T/Kylin-Desktop-V11-2603-Release-20260228-ARM64.iso",
+        "method": "HEAD(-L)",
+        "http_code": 200,
+        "headers": "HTTP/1.1 200 Connection established\n\nHTTP/2 200 \nlast-modified: Sat, 28 Feb 2026 08:42:19 GMT\netag: \"1f4203000-64bde54e46b6a\"\nserver: nginx/1.18.0 (Ubuntu)\ncontent-type: application/x-iso9660-image\ncontent-length: 8390717440\naccept-ranges: bytes\ndate: Fri, 28 Aug 2026 14:53:06 GMT\neo-log-uuid: 13229283709525079106\neo-cache-status: HIT\n\n\n__EFF__https://iso.kylinos.cn/web_pungi/download/cdn/jZDL6iwJVUtKQIHClOo4pcRd1eg5qy0T/Kylin-Desktop-V11-2603-Release-20260228-ARM64.iso",
+        "curl_exit": 0,
+        "stderr": "",
+        "wall_s": 4.989
+      },
+      "range": {
+        "url": "https://iso.kylinos.cn/web_pungi/download/cdn/jZDL6iwJVUtKQIHClOo4pcRd1eg5qy0T/Kylin-Desktop-V11-2603-Release-20260228-ARM64.iso",
+        "method": "GET range 0-1048575",
+        "http_code": "206",
+        "bytes": "1048576",
+        "iso9660_magic_at_32769": "0000000   C   D   0   0   1",
+        "curl_exit": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "kylin_Kylin-Desktop-V11-2603-Release-20260228-X86_64",
+      "vendor": "麒麟软件",
+      "url": "https://iso.kylinos.cn/web_pungi/download/cdn/5Kmv3q98GLtFdMQSDTOe6wr4ZcnpXVCb/Kylin-Desktop-V11-2603-Release-20260228-X86_64.iso",
+      "note": "由 https://www.kylinos.cn/support/trial/ → https://iso.kylinos.cn/web_pungi/download/cdn/5Kmv3q98GLtFdMQSDTOe6wr4ZcnpXVCb/ 两级解析得到；覆盖架构标签 Intel/AMD/兆芯/海光版",
+      "head": {
+        "url": "https://iso.kylinos.cn/web_pungi/download/cdn/5Kmv3q98GLtFdMQSDTOe6wr4ZcnpXVCb/Kylin-Desktop-V11-2603-Release-20260228-X86_64.iso",
+        "final_url": "https://iso.kylinos.cn/web_pungi/download/cdn/5Kmv3q98GLtFdMQSDTOe6wr4ZcnpXVCb/Kylin-Desktop-V11-2603-Release-20260228-X86_64.iso",
+        "method": "HEAD(-L)",
+        "http_code": 200,
+        "headers": "HTTP/1.1 200 Connection established\n\nHTTP/2 200 \nlast-modified: Sat, 28 Feb 2026 08:39:02 GMT\netag: \"1e8fc4000-64bde492ffe82\"\nserver: nginx/1.18.0 (Ubuntu)\ncontent-type: application/x-iso9660-image\ncontent-length: 8203812864\naccept-ranges: bytes\ndate: Fri, 28 Aug 2026 14:53:12 GMT\neo-log-uuid: 16000893586946883535\neo-cache-status: HIT\n\n\n__EFF__https://iso.kylinos.cn/web_pungi/download/cdn/5Kmv3q98GLtFdMQSDTOe6wr4ZcnpXVCb/Kylin-Desktop-V11-2603-Release-20260228-X86_64.iso",
+        "curl_exit": 0,
+        "stderr": "",
+        "wall_s": 0.966
+      },
+      "range": {
+        "url": "https://iso.kylinos.cn/web_pungi/download/cdn/5Kmv3q98GLtFdMQSDTOe6wr4ZcnpXVCb/Kylin-Desktop-V11-2603-Release-20260228-X86_64.iso",
+        "method": "GET range 0-1048575",
+        "http_code": "206",
+        "bytes": "1048576",
+        "iso9660_magic_at_32769": "0000000   C   D   0   0   1",
+        "curl_exit": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "kylin_Kylin-Desktop-V11-2603-Release-20260228-Loong64",
+      "vendor": "麒麟软件",
+      "url": "https://iso.kylinos.cn/web_pungi/download/cdn/XGdrwCxy7U5S68J4okfRAluc3V2msbZE/Kylin-Desktop-V11-2603-Release-20260228-Loong64.iso",
+      "note": "由 https://www.kylinos.cn/support/trial/ → https://iso.kylinos.cn/web_pungi/download/cdn/XGdrwCxy7U5S68J4okfRAluc3V2msbZE/ 两级解析得到；覆盖架构标签 龙芯版",
+      "head": {
+        "url": "https://iso.kylinos.cn/web_pungi/download/cdn/XGdrwCxy7U5S68J4okfRAluc3V2msbZE/Kylin-Desktop-V11-2603-Release-20260228-Loong64.iso",
+        "final_url": "https://iso.kylinos.cn/web_pungi/download/cdn/XGdrwCxy7U5S68J4okfRAluc3V2msbZE/Kylin-Desktop-V11-2603-Release-20260228-Loong64.iso",
+        "method": "HEAD(-L)",
+        "http_code": 200,
+        "headers": "HTTP/1.1 200 Connection established\n\nHTTP/2 200 \nlast-modified: Sat, 28 Feb 2026 08:45:18 GMT\netag: \"160c7a800-64bde5f8fb46a\"\nserver: nginx/1.18.0 (Ubuntu)\ncontent-type: application/x-iso9660-image\ncontent-length: 5918664704\naccept-ranges: bytes\ndate: Fri, 28 Aug 2026 14:53:22 GMT\neo-log-uuid: 16469843100215588217\neo-cache-status: HIT\n\n\n__EFF__https://iso.kylinos.cn/web_pungi/download/cdn/XGdrwCxy7U5S68J4okfRAluc3V2msbZE/Kylin-Desktop-V11-2603-Release-20260228-Loong64.iso",
+        "curl_exit": 0,
+        "stderr": "",
+        "wall_s": 0.925
+      },
+      "range": {
+        "url": "https://iso.kylinos.cn/web_pungi/download/cdn/XGdrwCxy7U5S68J4okfRAluc3V2msbZE/Kylin-Desktop-V11-2603-Release-20260228-Loong64.iso",
+        "method": "GET range 0-1048575",
+        "http_code": "206",
+        "bytes": "1048576",
+        "iso9660_magic_at_32769": "0000000   C   D   0   0   1",
+        "curl_exit": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "kylin_Kylin-Desktop-V11-2603-Release-20260228-SW64",
+      "vendor": "麒麟软件",
+      "url": "https://iso.kylinos.cn/web_pungi/download/cdn/2AQEDUe6GMtXpsoBPdHwgbC3uqOFj9vJ/Kylin-Desktop-V11-2603-Release-20260228-SW64.iso",
+      "note": "由 https://www.kylinos.cn/support/trial/ → https://iso.kylinos.cn/web_pungi/download/cdn/2AQEDUe6GMtXpsoBPdHwgbC3uqOFj9vJ/ 两级解析得到；覆盖架构标签 申威版",
+      "head": {
+        "url": "https://iso.kylinos.cn/web_pungi/download/cdn/2AQEDUe6GMtXpsoBPdHwgbC3uqOFj9vJ/Kylin-Desktop-V11-2603-Release-20260228-SW64.iso",
+        "final_url": "https://iso.kylinos.cn/web_pungi/download/cdn/2AQEDUe6GMtXpsoBPdHwgbC3uqOFj9vJ/Kylin-Desktop-V11-2603-Release-20260228-SW64.iso",
+        "method": "HEAD(-L)",
+        "http_code": 200,
+        "headers": "HTTP/1.1 200 Connection established\n\nHTTP/2 200 \nlast-modified: Sat, 28 Feb 2026 08:47:48 GMT\netag: \"16d0a9800-64bde6884630a\"\nserver: nginx/1.18.0 (Ubuntu)\ncontent-type: application/x-iso9660-image\ncontent-length: 6124378112\naccept-ranges: bytes\ndate: Fri, 28 Aug 2026 14:53:25 GMT\neo-log-uuid: 13123905321384817609\neo-cache-status: HIT\n\n\n__EFF__https://iso.kylinos.cn/web_pungi/download/cdn/2AQEDUe6GMtXpsoBPdHwgbC3uqOFj9vJ/Kylin-Desktop-V11-2603-Release-20260228-SW64.iso",
+        "curl_exit": 0,
+        "stderr": "",
+        "wall_s": 1.408
+      },
+      "range": {
+        "url": "https://iso.kylinos.cn/web_pungi/download/cdn/2AQEDUe6GMtXpsoBPdHwgbC3uqOFj9vJ/Kylin-Desktop-V11-2603-Release-20260228-SW64.iso",
+        "method": "GET range 0-1048575",
+        "http_code": "206",
+        "bytes": "1048576",
+        "iso9660_magic_at_32769": "0000000   C   D   0   0   1",
+        "curl_exit": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "kylin_Kylin-Desktop-V10-SP1-2503-Release-20250430-X86_64",
+      "vendor": "麒麟软件",
+      "url": "https://iso.kylinos.cn/web_pungi/download/cdn/N1kIGe0WnfAMilFVURgrC75szThH6QKc/Kylin-Desktop-V10-SP1-2503-Release-20250430-X86_64.iso",
+      "note": "由 https://www.kylinos.cn/support/trial/ → https://iso.kylinos.cn/web_pungi/download/cdn/N1kIGe0WnfAMilFVURgrC75szThH6QKc/ 两级解析得到；覆盖架构标签 兆芯版/海光版",
+      "head": {
+        "url": "https://iso.kylinos.cn/web_pungi/download/cdn/N1kIGe0WnfAMilFVURgrC75szThH6QKc/Kylin-Desktop-V10-SP1-2503-Release-20250430-X86_64.iso",
+        "final_url": "https://iso.kylinos.cn/web_pungi/download/cdn/N1kIGe0WnfAMilFVURgrC75szThH6QKc/Kylin-Desktop-V10-SP1-2503-Release-20250430-X86_64.iso",
+        "method": "HEAD(-L)",
+        "http_code": 200,
+        "headers": "HTTP/1.1 200 Connection established\n\nHTTP/2 200 \nlast-modified: Wed, 30 Apr 2025 06:37:59 GMT\netag: \"11cc8e800-633f92883510c\"\nserver: nginx/1.18.0 (Ubuntu)\ncontent-type: application/x-iso9660-image\ncontent-length: 4777895936\naccept-ranges: bytes\ndate: Fri, 28 Aug 2026 14:53:31 GMT\neo-log-uuid: 11274090943977260202\neo-cache-status: HIT\n\n\n__EFF__https://iso.kylinos.cn/web_pungi/download/cdn/N1kIGe0WnfAMilFVURgrC75szThH6QKc/Kylin-Desktop-V10-SP1-2503-Release-20250430-X86_64.iso",
+        "curl_exit": 0,
+        "stderr": "",
+        "wall_s": 0.916
+      },
+      "range": {
+        "url": "https://iso.kylinos.cn/web_pungi/download/cdn/N1kIGe0WnfAMilFVURgrC75szThH6QKc/Kylin-Desktop-V10-SP1-2503-Release-20250430-X86_64.iso",
+        "method": "GET range 0-1048575",
+        "http_code": "206",
+        "bytes": "1048576",
+        "iso9660_magic_at_32769": "0000000   C   D   0   0   1",
+        "curl_exit": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "kylin_Kylin-Desktop-V10-SP1-2503-Release-20250430-ARM64",
+      "vendor": "麒麟软件",
+      "url": "https://iso.kylinos.cn/web_pungi/download/cdn/i8JVstPLwnSjzaFpgr6f74mdhBlq1N5Y/Kylin-Desktop-V10-SP1-2503-Release-20250430-ARM64.iso",
+      "note": "由 https://www.kylinos.cn/support/trial/ → https://iso.kylinos.cn/web_pungi/download/cdn/i8JVstPLwnSjzaFpgr6f74mdhBlq1N5Y/ 两级解析得到；覆盖架构标签 飞腾版/鲲鹏版",
+      "head": {
+        "url": "https://iso.kylinos.cn/web_pungi/download/cdn/i8JVstPLwnSjzaFpgr6f74mdhBlq1N5Y/Kylin-Desktop-V10-SP1-2503-Release-20250430-ARM64.iso",
+        "final_url": "https://iso.kylinos.cn/web_pungi/download/cdn/i8JVstPLwnSjzaFpgr6f74mdhBlq1N5Y/Kylin-Desktop-V10-SP1-2503-Release-20250430-ARM64.iso",
+        "method": "HEAD(-L)",
+        "http_code": 200,
+        "headers": "HTTP/1.1 200 Connection established\n\nHTTP/2 200 \nlast-modified: Wed, 30 Apr 2025 06:01:00 GMT\netag: \"12a106000-633f8a43726f8\"\nserver: nginx/1.18.0 (Ubuntu)\ncontent-type: application/x-iso9660-image\ncontent-length: 5000683520\naccept-ranges: bytes\ndate: Fri, 28 Aug 2026 14:53:37 GMT\neo-log-uuid: 15885122304761411272\neo-cache-status: HIT\n\n\n__EFF__https://iso.kylinos.cn/web_pungi/download/cdn/i8JVstPLwnSjzaFpgr6f74mdhBlq1N5Y/Kylin-Desktop-V10-SP1-2503-Release-20250430-ARM64.iso",
+        "curl_exit": 0,
+        "stderr": "",
+        "wall_s": 1.919
+      },
+      "range": {
+        "url": "https://iso.kylinos.cn/web_pungi/download/cdn/i8JVstPLwnSjzaFpgr6f74mdhBlq1N5Y/Kylin-Desktop-V10-SP1-2503-Release-20250430-ARM64.iso",
+        "method": "GET range 0-1048575",
+        "http_code": "206",
+        "bytes": "1048576",
+        "iso9660_magic_at_32769": "0000000   C   D   0   0   1",
+        "curl_exit": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "kylin_Kylin-Desktop-V10-SP1-2403-Release-20240430-mips64el",
+      "vendor": "麒麟软件",
+      "url": "https://iso.kylinos.cn/web_pungi/download/cdn/GCtcK2uDVhp9YxnmXli6bwQoy5HzOAqr/Kylin-Desktop-V10-SP1-2403-Release-20240430-mips64el.iso",
+      "note": "由 https://www.kylinos.cn/support/trial/ → https://iso.kylinos.cn/web_pungi/download/cdn/GCtcK2uDVhp9YxnmXli6bwQoy5HzOAqr/ 两级解析得到；覆盖架构标签 龙芯3A4000-mips64el",
+      "head": {
+        "url": "https://iso.kylinos.cn/web_pungi/download/cdn/GCtcK2uDVhp9YxnmXli6bwQoy5HzOAqr/Kylin-Desktop-V10-SP1-2403-Release-20240430-mips64el.iso",
+        "final_url": "https://iso.kylinos.cn/web_pungi/download/cdn/GCtcK2uDVhp9YxnmXli6bwQoy5HzOAqr/Kylin-Desktop-V10-SP1-2403-Release-20240430-mips64el.iso",
+        "method": "HEAD(-L)",
+        "http_code": 200,
+        "headers": "HTTP/1.1 200 Connection established\n\nHTTP/2 200 \nlast-modified: Mon, 09 Dec 2024 02:22:17 GMT\netag: \"d4ad6800-628cd08911a6d\"\nserver: nginx/1.18.0 (Ubuntu)\ncontent-type: application/x-iso9660-image\ncontent-length: 3568134144\naccept-ranges: bytes\ndate: Fri, 28 Aug 2026 14:53:42 GMT\neo-log-uuid: 8982750566399581552\neo-cache-status: HIT\n\n\n__EFF__https://iso.kylinos.cn/web_pungi/download/cdn/GCtcK2uDVhp9YxnmXli6bwQoy5HzOAqr/Kylin-Desktop-V10-SP1-2403-Release-20240430-mips64el.iso",
+        "curl_exit": 0,
+        "stderr": "",
+        "wall_s": 0.917
+      },
+      "range": {
+        "url": "https://iso.kylinos.cn/web_pungi/download/cdn/GCtcK2uDVhp9YxnmXli6bwQoy5HzOAqr/Kylin-Desktop-V10-SP1-2403-Release-20240430-mips64el.iso",
+        "method": "GET range 0-1048575",
+        "http_code": "206",
+        "bytes": "1048576",
+        "iso9660_magic_at_32769": "0000000   C   D   0   0   1",
+        "curl_exit": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "kylin_Kylin-Desktop-V10-SP1-2503-Release-20250430-LoongArch64",
+      "vendor": "麒麟软件",
+      "url": "https://iso.kylinos.cn/web_pungi/download/cdn/j1m5tfWsvMY7Gdez0bhrFxcaZRpyDUPi/Kylin-Desktop-V10-SP1-2503-Release-20250430-LoongArch64.iso",
+      "note": "由 https://www.kylinos.cn/support/trial/ → https://iso.kylinos.cn/web_pungi/download/cdn/j1m5tfWsvMY7Gdez0bhrFxcaZRpyDUPi/ 两级解析得到；覆盖架构标签 龙芯3A5000-LoongArch64",
+      "head": {
+        "url": "https://iso.kylinos.cn/web_pungi/download/cdn/j1m5tfWsvMY7Gdez0bhrFxcaZRpyDUPi/Kylin-Desktop-V10-SP1-2503-Release-20250430-LoongArch64.iso",
+        "final_url": "https://iso.kylinos.cn/web_pungi/download/cdn/j1m5tfWsvMY7Gdez0bhrFxcaZRpyDUPi/Kylin-Desktop-V10-SP1-2503-Release-20250430-LoongArch64.iso",
+        "method": "HEAD(-L)",
+        "http_code": 200,
+        "headers": "HTTP/1.1 200 Connection established\n\nHTTP/2 200 \nlast-modified: Wed, 30 Apr 2025 06:19:40 GMT\netag: \"10f8fd000-633f8e6f7dd3e\"\nserver: nginx/1.18.0 (Ubuntu)\ncontent-type: application/x-iso9660-image\ncontent-length: 4556050432\naccept-ranges: bytes\ndate: Fri, 28 Aug 2026 14:53:48 GMT\neo-log-uuid: 15189699598563863382\neo-cache-status: HIT\n\n\n__EFF__https://iso.kylinos.cn/web_pungi/download/cdn/j1m5tfWsvMY7Gdez0bhrFxcaZRpyDUPi/Kylin-Desktop-V10-SP1-2503-Release-20250430-LoongArch64.iso",
+        "curl_exit": 0,
+        "stderr": "",
+        "wall_s": 1.615
+      },
+      "range": {
+        "url": "https://iso.kylinos.cn/web_pungi/download/cdn/j1m5tfWsvMY7Gdez0bhrFxcaZRpyDUPi/Kylin-Desktop-V10-SP1-2503-Release-20250430-LoongArch64.iso",
+        "method": "GET range 0-1048575",
+        "http_code": "206",
+        "bytes": "1048576",
+        "iso9660_magic_at_32769": "0000000   C   D   0   0   1",
+        "curl_exit": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "kylin_Kylin-Desktop-V10-SP1-2503-Release-20250430-SW64",
+      "vendor": "麒麟软件",
+      "url": "https://iso.kylinos.cn/web_pungi/download/cdn/yqZFO7w5DBY9Ajh2CaSxUnsGHQTg0PVp/Kylin-Desktop-V10-SP1-2503-Release-20250430-SW64.iso",
+      "note": "由 https://www.kylinos.cn/support/trial/ → https://iso.kylinos.cn/web_pungi/download/cdn/yqZFO7w5DBY9Ajh2CaSxUnsGHQTg0PVp/ 两级解析得到；覆盖架构标签 申威版",
+      "head": {
+        "url": "https://iso.kylinos.cn/web_pungi/download/cdn/yqZFO7w5DBY9Ajh2CaSxUnsGHQTg0PVp/Kylin-Desktop-V10-SP1-2503-Release-20250430-SW64.iso",
+        "final_url": "https://iso.kylinos.cn/web_pungi/download/cdn/yqZFO7w5DBY9Ajh2CaSxUnsGHQTg0PVp/Kylin-Desktop-V10-SP1-2503-Release-20250430-SW64.iso",
+        "method": "HEAD(-L)",
+        "http_code": 200,
+        "headers": "HTTP/1.1 200 Connection established\n\nHTTP/2 200 \nlast-modified: Wed, 30 Apr 2025 06:34:25 GMT\netag: \"eef6c800-633f91bbc5e33\"\nserver: nginx/1.18.0 (Ubuntu)\ncontent-type: application/x-iso9660-image\ncontent-length: 4009150464\naccept-ranges: bytes\ndate: Fri, 28 Aug 2026 14:53:53 GMT\neo-log-uuid: 9272942475466380041\neo-cache-status: HIT\n\n\n__EFF__https://iso.kylinos.cn/web_pungi/download/cdn/yqZFO7w5DBY9Ajh2CaSxUnsGHQTg0PVp/Kylin-Desktop-V10-SP1-2503-Release-20250430-SW64.iso",
+        "curl_exit": 0,
+        "stderr": "",
+        "wall_s": 1.072
+      },
+      "range": {
+        "url": "https://iso.kylinos.cn/web_pungi/download/cdn/yqZFO7w5DBY9Ajh2CaSxUnsGHQTg0PVp/Kylin-Desktop-V10-SP1-2503-Release-20250430-SW64.iso",
+        "method": "GET range 0-1048575",
+        "http_code": "206",
+        "bytes": "1048576",
+        "iso9660_magic_at_32769": "0000000   C   D   0   0   1",
+        "curl_exit": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "kylin_Kylin-Desktop-V10-SP1-2503-HWE-Release-20250430-X86_64",
+      "vendor": "麒麟软件",
+      "url": "https://iso.kylinos.cn/web_pungi/download/cdn/79jAZvyiVrMUbQ8KDWRNLp4Bt36swzfP/Kylin-Desktop-V10-SP1-2503-HWE-Release-20250430-X86_64.iso",
+      "note": "由 https://www.kylinos.cn/support/trial/ → https://iso.kylinos.cn/web_pungi/download/cdn/79jAZvyiVrMUbQ8KDWRNLp4Bt36swzfP/ 两级解析得到；覆盖架构标签 Intel（不包括12代）",
+      "head": {
+        "url": "https://iso.kylinos.cn/web_pungi/download/cdn/79jAZvyiVrMUbQ8KDWRNLp4Bt36swzfP/Kylin-Desktop-V10-SP1-2503-HWE-Release-20250430-X86_64.iso",
+        "final_url": "https://iso.kylinos.cn/web_pungi/download/cdn/79jAZvyiVrMUbQ8KDWRNLp4Bt36swzfP/Kylin-Desktop-V10-SP1-2503-HWE-Release-20250430-X86_64.iso",
+        "method": "HEAD(-L)",
+        "http_code": 200,
+        "headers": "HTTP/1.1 200 Connection established\n\nHTTP/2 200 \nlast-modified: Wed, 30 Apr 2025 05:58:44 GMT\netag: \"1186d6000-633f89c1df2bb\"\nserver: nginx/1.18.0 (Ubuntu)\ncontent-type: application/x-iso9660-image\ncontent-length: 4704788480\naccept-ranges: bytes\ndate: Fri, 28 Aug 2026 14:54:02 GMT\neo-log-uuid: 17914458999360423515\neo-cache-status: HIT\n\n\n__EFF__https://iso.kylinos.cn/web_pungi/download/cdn/79jAZvyiVrMUbQ8KDWRNLp4Bt36swzfP/Kylin-Desktop-V10-SP1-2503-HWE-Release-20250430-X86_64.iso",
+        "curl_exit": 0,
+        "stderr": "",
+        "wall_s": 3.355
+      },
+      "range": {
+        "url": "https://iso.kylinos.cn/web_pungi/download/cdn/79jAZvyiVrMUbQ8KDWRNLp4Bt36swzfP/Kylin-Desktop-V10-SP1-2503-HWE-Release-20250430-X86_64.iso",
+        "method": "GET range 0-1048575",
+        "http_code": "206",
+        "bytes": "1048576",
+        "iso9660_magic_at_32769": "0000000   C   D   0   0   1",
+        "curl_exit": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "kylin_Kylin-Desktop-V10-SP1-2503-HWE-PP-Release-20250430-X86_64",
+      "vendor": "麒麟软件",
+      "url": "https://iso.kylinos.cn/web_pungi/download/cdn/oLNq59PmxHAe08TrE6I2bhfl3jRJynBt/Kylin-Desktop-V10-SP1-2503-HWE-PP-Release-20250430-X86_64.iso",
+      "note": "由 https://www.kylinos.cn/support/trial/ → https://iso.kylinos.cn/web_pungi/download/cdn/oLNq59PmxHAe08TrE6I2bhfl3jRJynBt/ 两级解析得到；覆盖架构标签 Intel（包括12代）",
+      "head": {
+        "url": "https://iso.kylinos.cn/web_pungi/download/cdn/oLNq59PmxHAe08TrE6I2bhfl3jRJynBt/Kylin-Desktop-V10-SP1-2503-HWE-PP-Release-20250430-X86_64.iso",
+        "final_url": "https://iso.kylinos.cn/web_pungi/download/cdn/oLNq59PmxHAe08TrE6I2bhfl3jRJynBt/Kylin-Desktop-V10-SP1-2503-HWE-PP-Release-20250430-X86_64.iso",
+        "method": "HEAD(-L)",
+        "http_code": 200,
+        "headers": "HTTP/1.1 200 Connection established\n\nHTTP/2 200 \nlast-modified: Wed, 30 Apr 2025 06:04:54 GMT\netag: \"119090800-633f8b226c236\"\nserver: nginx/1.18.0 (Ubuntu)\ncontent-type: application/x-iso9660-image\ncontent-length: 4714989568\naccept-ranges: bytes\ndate: Fri, 28 Aug 2026 14:54:09 GMT\neo-log-uuid: 17679449456316124765\neo-cache-status: HIT\n\n\n__EFF__https://iso.kylinos.cn/web_pungi/download/cdn/oLNq59PmxHAe08TrE6I2bhfl3jRJynBt/Kylin-Desktop-V10-SP1-2503-HWE-PP-Release-20250430-X86_64.iso",
+        "curl_exit": 0,
+        "stderr": "",
+        "wall_s": 2.772
+      },
+      "range": {
+        "url": "https://iso.kylinos.cn/web_pungi/download/cdn/oLNq59PmxHAe08TrE6I2bhfl3jRJynBt/Kylin-Desktop-V10-SP1-2503-HWE-PP-Release-20250430-X86_64.iso",
+        "method": "GET range 0-1048575",
+        "http_code": "206",
+        "bytes": "1048576",
+        "iso9660_magic_at_32769": "0000000   C   D   0   0   1",
+        "curl_exit": 0,
+        "stderr": ""
+      }
+    }
+  ],
+  "kylin_iso_resolution": {
+    "trial_page": {
+      "url": "https://www.kylinos.cn/support/trial/",
+      "http_code": "200",
+      "bytes": 437416,
+      "curl_code": "200"
+    },
+    "n_download_entries": 38,
+    "n_distinct_tokens": 27,
+    "resolved": [
+      {
+        "share_url": "https://iso.kylinos.cn/web_pungi/download/cdn/j48wuqBDX129pAnHN0raFZOhcJ7boEQf/",
+        "products": [
+          "银河麒麟高级服务器操作系统V11 展开"
+        ],
+        "arch_labels": [
+          "X86版",
+          "兆芯版",
+          "海光版"
+        ],
+        "share_page_exit": 0,
+        "iso_filenames": [
+          "Kylin-Server-V11-2503-Release-General-20250715-X86_64.iso"
+        ],
+        "direct_urls": [
+          "https://iso.kylinos.cn/web_pungi/download/cdn/j48wuqBDX129pAnHN0raFZOhcJ7boEQf/Kylin-Server-V11-2503-Release-General-20250715-X86_64.iso"
+        ]
+      },
+      {
+        "share_url": "https://iso.kylinos.cn/web_pungi/download/cdn/WMe7UrQI2mx0LY1nPfbSTCv83sypjioa/",
+        "products": [
+          "银河麒麟高级服务器操作系统V11 展开"
+        ],
+        "arch_labels": [
+          "ARM64版",
+          "飞腾版",
+          "鲲鹏版"
+        ],
+        "share_page_exit": 0,
+        "iso_filenames": [
+          "Kylin-Server-V11-2503-Release-General-20250715-ARM64.iso"
+        ],
+        "direct_urls": [
+          "https://iso.kylinos.cn/web_pungi/download/cdn/WMe7UrQI2mx0LY1nPfbSTCv83sypjioa/Kylin-Server-V11-2503-Release-General-20250715-ARM64.iso"
+        ]
+      },
+      {
+        "share_url": "https://iso.kylinos.cn/web_pungi/download/cdn/JoL8fR3sj45w72iODGtmMkFUInAZQSWz/",
+        "products": [
+          "银河麒麟高级服务器操作系统V11 展开"
+        ],
+        "arch_labels": [
+          "龙芯版"
+        ],
+        "share_page_exit": 0,
+        "iso_filenames": [
+          "Kylin-Server-V11-2503-Release-General-20250715-LoongArch64.iso"
+        ],
+        "direct_urls": [
+          "https://iso.kylinos.cn/web_pungi/download/cdn/JoL8fR3sj45w72iODGtmMkFUInAZQSWz/Kylin-Server-V11-2503-Release-General-20250715-LoongArch64.iso"
+        ]
+      },
+      {
+        "share_url": "https://iso.kylinos.cn/web_pungi/download/cdn/jZDL6iwJVUtKQIHClOo4pcRd1eg5qy0T/",
+        "products": [
+          "银河麒麟桌面操作系统V11 展开"
+        ],
+        "arch_labels": [
+          "飞腾版"
+        ],
+        "share_page_exit": 0,
+        "iso_filenames": [
+          "Kylin-Desktop-V11-2603-Release-20260228-ARM64.iso"
+        ],
+        "direct_urls": [
+          "https://iso.kylinos.cn/web_pungi/download/cdn/jZDL6iwJVUtKQIHClOo4pcRd1eg5qy0T/Kylin-Desktop-V11-2603-Release-20260228-ARM64.iso"
+        ]
+      },
+      {
+        "share_url": "https://iso.kylinos.cn/web_pungi/download/cdn/5Kmv3q98GLtFdMQSDTOe6wr4ZcnpXVCb/",
+        "products": [
+          "银河麒麟桌面操作系统V11 展开"
+        ],
+        "arch_labels": [
+          "Intel/AMD",
+          "兆芯/海光版"
+        ],
+        "share_page_exit": 0,
+        "iso_filenames": [
+          "Kylin-Desktop-V11-2603-Release-20260228-X86_64.iso"
+        ],
+        "direct_urls": [
+          "https://iso.kylinos.cn/web_pungi/download/cdn/5Kmv3q98GLtFdMQSDTOe6wr4ZcnpXVCb/Kylin-Desktop-V11-2603-Release-20260228-X86_64.iso"
+        ]
+      },
+      {
+        "share_url": "https://iso.kylinos.cn/web_pungi/download/cdn/XGdrwCxy7U5S68J4okfRAluc3V2msbZE/",
+        "products": [
+          "银河麒麟桌面操作系统V11 展开"
+        ],
+        "arch_labels": [
+          "龙芯版"
+        ],
+        "share_page_exit": 0,
+        "iso_filenames": [
+          "Kylin-Desktop-V11-2603-Release-20260228-Loong64.iso"
+        ],
+        "direct_urls": [
+          "https://iso.kylinos.cn/web_pungi/download/cdn/XGdrwCxy7U5S68J4okfRAluc3V2msbZE/Kylin-Desktop-V11-2603-Release-20260228-Loong64.iso"
+        ]
+      },
+      {
+        "share_url": "https://iso.kylinos.cn/web_pungi/download/cdn/2AQEDUe6GMtXpsoBPdHwgbC3uqOFj9vJ/",
+        "products": [
+          "银河麒麟桌面操作系统V11 展开"
+        ],
+        "arch_labels": [
+          "申威版"
+        ],
+        "share_page_exit": 0,
+        "iso_filenames": [
+          "Kylin-Desktop-V11-2603-Release-20260228-SW64.iso"
+        ],
+        "direct_urls": [
+          "https://iso.kylinos.cn/web_pungi/download/cdn/2AQEDUe6GMtXpsoBPdHwgbC3uqOFj9vJ/Kylin-Desktop-V11-2603-Release-20260228-SW64.iso"
+        ]
+      },
+      {
+        "share_url": "https://iso.kylinos.cn/web_pungi/download/cdn/bzhWCpanIXV2rtOU4jsdo1T59FGqvBPS/",
+        "products": [
+          "银河麒麟高级服务器操作系统V10 展开"
+        ],
+        "arch_labels": [
+          "X86版",
+          "兆芯版",
+          "海光版"
+        ],
+        "share_page_exit": 0,
+        "iso_filenames": [
+          "Kylin-Server-V10-SP3-2403-Release-20240426-X86_64.iso"
+        ],
+        "direct_urls": [
+          "https://iso.kylinos.cn/web_pungi/download/cdn/bzhWCpanIXV2rtOU4jsdo1T59FGqvBPS/Kylin-Server-V10-SP3-2403-Release-20240426-X86_64.iso"
+        ]
+      },
+      {
+        "share_url": "https://iso.kylinos.cn/web_pungi/download/cdn/fmUqRnOrxXzIM5wNAhbVpJyCYK26Gi4D/",
+        "products": [
+          "银河麒麟高级服务器操作系统V10 展开"
+        ],
+        "arch_labels": [
+          "ARM64版",
+          "飞腾版",
+          "鲲鹏版"
+        ],
+        "share_page_exit": 0,
+        "iso_filenames": [
+          "Kylin-Server-V10-SP3-2403-Release-20240426-ARM64.iso"
+        ],
+        "direct_urls": [
+          "https://iso.kylinos.cn/web_pungi/download/cdn/fmUqRnOrxXzIM5wNAhbVpJyCYK26Gi4D/Kylin-Server-V10-SP3-2403-Release-20240426-ARM64.iso"
+        ]
+      },
+      {
+        "share_url": "https://iso.kylinos.cn/web_pungi/download/cdn/gXEaoZSIc1dhbn8vPqwLQstjlx23T50D/",
+        "products": [
+          "银河麒麟高级服务器操作系统V10 展开"
+        ],
+        "arch_labels": [
+          "龙芯-LoongArch64"
+        ],
+        "share_page_exit": 0,
+        "iso_filenames": [
+          "Kylin-Server-V10-SP3-2403-Release-20240426-LoongArch64.iso"
+        ],
+        "direct_urls": [
+          "https://iso.kylinos.cn/web_pungi/download/cdn/gXEaoZSIc1dhbn8vPqwLQstjlx23T50D/Kylin-Server-V10-SP3-2403-Release-20240426-LoongArch64.iso"
+        ]
+      },
+      {
+        "share_url": "https://iso.kylinos.cn/web_pungi/download/cdn/QXY34TutUVac9M0POfDCwhRIHm5vEkBn/",
+        "products": [
+          "银河麒麟高级服务器操作系统V10 展开"
+        ],
+        "arch_labels": [
+          "龙芯-MIPS64el"
+        ],
+        "share_page_exit": 0,
+        "iso_filenames": [
+          "Kylin-Server-V10-SP1-Release-Build18-20210809-MIPS64el.iso"
+        ],
+        "direct_urls": [
+          "https://iso.kylinos.cn/web_pungi/download/cdn/QXY34TutUVac9M0POfDCwhRIHm5vEkBn/Kylin-Server-V10-SP1-Release-Build18-20210809-MIPS64el.iso"
+        ]
+      },
+      {
+        "share_url": "https://iso.kylinos.cn/web_pungi/download/cdn/oPhd1uyZWAxXfcC3lbwT7K6k2rqRVaED/",
+        "products": [
+          "银河麒麟高级服务器操作系统V10 展开"
+        ],
+        "arch_labels": [
+          "申威sw3231芯片版"
+        ],
+        "share_page_exit": 0,
+        "iso_filenames": [
+          "Kylin-Server-V10-SP3-General-Release-2303-sw64.iso"
+        ],
+        "direct_urls": [
+          "https://iso.kylinos.cn/web_pungi/download/cdn/oPhd1uyZWAxXfcC3lbwT7K6k2rqRVaED/Kylin-Server-V10-SP3-General-Release-2303-sw64.iso"
+        ]
+      },
+      {
+        "share_url": "https://iso.kylinos.cn/web_pungi/download/cdn/HDUpJdfs0Ar1Vwg6ekRqSKZ8QMbPcICu/",
+        "products": [
+          "银河麒麟高级服务器操作系统V10 展开"
+        ],
+        "arch_labels": [
+          "申威WX-H8000芯片版"
+        ],
+        "share_page_exit": 0,
+        "iso_filenames": [
+          "Kylin-Server-V10-SP3-2503-Release-20250314-SW64.iso"
+        ],
+        "direct_urls": [
+          "https://iso.kylinos.cn/web_pungi/download/cdn/HDUpJdfs0Ar1Vwg6ekRqSKZ8QMbPcICu/Kylin-Server-V10-SP3-2503-Release-20250314-SW64.iso"
+        ]
+      },
+      {
+        "share_url": "https://iso.kylinos.cn/web_pungi/download/cdn/N1kIGe0WnfAMilFVURgrC75szThH6QKc/",
+        "products": [
+          "银河麒麟桌面操作系统V10 展开"
+        ],
+        "arch_labels": [
+          "兆芯版",
+          "海光版"
+        ],
+        "share_page_exit": 0,
+        "iso_filenames": [
+          "Kylin-Desktop-V10-SP1-2503-Release-20250430-X86_64.iso"
+        ],
+        "direct_urls": [
+          "https://iso.kylinos.cn/web_pungi/download/cdn/N1kIGe0WnfAMilFVURgrC75szThH6QKc/Kylin-Desktop-V10-SP1-2503-Release-20250430-X86_64.iso"
+        ]
+      },
+      {
+        "share_url": "https://iso.kylinos.cn/web_pungi/download/cdn/i8JVstPLwnSjzaFpgr6f74mdhBlq1N5Y/",
+        "products": [
+          "银河麒麟桌面操作系统V10 展开"
+        ],
+        "arch_labels": [
+          "飞腾版",
+          "鲲鹏版"
+        ],
+        "share_page_exit": 0,
+        "iso_filenames": [
+          "Kylin-Desktop-V10-SP1-2503-Release-20250430-ARM64.iso"
+        ],
+        "direct_urls": [
+          "https://iso.kylinos.cn/web_pungi/download/cdn/i8JVstPLwnSjzaFpgr6f74mdhBlq1N5Y/Kylin-Desktop-V10-SP1-2503-Release-20250430-ARM64.iso"
+        ]
+      },
+      {
+        "share_url": "https://iso.kylinos.cn/web_pungi/download/cdn/GCtcK2uDVhp9YxnmXli6bwQoy5HzOAqr/",
+        "products": [
+          "银河麒麟桌面操作系统V10 展开"
+        ],
+        "arch_labels": [
+          "龙芯3A4000-mips64el"
+        ],
+        "share_page_exit": 0,
+        "iso_filenames": [
+          "Kylin-Desktop-V10-SP1-2403-Release-20240430-mips64el.iso"
+        ],
+        "direct_urls": [
+          "https://iso.kylinos.cn/web_pungi/download/cdn/GCtcK2uDVhp9YxnmXli6bwQoy5HzOAqr/Kylin-Desktop-V10-SP1-2403-Release-20240430-mips64el.iso"
+        ]
+      },
+      {
+        "share_url": "https://iso.kylinos.cn/web_pungi/download/cdn/j1m5tfWsvMY7Gdez0bhrFxcaZRpyDUPi/",
+        "products": [
+          "银河麒麟桌面操作系统V10 展开"
+        ],
+        "arch_labels": [
+          "龙芯3A5000-LoongArch64"
+        ],
+        "share_page_exit": 0,
+        "iso_filenames": [
+          "Kylin-Desktop-V10-SP1-2503-Release-20250430-LoongArch64.iso"
+        ],
+        "direct_urls": [
+          "https://iso.kylinos.cn/web_pungi/download/cdn/j1m5tfWsvMY7Gdez0bhrFxcaZRpyDUPi/Kylin-Desktop-V10-SP1-2503-Release-20250430-LoongArch64.iso"
+        ]
+      },
+      {
+        "share_url": "https://iso.kylinos.cn/web_pungi/download/cdn/yqZFO7w5DBY9Ajh2CaSxUnsGHQTg0PVp/",
+        "products": [
+          "银河麒麟桌面操作系统V10 展开"
+        ],
+        "arch_labels": [
+          "申威版"
+        ],
+        "share_page_exit": 0,
+        "iso_filenames": [
+          "Kylin-Desktop-V10-SP1-2503-Release-20250430-SW64.iso"
+        ],
+        "direct_urls": [
+          "https://iso.kylinos.cn/web_pungi/download/cdn/yqZFO7w5DBY9Ajh2CaSxUnsGHQTg0PVp/Kylin-Desktop-V10-SP1-2503-Release-20250430-SW64.iso"
+        ]
+      },
+      {
+        "share_url": "https://iso.kylinos.cn/web_pungi/download/cdn/79jAZvyiVrMUbQ8KDWRNLp4Bt36swzfP/",
+        "products": [
+          "银河麒麟桌面操作系统V10 展开"
+        ],
+        "arch_labels": [
+          "Intel（不包括12代）"
+        ],
+        "share_page_exit": 0,
+        "iso_filenames": [
+          "Kylin-Desktop-V10-SP1-2503-HWE-Release-20250430-X86_64.iso"
+        ],
+        "direct_urls": [
+          "https://iso.kylinos.cn/web_pungi/download/cdn/79jAZvyiVrMUbQ8KDWRNLp4Bt36swzfP/Kylin-Desktop-V10-SP1-2503-HWE-Release-20250430-X86_64.iso"
+        ]
+      },
+      {
+        "share_url": "https://iso.kylinos.cn/web_pungi/download/cdn/oLNq59PmxHAe08TrE6I2bhfl3jRJynBt/",
+        "products": [
+          "银河麒麟桌面操作系统V10 展开"
+        ],
+        "arch_labels": [
+          "Intel（包括12代）"
+        ],
+        "share_page_exit": 0,
+        "iso_filenames": [
+          "Kylin-Desktop-V10-SP1-2503-HWE-PP-Release-20250430-X86_64.iso"
+        ],
+        "direct_urls": [
+          "https://iso.kylinos.cn/web_pungi/download/cdn/oLNq59PmxHAe08TrE6I2bhfl3jRJynBt/Kylin-Desktop-V10-SP1-2503-HWE-PP-Release-20250430-X86_64.iso"
+        ]
+      },
+      {
+        "share_url": "https://iso.kylinos.cn/web_pungi/download/cdn/d24L5DWXGOMNwZ1Clj0KFRqhruBVYvmf/Kylin-Desktop-V10-SP1-2503-Offline_upgrade-Release-function-20250818-X86_64.zip",
+        "products": [
+          "银河麒麟桌面V10-SP1-2503功能更新离线补丁 展开"
+        ],
+        "arch_labels": [
+          "兆芯/海光版"
+        ],
+        "share_page_exit": 28,
+        "iso_filenames": [],
+        "direct_urls": []
+      },
+      {
+        "share_url": "https://iso.kylinos.cn/web_pungi/download/cdn/fwQTL7tqFVSDdryE9sco4JX6H8jieUn2/Kylin-Desktop-V10-SP1-2503-Offline_upgrade-Release-function-20250818-ARM64.zip",
+        "products": [
+          "银河麒麟桌面V10-SP1-2503功能更新离线补丁 展开"
+        ],
+        "arch_labels": [
+          "飞腾/鲲鹏版"
+        ],
+        "share_page_exit": 28,
+        "iso_filenames": [],
+        "direct_urls": []
+      },
+      {
+        "share_url": "https://iso.kylinos.cn/web_pungi/download/cdn/UDevkVFXAm4u7n8jrq0NW6gc1p2sytYE/Kylin-Desktop-V10-SP1-2503-Offline_upgrade-Release-function-20250818-LoongArch64.zip",
+        "products": [
+          "银河麒麟桌面V10-SP1-2503功能更新离线补丁 展开"
+        ],
+        "arch_labels": [
+          "龙芯-LoongArch64"
+        ],
+        "share_page_exit": 28,
+        "iso_filenames": [],
+        "direct_urls": []
+      },
+      {
+        "share_url": "https://iso.kylinos.cn/web_pungi/download/cdn/G3Jv2kBa4uCVdTQcKwAgpsO5eULREDfr/Kylin-Desktop-V10-SP1-2503-Offline_upgrade-HWE-Release-function-20250818-X86_64.zip",
+        "products": [
+          "银河麒麟桌面V10-SP1-2503功能更新离线补丁 展开"
+        ],
+        "arch_labels": [
+          "Intel（不包括12代）"
+        ],
+        "share_page_exit": 28,
+        "iso_filenames": [],
+        "direct_urls": []
+      },
+      {
+        "share_url": "https://iso.kylinos.cn/web_pungi/download/cdn/wUfisRcX5v7HuS0DpAZG9jIkyNFCYEgd/Kylin-Desktop-V10-SP1-2503-Offline_upgrade-HWE-PP-Release-function-20250818-X86_64.zip",
+        "products": [
+          "银河麒麟桌面V10-SP1-2503功能更新离线补丁 展开"
+        ],
+        "arch_labels": [
+          "Intel（包括12代）"
+        ],
+        "share_page_exit": 28,
+        "iso_filenames": [],
+        "direct_urls": []
+      },
+      {
+        "share_url": "https://iso.kylinos.cn/web_pungi/download/cdn/dgmEA1NjMLoxVH2rqI9iQFRs6zSUeyX7/",
+        "products": [
+          "银河麒麟云底座操作系统V10 展开"
+        ],
+        "arch_labels": [
+          "X86"
+        ],
+        "share_page_exit": 0,
+        "iso_filenames": [
+          "Kylin-HostOS-V10-2406-Release-20240719-X86_64.iso"
+        ],
+        "direct_urls": [
+          "https://iso.kylinos.cn/web_pungi/download/cdn/dgmEA1NjMLoxVH2rqI9iQFRs6zSUeyX7/Kylin-HostOS-V10-2406-Release-20240719-X86_64.iso"
+        ]
+      },
+      {
+        "share_url": "https://iso.kylinos.cn/web_pungi/download/cdn/dNYgc5IhCOMHDzqQRA8VuZpBUme4n3TJ/",
+        "products": [
+          "银河麒麟云底座操作系统V10 展开"
+        ],
+        "arch_labels": [
+          "ARM"
+        ],
+        "share_page_exit": 0,
+        "iso_filenames": [
+          "Kylin-HostOS-V10-2406-Release-20240719-ARM64.iso"
+        ],
+        "direct_urls": [
+          "https://iso.kylinos.cn/web_pungi/download/cdn/dNYgc5IhCOMHDzqQRA8VuZpBUme4n3TJ/Kylin-HostOS-V10-2406-Release-20240719-ARM64.iso"
+        ]
+      }
+    ]
+  }
+}

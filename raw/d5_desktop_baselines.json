@@ -1,0 +1,670 @@
+{
+  "collected_at": "2026-08-28T14:34:05Z",
+  "watched_packages": [
+    "libc6",
+    "libc-bin",
+    "libstdc++6",
+    "gcc",
+    "g++",
+    "python3",
+    "libqt5core5a",
+    "libqt6core6",
+    "ukui-panel",
+    "dde-session-shell",
+    "base-files",
+    "linux-libc-dev"
+  ],
+  "sources": [
+    {
+      "id": "kylin_desktop_v10sp1",
+      "vendor": "麒麟软件",
+      "desktop_product": "银河麒麟桌面操作系统 V10 SP1",
+      "base": "http://archive.kylinos.cn/kylin/KYLIN-ALL",
+      "suite": "10.1",
+      "components": [
+        "main",
+        "universe",
+        "restricted",
+        "multiverse"
+      ],
+      "arch": "amd64",
+      "release": {
+        "Origin": "Kylin",
+        "Label": "v10-sp1-2107-2203-rc8版本差异包-龙芯",
+        "Suite": "10.1",
+        "Codename": "10.1",
+        "Version": "10.1",
+        "Date": "Sat, 11 Apr 2026 14:04:36 +0000",
+        "Architectures": "i386 arm64 loongarch64 mips64el sw64 amd64 armhf",
+        "Components": "main restricted multiverse universe",
+        "Description": "Kylin Desktop 10.1 Desktop V10.1 10.1"
+      },
+      "release_http": 200,
+      "components_scanned": {
+        "main": {
+          "url": "http://archive.kylinos.cn/kylin/KYLIN-ALL/dists/10.1/main/binary-amd64/Packages.gz",
+          "http": 200,
+          "bytes": 3316005
+        },
+        "universe": {
+          "url": "http://archive.kylinos.cn/kylin/KYLIN-ALL/dists/10.1/universe/binary-amd64/Packages.gz",
+          "http": 200,
+          "bytes": 19272646
+        },
+        "restricted": {
+          "url": "http://archive.kylinos.cn/kylin/KYLIN-ALL/dists/10.1/restricted/binary-amd64/Packages.gz",
+          "http": 200,
+          "bytes": 35825
+        },
+        "multiverse": {
+          "url": "http://archive.kylinos.cn/kylin/KYLIN-ALL/dists/10.1/multiverse/binary-amd64/Packages.gz",
+          "http": 200,
+          "bytes": 399361
+        }
+      },
+      "packages": {
+        "base-files": "11kylin5k9",
+        "g++": "4:9.3.0-11.185.1kylin2k6",
+        "gcc": "4:9.3.0-11.185.1kylin2k6",
+        "libstdc++6": "10.3.0-1kylin1~20.04",
+        "linux-libc-dev": "5.4.18-35.21",
+        "python3": "3.8.2-0kylin2",
+        "ukui-panel": "3.0.1-83.6",
+        "libc-bin": "2.31-0kylin9.1k20.3",
+        "libc6": "2.31-0kylin9.1k20.3",
+        "libqt5core5a": "5.12.8+dfsg-0kylin1k3"
+      },
+      "package_component_origin": {
+        "base-files": "main",
+        "g++": "main",
+        "gcc": "main",
+        "libstdc++6": "main",
+        "linux-libc-dev": "main",
+        "python3": "main",
+        "ukui-panel": "main",
+        "libc-bin": "universe",
+        "libc6": "universe",
+        "libqt5core5a": "universe"
+      },
+      "accessible": true,
+      "release_url": "http://archive.kylinos.cn/kylin/KYLIN-ALL/dists/10.1/Release",
+      "release_bytes": 91032
+    },
+    {
+      "id": "kylin_desktop_v11",
+      "vendor": "麒麟软件",
+      "desktop_product": "银河麒麟桌面操作系统 V11 (2503)",
+      "base": "http://archive.kylinos.cn/kylin/KYLIN-ALL",
+      "suite": "11.0",
+      "components": [
+        "main",
+        "universe",
+        "restricted",
+        "multiverse",
+        "pty"
+      ],
+      "arch": "amd64",
+      "release": {
+        "Origin": "Kylin",
+        "Label": "KYLIN",
+        "Suite": "11.0",
+        "Codename": "11.0",
+        "Version": "11.2503",
+        "Date": "Mon, 25 Aug 2025 09:16:24 +0000",
+        "Architectures": "arm64 armhf i386 amd64 loong64 sw64",
+        "Components": "universe pty main restricted cross multiverse",
+        "Description": "Kylin Desktop 11 v11 2503 11.2503"
+      },
+      "release_http": 200,
+      "components_scanned": {
+        "main": {
+          "url": "http://archive.kylinos.cn/kylin/KYLIN-ALL/dists/11.0/main/binary-amd64/Packages.gz",
+          "http": 200,
+          "bytes": 27603287
+        },
+        "universe": {
+          "url": "http://archive.kylinos.cn/kylin/KYLIN-ALL/dists/11.0/universe/binary-amd64/Packages.gz",
+          "http": 200,
+          "bytes": 4034291
+        },
+        "restricted": {
+          "url": "http://archive.kylinos.cn/kylin/KYLIN-ALL/dists/11.0/restricted/binary-amd64/Packages.gz",
+          "http": 200,
+          "bytes": 40
+        },
+        "multiverse": {
+          "url": "http://archive.kylinos.cn/kylin/KYLIN-ALL/dists/11.0/multiverse/binary-amd64/Packages.gz",
+          "http": 200,
+          "bytes": 1813
+        },
+        "pty": {
+          "url": "http://archive.kylinos.cn/kylin/KYLIN-ALL/dists/11.0/pty/binary-amd64/Packages.gz",
+          "http": 200,
+          "bytes": 45815
+        }
+      },
+      "packages": {
+        "libqt6core6": "6.4.2+dfsg-ok1",
+        "python3": "3.12.2-ok1k0.1",
+        "gcc": "4:12.2.0-ok1k0.2",
+        "g++": "4:12.2.0-ok1k0.2",
+        "libc6": "2.38-1ok6.9k0.5",
+        "libc-bin": "2.38-1ok6.9k0.5",
+        "libstdc++6": "13.2.0-4ok3.3k0.1",
+        "libqt5core5a": "5.15.10+dfsg-3ok2.11k0.6",
+        "linux-libc-dev": "6.6.0-33.32",
+        "base-files": "13-ok2.2k0.4",
+        "ukui-panel": "4.10.4.3-ok0.1k0.17"
+      },
+      "package_component_origin": {
+        "libqt6core6": "main",
+        "python3": "universe",
+        "gcc": "universe",
+        "g++": "universe",
+        "libc6": "universe",
+        "libc-bin": "universe",
+        "libstdc++6": "universe",
+        "libqt5core5a": "universe",
+        "linux-libc-dev": "universe",
+        "base-files": "universe",
+        "ukui-panel": "universe"
+      },
+      "accessible": true,
+      "release_url": "http://archive.kylinos.cn/kylin/KYLIN-ALL/dists/11.0/Release",
+      "release_bytes": 91093
+    },
+    {
+      "id": "deepin_25_crimson",
+      "vendor": "深之度",
+      "desktop_product": "deepin 25",
+      "base": "https://community-packages.deepin.com/beige",
+      "suite": "crimson",
+      "components": [
+        "main",
+        "commercial",
+        "community"
+      ],
+      "arch": "amd64",
+      "release": {
+        "Origin": "Linux Deepin",
+        "Label": "Deepin",
+        "Codename": "crimson",
+        "Version": "2025",
+        "Date": "Fri, 14 Aug 2026 05:14:41 UTC",
+        "Architectures": "i386 amd64 arm64 riscv64 loong64",
+        "Components": "main commercial community",
+        "Description": "Deepin packages"
+      },
+      "release_http": 200,
+      "components_scanned": {
+        "main": {
+          "url": "https://community-packages.deepin.com/beige/dists/crimson/main/binary-amd64/Packages.gz",
+          "http": 200,
+          "bytes": 13758040
+        },
+        "commercial": {
+          "url": "https://community-packages.deepin.com/beige/dists/crimson/commercial/binary-amd64/Packages.gz",
+          "http": 200,
+          "bytes": 80080
+        },
+        "community": {
+          "url": "https://community-packages.deepin.com/beige/dists/crimson/community/binary-amd64/Packages.gz",
+          "http": 200,
+          "bytes": 12725715
+        }
+      },
+      "packages": {
+        "base-files": "25-6deepin5",
+        "dde-session-shell": "6.0.65",
+        "g++": "4:13.2.0+really12.3.0-0deepin2",
+        "gcc": "4:13.2.0+really12.3.0-0deepin2",
+        "libc-bin": "2.38-6deepin27",
+        "libc6": "2.38-6deepin27",
+        "libqt5core5a": "5.15.8-1+deepin10",
+        "libqt6core6": "6.8.0+dfsg-0deepin28",
+        "libstdc++6": "13.2.0-3deepin4",
+        "linux-libc-dev": "25.01.01.28",
+        "python3": "3.12.1-1deepin2"
+      },
+      "package_component_origin": {
+        "base-files": "main",
+        "dde-session-shell": "main",
+        "g++": "main",
+        "gcc": "main",
+        "libc-bin": "main",
+        "libc6": "main",
+        "libqt5core5a": "main",
+        "libqt6core6": "main",
+        "libstdc++6": "main",
+        "linux-libc-dev": "main",
+        "python3": "main"
+      },
+      "accessible": true,
+      "release_url": "https://community-packages.deepin.com/beige/dists/crimson/Release",
+      "release_bytes": 43168
+    },
+    {
+      "id": "deepin_23_beige",
+      "vendor": "深之度",
+      "desktop_product": "deepin 23",
+      "base": "https://community-packages.deepin.com/beige",
+      "suite": "beige",
+      "components": [
+        "main",
+        "commercial",
+        "community"
+      ],
+      "arch": "amd64",
+      "release": {
+        "Origin": "Linux Deepin",
+        "Label": "Deepin",
+        "Codename": "beige",
+        "Version": "2022",
+        "Date": "Mon, 03 Aug 2026 05:18:23 UTC",
+        "Architectures": "i386 amd64 arm64 riscv64 loong64",
+        "Components": "main commercial community",
+        "Description": "Deepin packages"
+      },
+      "release_http": 200,
+      "components_scanned": {
+        "main": {
+          "url": "https://community-packages.deepin.com/beige/dists/beige/main/binary-amd64/Packages.gz",
+          "http": 200,
+          "bytes": 10811784
+        },
+        "commercial": {
+          "url": "https://community-packages.deepin.com/beige/dists/beige/commercial/binary-amd64/Packages.gz",
+          "http": 200,
+          "bytes": 61035
+        },
+        "community": {
+          "url": "https://community-packages.deepin.com/beige/dists/beige/community/binary-amd64/Packages.gz",
+          "http": 200,
+          "bytes": 802330
+        }
+      },
+      "packages": {
+        "base-files": "23.1-6",
+        "dde-session-shell": "6.0.23",
+        "g++": "4:13.2.0+really12.3.0-0deepin2",
+        "gcc": "4:13.2.0+really12.3.0-0deepin2",
+        "libc-bin": "2.38-6deepin13+rb1",
+        "libc6": "2.38-6deepin13+rb1",
+        "libqt5core5a": "5.15.8-1+deepin9+rb1",
+        "libqt6core6": "6.8.0+dfsg-0deepin5",
+        "libstdc++6": "13.2.0-3deepin4",
+        "linux-libc-dev": "25.01.01.14",
+        "python3": "3.12.1-1deepin1"
+      },
+      "package_component_origin": {
+        "base-files": "main",
+        "dde-session-shell": "main",
+        "g++": "main",
+        "gcc": "main",
+        "libc-bin": "main",
+        "libc6": "main",
+        "libqt5core5a": "main",
+        "libqt6core6": "main",
+        "libstdc++6": "main",
+        "linux-libc-dev": "main",
+        "python3": "main"
+      },
+      "accessible": true,
+      "release_url": "https://community-packages.deepin.com/beige/dists/beige/Release",
+      "release_bytes": 40558
+    },
+    {
+      "id": "openkylin_20_nile",
+      "vendor": "开放原子",
+      "desktop_product": "openKylin 2.0",
+      "base": "https://archive.openkylin.top/openkylin",
+      "suite": "nile",
+      "components": [
+        "main",
+        "cross",
+        "pty"
+      ],
+      "arch": "amd64",
+      "release": {
+        "Origin": "openKylin",
+        "Label": "openKylin",
+        "Suite": "nile",
+        "Codename": "nile",
+        "Version": "2.0",
+        "Date": "Tue, 28 Jul 2026  2:05:25 UTC",
+        "Architectures": "amd64 arm64 i386 loong64 riscv64 rv64g",
+        "Components": "main cross pty",
+        "Description": "openKylin Nile V2.0 2.0"
+      },
+      "release_http": 200,
+      "components_scanned": {
+        "main": {
+          "url": "https://archive.openkylin.top/openkylin/dists/nile/main/binary-amd64/Packages.gz",
+          "http": 200,
+          "bytes": 4096628
+        },
+        "cross": {
+          "url": "https://archive.openkylin.top/openkylin/dists/nile/cross/binary-amd64/Packages.gz",
+          "http": 200,
+          "bytes": 1652
+        },
+        "pty": {
+          "url": "https://archive.openkylin.top/openkylin/dists/nile/pty/binary-amd64/Packages.gz",
+          "http": 200,
+          "bytes": 72937
+        }
+      },
+      "packages": {
+        "base-files": "13-ok2.2",
+        "g++": "4:12.2.0-ok1",
+        "gcc": "4:12.2.0-ok1",
+        "libc-bin": "2.38-1ok6.9",
+        "libc6": "2.38-1ok6.9",
+        "libqt5core5a": "5.15.10+dfsg-3ok2.13",
+        "libstdc++6": "13.2.0-4ok3.3",
+        "linux-libc-dev": "6.6.0-15.0ok13",
+        "python3": "3.12.2-ok1",
+        "ukui-panel": "4.10.4.3-ok0.17"
+      },
+      "package_component_origin": {
+        "base-files": "main",
+        "g++": "main",
+        "gcc": "main",
+        "libc-bin": "main",
+        "libc6": "main",
+        "libqt5core5a": "main",
+        "libstdc++6": "main",
+        "linux-libc-dev": "main",
+        "python3": "main",
+        "ukui-panel": "main"
+      },
+      "accessible": true,
+      "release_url": "https://archive.openkylin.top/openkylin/dists/nile/Release",
+      "release_bytes": 32012
+    },
+    {
+      "id": "openkylin_30_huanghe_public",
+      "vendor": "开放原子",
+      "desktop_product": "openKylin 3.0（公开发布档）",
+      "base": "https://archive.openkylin.top/openkylin",
+      "suite": "huanghe",
+      "components": [
+        "main",
+        "cross",
+        "pty"
+      ],
+      "arch": "amd64",
+      "release": {
+        "Origin": "openKylin",
+        "Label": "openKylin",
+        "Suite": "huanghe",
+        "Codename": "huanghe",
+        "Version": "3.0",
+        "Date": "Fri, 28 Aug 2026  3:58:34 UTC",
+        "Architectures": "amd64 arm64 i386 loong64 riscv64 rv64g",
+        "Components": "main cross pty",
+        "Description": "openKylin Huanghe V3.0 3.0"
+      },
+      "release_http": 200,
+      "components_scanned": {
+        "main": {
+          "url": "https://archive.openkylin.top/openkylin/dists/huanghe/main/binary-amd64/Packages.gz",
+          "http": 200,
+          "bytes": 4316245
+        },
+        "cross": {
+          "url": "https://archive.openkylin.top/openkylin/dists/huanghe/cross/binary-amd64/Packages.gz",
+          "http": 200,
+          "bytes": 1638
+        },
+        "pty": {
+          "url": "https://archive.openkylin.top/openkylin/dists/huanghe/pty/binary-amd64/Packages.gz",
+          "http": 200,
+          "bytes": 72996
+        }
+      },
+      "packages": {
+        "base-files": "14-ok3",
+        "g++": "4:15.2.0-5-ok3",
+        "gcc": "4:15.2.0-5-ok3",
+        "libc-bin": "2.43-ok2",
+        "libc6": "2.43-ok2",
+        "libqt5core5a": "5.15.10+dfsg-3ok2.15",
+        "libstdc++6": "15.2.0-16ok8",
+        "linux-libc-dev": "6.6.0-20.0ok1",
+        "python3": "3.12.2-ok1",
+        "ukui-panel": "4.22.0.0-ok0.5"
+      },
+      "package_component_origin": {
+        "base-files": "main",
+        "g++": "main",
+        "gcc": "main",
+        "libc-bin": "main",
+        "libc6": "main",
+        "libqt5core5a": "main",
+        "libstdc++6": "main",
+        "linux-libc-dev": "main",
+        "python3": "main",
+        "ukui-panel": "main"
+      },
+      "accessible": true,
+      "release_url": "https://archive.openkylin.top/openkylin/dists/huanghe/Release",
+      "release_bytes": 32021
+    },
+    {
+      "id": "openkylin_30_huanghe_build",
+      "vendor": "开放原子",
+      "desktop_product": "openKylin 3.0（build 档，ISO 与官方容器实际出处）",
+      "base": "http://archive.build.openkylin.top/openkylin",
+      "suite": "huanghe",
+      "components": [
+        "main",
+        "cross",
+        "pty"
+      ],
+      "arch": "amd64",
+      "release": {
+        "Origin": "openKylin",
+        "Label": "openKylin",
+        "Suite": "huanghe",
+        "Codename": "huanghe",
+        "Version": "3.0",
+        "Date": "Fri, 28 Aug 2026 14:32:34 UTC",
+        "Architectures": "amd64 arm64 i386 loong64 riscv64 rv64g",
+        "Components": "main cross pty",
+        "Description": "openKylin Huanghe V3.0 3.0"
+      },
+      "release_http": 200,
+      "components_scanned": {
+        "main": {
+          "url": "http://archive.build.openkylin.top/openkylin/dists/huanghe/main/binary-amd64/Packages.gz",
+          "http": 200,
+          "bytes": 4720826
+        },
+        "cross": {
+          "url": "http://archive.build.openkylin.top/openkylin/dists/huanghe/cross/binary-amd64/Packages.gz",
+          "http": 200,
+          "bytes": 1538
+        },
+        "pty": {
+          "url": "http://archive.build.openkylin.top/openkylin/dists/huanghe/pty/binary-amd64/Packages.gz",
+          "http": 200,
+          "bytes": 73650
+        }
+      },
+      "packages": {
+        "base-files": "14-ok3",
+        "g++": "4:15.2.0-5-ok3",
+        "gcc": "4:15.2.0-5-ok3",
+        "libc-bin": "2.43-ok2",
+        "libc6": "2.43-ok2",
+        "libqt5core5a": "5.15.10+dfsg-3ok2.17",
+        "libstdc++6": "15.2.0-16ok8",
+        "linux-libc-dev": "7.0.0-2.0ok7",
+        "python3": "3.12.2-ok1",
+        "ukui-panel": "4.24.0.1-ok0.2"
+      },
+      "package_component_origin": {
+        "base-files": "main",
+        "g++": "main",
+        "gcc": "main",
+        "libc-bin": "main",
+        "libc6": "main",
+        "libqt5core5a": "main",
+        "libstdc++6": "main",
+        "linux-libc-dev": "main",
+        "python3": "main",
+        "ukui-panel": "main"
+      },
+      "accessible": true,
+      "release_url": "http://archive.build.openkylin.top/openkylin/dists/huanghe/Release",
+      "release_bytes": 42695
+    },
+    {
+      "id": "loongnix_25_desktop",
+      "vendor": "龙芯中科",
+      "desktop_product": "Loongnix 25.1 桌面",
+      "base": "http://pkg.loongnix.cn/loongnix/25",
+      "suite": "loongnix-stable",
+      "components": [
+        "main"
+      ],
+      "arch": "loong64",
+      "release": {
+        "Origin": "Debian",
+        "Label": "Debian",
+        "Suite": "Debian",
+        "Codename": "loongnix-stable",
+        "Version": "10.4",
+        "Date": "Wed, 19 Aug 2026 09:24:12 UTC",
+        "Architectures": "loong64",
+        "Components": "main contrib non-free non-free-firmware"
+      },
+      "release_http": 200,
+      "components_scanned": {
+        "main": {
+          "url": "http://pkg.loongnix.cn/loongnix/25/dists/loongnix-stable/main/binary-loong64/Packages.gz",
+          "http": 200,
+          "bytes": 24312410
+        }
+      },
+      "packages": {
+        "base-files": "13.8.lnd.5",
+        "g++": "4:14.2.0-1",
+        "gcc": "4:14.2.0-1",
+        "libc-bin": "2.41-13.lnd.1",
+        "libc6": "2.41-13.lnd.1",
+        "libstdc++6": "14.2.0-19.lnd.1+b1",
+        "linux-libc-dev": "6.6.52-1.11-lnd.15",
+        "python3": "3.13.5-1"
+      },
+      "package_component_origin": {
+        "base-files": "main",
+        "g++": "main",
+        "gcc": "main",
+        "libc-bin": "main",
+        "libc6": "main",
+        "libstdc++6": "main",
+        "linux-libc-dev": "main",
+        "python3": "main"
+      },
+      "accessible": true,
+      "release_url": "http://pkg.loongnix.cn/loongnix/25/dists/loongnix-stable/Release",
+      "release_bytes": 16108
+    },
+    {
+      "id": "loongnix_20_desktop",
+      "vendor": "龙芯中科",
+      "desktop_product": "Loongnix 20.7 桌面",
+      "base": "http://pkg.loongnix.cn/loongnix/20",
+      "suite": "DaoXiangHu-stable",
+      "components": [
+        "main"
+      ],
+      "arch": "loongarch64",
+      "release": {
+        "Origin": "Debian",
+        "Label": "Debian",
+        "Suite": "Debian",
+        "Codename": "DaoXiangHu-stable",
+        "Version": "10.4",
+        "Date": "Fri, 17 Jul 2026 03:05:09 UTC",
+        "Architectures": "loongarch64",
+        "Components": "main contrib non-free"
+      },
+      "release_http": 200,
+      "components_scanned": {
+        "main": {
+          "url": "http://pkg.loongnix.cn/loongnix/20/dists/DaoXiangHu-stable/main/binary-loongarch64/Packages.gz",
+          "http": 200,
+          "bytes": 16097468
+        }
+      },
+      "packages": {
+        "base-files": "1:10.3+deb10u4-lnd.27",
+        "g++": "4:8.3.0-1+nmu1",
+        "gcc": "4:8.3.0-1+nmu1",
+        "libc-bin": "2.28-10.lnd.38",
+        "libc6": "2.28-10.lnd.38",
+        "libqt5core5a": "5.15.2+dfsg-lnd.8",
+        "libstdc++6": "8.3.0-6.lnd.vec.44",
+        "linux-libc-dev": "1:4.19.190.8.29-lnd.14",
+        "python3": "3.7.3-1.1",
+        "ukui-panel": "1.1.5-1.1"
+      },
+      "package_component_origin": {
+        "base-files": "main",
+        "g++": "main",
+        "gcc": "main",
+        "libc-bin": "main",
+        "libc6": "main",
+        "libqt5core5a": "main",
+        "libstdc++6": "main",
+        "linux-libc-dev": "main",
+        "python3": "main",
+        "ukui-panel": "main"
+      },
+      "accessible": true,
+      "release_url": "http://pkg.loongnix.cn/loongnix/20/dists/DaoXiangHu-stable/Release",
+      "release_bytes": 7595
+    },
+    {
+      "id": "uos_desktop_professional_eagle",
+      "vendor": "统信软件",
+      "desktop_product": "统信 UOS 桌面专业版 V20 (eagle)",
+      "base": "https://professional-packages.chinauos.com/desktop-professional",
+      "suite": "eagle",
+      "components": [
+        "main"
+      ],
+      "arch": "amd64",
+      "release": null,
+      "release_http": 401,
+      "components_scanned": {},
+      "packages": {},
+      "package_component_origin": {},
+      "accessible": false,
+      "release_url": "https://professional-packages.chinauos.com/desktop-professional/dists/eagle/Release",
+      "release_error": ""
+    },
+    {
+      "id": "uos_desktop_professional_snipe",
+      "vendor": "统信软件",
+      "desktop_product": "统信 UOS 桌面专业版 V25 (snipe)",
+      "base": "https://professional-packages.chinauos.com/desktop-professional-V25",
+      "suite": "snipe",
+      "components": [
+        "main"
+      ],
+      "arch": "amd64",
+      "release": null,
+      "release_http": 401,
+      "components_scanned": {},
+      "packages": {},
+      "package_component_origin": {},
+      "accessible": false,
+      "release_url": "https://professional-packages.chinauos.com/desktop-professional-V25/dists/snipe/Release",
+      "release_error": ""
+    }
+  ]
+}

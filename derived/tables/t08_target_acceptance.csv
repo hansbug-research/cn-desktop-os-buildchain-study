@@ -1,0 +1,21 @@
+target_id,image,glibc,glibcxx_max,official,desktop_counterpart,gate_relation,n_accepted,n_artifacts,accept_pct
+kylin_srv_v10sp1,cr.kylinos.cn/kylin/kylin-server-minimal:v10sp1,2.28,GLIBCXX_3.4.24,True,银河麒麟桌面 V10 SP1,conservative,22,41,53.7
+kylin_srv_v10sp2,cr.kylinos.cn/kylin/kylin-server-minimal:v10sp2,2.28,GLIBCXX_3.4.24,True,银河麒麟桌面 V10 SP1（SP2 服务器同档）,conservative,22,41,53.7
+kylin_srv_v10sp3,cr.kylinos.cn/kylin/kylin-server-minimal:v10sp3,2.28,GLIBCXX_3.4.24,True,银河麒麟桌面 V10 SP1,conservative,22,41,53.7
+kylin_srv_v10sp3_2403,cr.kylinos.cn/kylin/kylin-server-minimal:v10sp3-2403,2.28,GLIBCXX_3.4.24,True,银河麒麟桌面 V10 SP1 2403,conservative,22,41,53.7
+uos_srv_20_1070a,cnxc/uos:server-20-1070a,2.28,GLIBCXX_3.4.25,False,统信 UOS 桌面 V20 1070,equivalent,22,41,53.7
+uos_srv_20_1050a,cnxc/uos:server-20-1050a,2.28,GLIBCXX_3.4.25,False,统信 UOS 桌面 V20 1050,equivalent,22,41,53.7
+uos_srv_v20_1070_macrosan,macrosan/uos:v20-1070,2.28,GLIBCXX_3.4.24,False,统信 UOS 桌面 V20 1070,equivalent,22,41,53.7
+openeuler_2003,openeuler/openeuler:20.03-lts-sp4,2.28,GLIBCXX_3.4.24,True,openEuler 20.03（无官方桌面 spin，作 2.28 档参照）,reference,22,41,53.7
+anolis_88,openanolis/anolisos:8.8,2.28,GLIBCXX_3.4.25,True,Anolis OS 8.x（2.28 档参照）,reference,22,41,53.7
+openeuler_2203,openeuler/openeuler:22.03-lts-sp4,2.34,GLIBCXX_3.4.28,True,openEuler 22.03,reference,35,41,85.4
+kylin_srv_v11_2503,cr.kylinos.cn/kylin/kylin-server-minimal:v11-2503,2.38,GLIBCXX_3.4.30,True,银河麒麟桌面 V11 2503 / 2603,conservative,41,41,100.0
+kylin_srv_micro_v11_2503,cr.kylinos.cn/kylin/kylin-server-micro:v11-2503,2.38,GLIBCXX_3.4.30,True,银河麒麟桌面 V11（micro 档，无包管理器）,conservative,41,41,100.0
+openkylin_20,openkylin/openkylin:2.0,2.38,GLIBCXX_3.4.32,True,openKylin 2.0 SP2；同时是银河麒麟桌面 V11 的同源代理,equivalent,41,41,100.0
+deepin_crimson,linuxdeepin/deepin:crimson,2.38,GLIBCXX_3.4.32,True,deepin 25.x,same_source,41,41,100.0
+deepin_beige,linuxdeepin/deepin:beige,2.38,GLIBCXX_3.4.32,True,deepin 23,same_source,41,41,100.0
+openeuler_2403,openeuler/openeuler:24.03-lts-sp4,2.38,GLIBCXX_3.4.30,True,openEuler 24.03 LTS SP4 桌面 spin（UKUI / DDE / Kiran）,same_source,41,41,100.0
+openeuler_2509,openeuler/openeuler:25.09,2.38,GLIBCXX_3.4.30,True,openEuler 25.09 DevStation（GNOME）,same_source,41,41,100.0
+anolis_234,openanolis/anolisos:23.4,2.38,GLIBCXX_3.4.30,True,Anolis OS 23.4 + DDE 桌面,same_source,41,41,100.0
+opencloudos9,opencloudos/opencloudos9-minimal:latest,2.38,GLIBCXX_3.4.30,True,无桌面，作 2.38 rpm 档交叉核对,reference,41,41,100.0
+openkylin_30,openkylin/openkylin:3.0,2.43,GLIBCXX_3.4.34,True,openKylin 3.0,equivalent,41,41,100.0

@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: 若引用本仓库，请使用以下信息。
+title: 国产桌面操作系统的 ABI 分档与构建链路选型：一份可审计的实测报告
+abstract: >-
+  本仓库以可复现的容器实验，测定当前仍在维护的国产桌面操作系统各大版本的 ABI 分档
+  （glibc / libstdc++ 符号版本上限），核验厂商官方 server 容器镜像能否作为对应桌面版
+  的兼容性预检代理，并在 C、C++、Rust、Python（含自带 C/C++/Cython 扩展与第三方
+  binary wheel 两种形态）四条构建链上给出经实测验证的构建基座选型。
+authors:
+  - name: HansBug
+    alias: HansBug
+type: dataset
+license: Apache-2.0
+repository-code: https://github.com/hansbug-research/cn-desktop-os-buildchain-study
+keywords:
+  - 国产操作系统
+  - 信创
+  - glibc
+  - ABI
+  - manylinux
+  - PyInstaller
+  - 容器
+  - 兼容性测试

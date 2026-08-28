@@ -1,0 +1,8 @@
+base_id,base_glibc,n_langs_built,n_langs_full_coverage,n_pass_cells,n_cells,pass_pct
+ml2014,2.17,4,4,80,80,100.0
+ml_2_28,2.28,4,4,80,80,100.0
+rocky8,2.28,7,7,140,140,100.0
+ubuntu1804,2.27,5,5,100,100,100.0
+ubuntu2004,2.31,7,2,95,140,67.9
+ubuntu2204,2.35,7,0,74,140,52.9
+ubuntu2404,2.39,7,0,74,140,52.9

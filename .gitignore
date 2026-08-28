@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.DS_Store
+
+# 构建产物不入库：共 270 MB，其中 PyInstaller 的三类各约 5–45 MB。
+# 证据链不依赖二进制本身入库——每个产物的 SHA-256 记录在 raw/d2_builds.json，
+# 运行矩阵的每一格也带 artifact_sha256 字段。本地重建后 scripts/verify.py 会
+# 逐个复算并与采集记录比对。
+artifacts/*/

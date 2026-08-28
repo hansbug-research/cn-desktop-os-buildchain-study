@@ -1,0 +1,8 @@
+base_id,image,digest,cc,cxx,ld,python
+ml2014,quay.io/pypa/manylinux2014_x86_64,sha256:edb6edbd84c2fa9d40ee83abb160e302ebce82eb93570d43343942a1fb10b962,gcc (GCC) 10.2.1 20210130 (Red Hat 10.2.1-11),g++ (GCC) 10.2.1 20210130 (Red Hat 10.2.1-11),GNU ld version 2.35-5.el7.4,Python 3.9.25
+ml_2_28,quay.io/pypa/manylinux_2_28_x86_64,sha256:4dc41da7df20400310c80d162a2fe2d2c2f3d9734d8dec20f6b9843711618deb,gcc (GCC) 14.2.1 20250110 (Red Hat 14.2.1-11),g++ (GCC) 14.2.1 20250110 (Red Hat 14.2.1-11),GNU ld version 2.41-4.el8_10.1,Python 3.9.25
+rocky8,rockylinux:8,sha256:9794037624aaa6212aeada1d28861ef5e0a935adaf93e4ef79837119f2a2d04c,gcc (GCC) 8.5.0 20210514 (Red Hat 8.5.0-28),g++ (GCC) 8.5.0 20210514 (Red Hat 8.5.0-28),GNU ld version 2.30-128.el8_10,Python 3.11.13
+ubuntu1804,ubuntu:18.04,sha256:152dc042452c496007f07ca9127571cb9c29697f42acbfad72324b2bb2e43c98,gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0,g++ (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0,GNU ld (GNU Binutils for Ubuntu) 2.30,Python 3.6.9
+ubuntu2004,ubuntu:20.04,sha256:8feb4d8ca5354def3d8fce243717141ce31e2c428701f6682bd2fafe15388214,gcc (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0,g++ (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0,GNU ld (GNU Binutils for Ubuntu) 2.34,Python 3.8.10
+ubuntu2204,ubuntu:22.04,sha256:2edbbc5dc405e9612ba3584ce95480277e3eb374407b5505fe26f17df77c7dbc,gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0,g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0,GNU ld (GNU Binutils for Ubuntu) 2.38,Python 3.10.12
+ubuntu2404,ubuntu:24.04,sha256:33ceb71981b602c1a7443a53469e4dba065f7503eab3078a2d7a57a2ab987517,gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0,g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0,GNU ld (GNU Binutils for Ubuntu) 2.42,Python 3.12.3

@@ -1,0 +1,1298 @@
+{
+  "collected_at": "2026-08-28T14:38:54Z",
+  "langs": [
+    "c",
+    "cxx_cons",
+    "cxx_fs",
+    "rust",
+    "py",
+    "py_native",
+    "py_wheels"
+  ],
+  "records": [
+    {
+      "base_id": "ml2014",
+      "image": "quay.io/pypa/manylinux2014_x86_64",
+      "family": "manylinux",
+      "digest": "sha256:edb6edbd84c2fa9d40ee83abb160e302ebce82eb93570d43343942a1fb10b962",
+      "prep": {
+        "prep_image": "cnstudy-prep/ml2014:latest",
+        "committed": true,
+        "prep_exit": 0,
+        "prep_stdout_tail": "rustc 1.98.0 (88d9e12ae 2026-08-18)\n",
+        "prep_stderr_tail": "",
+        "commit_stdout": "sha256:453d5572c1c387f82abd1dbc56cfffbff9a498f08e506e47b4dbb67d92f8b25d",
+        "prep_script_installs": [
+          "system toolchain via PREP",
+          "rustup stable -> /opt/cargo"
+        ]
+      },
+      "toolchain": {
+        "CC": "gcc",
+        "CXX": "g++",
+        "CC_VER": "gcc (GCC) 10.2.1 20210130 (Red Hat 10.2.1-11)",
+        "CXX_VER": "g++ (GCC) 10.2.1 20210130 (Red Hat 10.2.1-11)",
+        "LD_VER": "GNU ld version 2.35-5.el7.4",
+        "PY": "/opt/python/cp39-cp39/bin/python3",
+        "PY_VER": "Python 3.9.25",
+        "CARGO": "",
+        "RUSTC_VER": "",
+        "_prep_exit": 0,
+        "_prep_stderr_tail": ""
+      },
+      "builds": [
+        {
+          "lang": "c",
+          "build_cmd": "gcc -O2 -o /out/ml2014__c /src/probe_c.c -lm -ldl",
+          "build_exit": 0,
+          "build_stderr_tail": "+ gcc -O2 -o /out/ml2014__c /src/probe_c.c -lm -ldl\n",
+          "artifact": {
+            "path": "artifacts/ml2014/ml2014__c",
+            "sha256": "6786c11eb4965ee24220f5ffad08bb1ec553def3bce6812a2591dc4e028764b8",
+            "bytes": 16560
+          },
+          "symbols": {
+            "SIZE": "16560",
+            "GLIBC_MAX": "GLIBC_2.2.5",
+            "GLIBCXX_MAX": "",
+            "CXXABI_MAX": "",
+            "GLIBC_ALL": "GLIBC_2.2.5",
+            "GLIBCXX_ALL": "",
+            "INTERP": "/lib64/ld-linux-x86-64.so.2",
+            "NEEDED": "libm.so.6 libdl.so.2 libc.so.6",
+            "ELFTYPE": "EXEC",
+            "_exit": 0
+          }
+        },
+        {
+          "lang": "cxx_cons",
+          "build_cmd": "g++ -O2 -std=c++11 -o /out/ml2014__cxx_cons /src/probe_cxx_conservative.cpp",
+          "build_exit": 0,
+          "build_stderr_tail": "+ g++ -O2 -std=c++11 -o /out/ml2014__cxx_cons /src/probe_cxx_conservative.cpp\n",
+          "artifact": {
+            "path": "artifacts/ml2014/ml2014__cxx_cons",
+            "sha256": "c9982ca6fa7082b79f618ae14e42e8ad864b0e729f327d10e1f09409ae64b997",
+            "bytes": 22728
+          },
+          "symbols": {
+            "SIZE": "22728",
+            "GLIBC_MAX": "GLIBC_2.2.5",
+            "GLIBCXX_MAX": "",
+            "CXXABI_MAX": "",
+            "GLIBC_ALL": "GLIBC_2.2.5",
+            "GLIBCXX_ALL": "",
+            "INTERP": "/lib64/ld-linux-x86-64.so.2",
+            "NEEDED": "libstdc++.so.6 libm.so.6 libgcc_s.so.1 libc.so.6",
+            "ELFTYPE": "EXEC",
+            "_exit": 0
+          }
+        },
+        {
+          "lang": "cxx_fs",
+          "build_cmd": "g++ -O2 -std=c++17 -o /out/ml2014__cxx_fs /src/probe_cxx_fs.cpp",
+          "build_exit": 0,
+          "build_stderr_tail": "+ g++ -O2 -std=c++17 -o /out/ml2014__cxx_fs /src/probe_cxx_fs.cpp\n",
+          "artifact": {
+            "path": "artifacts/ml2014/ml2014__cxx_fs",
+            "sha256": "9c8e4ce3ec920846734a75bf6ba8a2bfd3a80d57391ce34644b81e6da27f63da",
+            "bytes": 448904
+          },
+          "symbols": {
+            "SIZE": "448904",
+            "GLIBC_MAX": "GLIBC_2.14",
+            "GLIBCXX_MAX": "GLIBCXX_3.4.11",
+            "CXXABI_MAX": "CXXABI_1.3.5",
+            "GLIBC_ALL": "GLIBC_2.2.5 GLIBC_2.3 GLIBC_2.4 GLIBC_2.6 GLIBC_2.14",
+            "GLIBCXX_ALL": "GLIBCXX_3.4.11",
+            "INTERP": "/lib64/ld-linux-x86-64.so.2",
+            "NEEDED": "libstdc++.so.6 libm.so.6 libgcc_s.so.1 libc.so.6",
+            "ELFTYPE": "EXEC",
+            "_exit": 0
+          }
+        },
+        {
+          "lang": "rust",
+          "build_cmd": "rustc -O (stable via rustup)",
+          "build_exit": 0,
+          "build_stdout_tail": "rustc 1.98.0 (88d9e12ae 2026-08-18)\n",
+          "build_stderr_tail": "",
+          "artifact": {
+            "path": "artifacts/ml2014/ml2014__rust",
+            "sha256": "ab33d88bd2d792cca365c5c99db4f4d3131fe906ff75cafa444ff4dd5dd9d341",
+            "bytes": 4515336
+          },
+          "rustc_version": "rustc 1.98.0 (88d9e12ae 2026-08-18)",
+          "symbols": {
+            "SIZE": "4515336",
+            "GLIBC_MAX": "GLIBC_2.16",
+            "GLIBCXX_MAX": "",
+            "CXXABI_MAX": "",
+            "GLIBC_ALL": "GLIBC_2.2.5 GLIBC_2.3 GLIBC_2.3.4 GLIBC_2.14 GLIBC_2.16",
+            "GLIBCXX_ALL": "",
+            "INTERP": "/lib64/ld-linux-x86-64.so.2",
+            "NEEDED": "libgcc_s.so.1 libpthread.so.0 libc.so.6 ld-linux-x86-64.so.2",
+            "ELFTYPE": "DYN",
+            "_exit": 0
+          }
+        },
+        {
+          "lang": "py",
+          "build_cmd": "pyinstaller --onefile",
+          "build_exit": 1,
+          "build_stdout_tail": "PYVER=3.9.25\nPYINSTALLER=6.22.2\nERROR: Python was built without a shared library, which is required by PyInstaller. If you built Python from source, rebuild it with the `--enable-shared` option.\n",
+          "build_stderr_tail": "",
+          "artifact": null,
+          "pyver": "3.9.25",
+          "pyinstaller": "6.22.2"
+        },
+        {
+          "lang": "py_native",
+          "build_cmd": "pyinstaller --onefile (包内 C/C++/Cython 扩展)",
+          "build_exit": 1,
+          "build_stdout_tail": "PYVER=3.9.25\nDEPS=pybind11 3.1.0 cython 3.3.0 pyinstaller 6.22.2\n",
+          "build_stderr_tail": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nImportError: cannot import name 'cext' from 'nativepkg' (/tmp/np/nativepkg/__init__.py)\n",
+          "artifact": null,
+          "dists_seen": [],
+          "ext_status": [
+            "PYVER=3.9.25",
+            "DEPS=pybind11 3.1.0 cython 3.3.0 pyinstaller 6.22.2"
+          ]
+        },
+        {
+          "lang": "py_wheels",
+          "build_cmd": "pyinstaller --onefile (numpy/lxml/cryptography/pydantic)",
+          "build_exit": 1,
+          "build_stdout_tail": "PYVER=3.9.25\nDIST=cryptography-50.0.1-cp39-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl\nDIST=lxml-6.1.2-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.whl\nDIST=numpy-2.0.2-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl\nDIST=pydantic-2.13.5-py3-none-any.whl\nDEPVER=numpy 2.0.2 cryptography 50.0.1 pydantic 2.13.5\nPYI_FAILED\n144 WARNING: Failed to collect submodules for 'numpy.f2py.tests' because importing 'numpy.f2py.tests' raised: ModuleNotFoundError: No module named 'pytest'\nERROR: Python was built without a shared library, which is required by PyInstaller. If you built Python from source, rebuild it with the `--enable-shared` option.\n",
+          "build_stderr_tail": "",
+          "artifact": null,
+          "dists_seen": [
+            "cryptography-50.0.1-cp39-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+            "lxml-6.1.2-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+            "numpy-2.0.2-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+            "pydantic-2.13.5-py3-none-any.whl"
+          ],
+          "ext_status": [
+            "PYVER=3.9.25",
+            "DEPVER=numpy 2.0.2 cryptography 50.0.1 pydantic 2.13.5"
+          ]
+        }
+      ]
+    },
+    {
+      "base_id": "ml_2_28",
+      "image": "quay.io/pypa/manylinux_2_28_x86_64",
+      "family": "manylinux",
+      "digest": "sha256:4dc41da7df20400310c80d162a2fe2d2c2f3d9734d8dec20f6b9843711618deb",
+      "prep": {
+        "prep_image": "cnstudy-prep/ml_2_28:latest",
+        "committed": true,
+        "prep_exit": 0,
+        "prep_stdout_tail": "rustc 1.98.0 (88d9e12ae 2026-08-18)\n",
+        "prep_stderr_tail": "",
+        "commit_stdout": "sha256:9732dea3f0d63000ebadd37a47134a354cf6c7cb2280cb293da556a816611c7b",
+        "prep_script_installs": [
+          "system toolchain via PREP",
+          "rustup stable -> /opt/cargo"
+        ]
+      },
+      "toolchain": {
+        "CC": "gcc",
+        "CXX": "g++",
+        "CC_VER": "gcc (GCC) 14.2.1 20250110 (Red Hat 14.2.1-11)",
+        "CXX_VER": "g++ (GCC) 14.2.1 20250110 (Red Hat 14.2.1-11)",
+        "LD_VER": "GNU ld version 2.41-4.el8_10.1",
+        "PY": "/opt/python/cp39-cp39/bin/python3",
+        "PY_VER": "Python 3.9.25",
+        "CARGO": "",
+        "RUSTC_VER": "",
+        "_prep_exit": 0,
+        "_prep_stderr_tail": ""
+      },
+      "builds": [
+        {
+          "lang": "c",
+          "build_cmd": "gcc -O2 -o /out/ml_2_28__c /src/probe_c.c -lm -ldl",
+          "build_exit": 0,
+          "build_stderr_tail": "+ gcc -O2 -o /out/ml_2_28__c /src/probe_c.c -lm -ldl\n",
+          "artifact": {
+            "path": "artifacts/ml_2_28/ml_2_28__c",
+            "sha256": "37b0865117faf411fe93051eb622f0a1c379a0a128d0a0f514f3626a29e5fce6",
+            "bytes": 25768
+          },
+          "symbols": {
+            "SIZE": "25768",
+            "GLIBC_MAX": "GLIBC_2.2.5",
+            "GLIBCXX_MAX": "",
+            "CXXABI_MAX": "",
+            "GLIBC_ALL": "GLIBC_2.2.5",
+            "GLIBCXX_ALL": "",
+            "INTERP": "/lib64/ld-linux-x86-64.so.2",
+            "NEEDED": "libm.so.6 libdl.so.2 libc.so.6",
+            "ELFTYPE": "EXEC",
+            "_exit": 0
+          }
+        },
+        {
+          "lang": "cxx_cons",
+          "build_cmd": "g++ -O2 -std=c++11 -o /out/ml_2_28__cxx_cons /src/probe_cxx_conservative.cpp",
+          "build_exit": 0,
+          "build_stderr_tail": "+ g++ -O2 -std=c++11 -o /out/ml_2_28__cxx_cons /src/probe_cxx_conservative.cpp\n",
+          "artifact": {
+            "path": "artifacts/ml_2_28/ml_2_28__cxx_cons",
+            "sha256": "233f0da667d6e60b0bd98c3f54970804e481ed9e28ff763299c1b82589d5a013",
+            "bytes": 36592
+          },
+          "symbols": {
+            "SIZE": "36592",
+            "GLIBC_MAX": "GLIBC_2.14",
+            "GLIBCXX_MAX": "GLIBCXX_3.4.21",
+            "CXXABI_MAX": "",
+            "GLIBC_ALL": "GLIBC_2.2.5 GLIBC_2.14",
+            "GLIBCXX_ALL": "GLIBCXX_3.4.21",
+            "INTERP": "/lib64/ld-linux-x86-64.so.2",
+            "NEEDED": "libstdc++.so.6 libm.so.6 libgcc_s.so.1 libc.so.6",
+            "ELFTYPE": "EXEC",
+            "_exit": 0
+          }
+        },
+        {
+          "lang": "cxx_fs",
+          "build_cmd": "g++ -O2 -std=c++17 -o /out/ml_2_28__cxx_fs /src/probe_cxx_fs.cpp",
+          "build_exit": 0,
+          "build_stderr_tail": "+ g++ -O2 -std=c++17 -o /out/ml_2_28__cxx_fs /src/probe_cxx_fs.cpp\n",
+          "artifact": {
+            "path": "artifacts/ml_2_28/ml_2_28__cxx_fs",
+            "sha256": "6ee98158488e3ee94ce0f38db83344a0cb5ddb9c95c41a72124c39e862dbe45f",
+            "bytes": 237920
+          },
+          "symbols": {
+            "SIZE": "237920",
+            "GLIBC_MAX": "GLIBC_2.17",
+            "GLIBCXX_MAX": "GLIBCXX_3.4.21",
+            "CXXABI_MAX": "CXXABI_1.3.9",
+            "GLIBC_ALL": "GLIBC_2.2.5 GLIBC_2.3 GLIBC_2.4 GLIBC_2.6 GLIBC_2.14 GLIBC_2.17",
+            "GLIBCXX_ALL": "GLIBCXX_3.4.11 GLIBCXX_3.4.20 GLIBCXX_3.4.21",
+            "INTERP": "/lib64/ld-linux-x86-64.so.2",
+            "NEEDED": "libstdc++.so.6 libm.so.6 libgcc_s.so.1 libc.so.6",
+            "ELFTYPE": "EXEC",
+            "_exit": 0
+          }
+        },
+        {
+          "lang": "rust",
+          "build_cmd": "rustc -O (stable via rustup)",
+          "build_exit": 0,
+          "build_stdout_tail": "rustc 1.98.0 (88d9e12ae 2026-08-18)\n",
+          "build_stderr_tail": "",
+          "artifact": {
+            "path": "artifacts/ml_2_28/ml_2_28__rust",
+            "sha256": "02142419be8cc89a32dab19ef54d6d3cba5def2f39afcf38ef472975265bdc7d",
+            "bytes": 4518160
+          },
+          "rustc_version": "rustc 1.98.0 (88d9e12ae 2026-08-18)",
+          "symbols": {
+            "SIZE": "4518160",
+            "GLIBC_MAX": "GLIBC_2.28",
+            "GLIBCXX_MAX": "",
+            "CXXABI_MAX": "",
+            "GLIBC_ALL": "GLIBC_2.2.5 GLIBC_2.3 GLIBC_2.3.4 GLIBC_2.14 GLIBC_2.16 GLIBC_2.18 GLIBC_2.28",
+            "GLIBCXX_ALL": "",
+            "INTERP": "/lib64/ld-linux-x86-64.so.2",
+            "NEEDED": "libgcc_s.so.1 libpthread.so.0 libc.so.6 ld-linux-x86-64.so.2",
+            "ELFTYPE": "DYN",
+            "_exit": 0
+          }
+        },
+        {
+          "lang": "py",
+          "build_cmd": "pyinstaller --onefile",
+          "build_exit": 1,
+          "build_stdout_tail": "PYVER=3.9.25\nPYINSTALLER=6.22.2\nERROR: Python was built without a shared library, which is required by PyInstaller. If you built Python from source, rebuild it with the `--enable-shared` option.\n",
+          "build_stderr_tail": "",
+          "artifact": null,
+          "pyver": "3.9.25",
+          "pyinstaller": "6.22.2"
+        },
+        {
+          "lang": "py_native",
+          "build_cmd": "pyinstaller --onefile (包内 C/C++/Cython 扩展)",
+          "build_exit": 1,
+          "build_stdout_tail": "PYVER=3.9.25\nDEPS=pybind11 3.1.0 cython 3.3.0 pyinstaller 6.22.2\n",
+          "build_stderr_tail": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nImportError: cannot import name 'cext' from 'nativepkg' (/tmp/np/nativepkg/__init__.py)\n",
+          "artifact": null,
+          "dists_seen": [],
+          "ext_status": [
+            "PYVER=3.9.25",
+            "DEPS=pybind11 3.1.0 cython 3.3.0 pyinstaller 6.22.2"
+          ]
+        },
+        {
+          "lang": "py_wheels",
+          "build_cmd": "pyinstaller --onefile (numpy/lxml/cryptography/pydantic)",
+          "build_exit": 1,
+          "build_stdout_tail": "PYVER=3.9.25\nDIST=cryptography-50.0.1-cp39-abi3-manylinux_2_28_x86_64.whl\nDIST=lxml-6.1.2-cp39-cp39-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl\nDIST=numpy-2.0.2-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl\nDIST=pydantic-2.13.5-py3-none-any.whl\nDEPVER=numpy 2.0.2 cryptography 50.0.1 pydantic 2.13.5\nPYI_FAILED\n133 WARNING: Failed to collect submodules for 'numpy.f2py.tests' because importing 'numpy.f2py.tests' raised: ModuleNotFoundError: No module named 'pytest'\nERROR: Python was built without a shared library, which is required by PyInstaller. If you built Python from source, rebuild it with the `--enable-shared` option.\n",
+          "build_stderr_tail": "",
+          "artifact": null,
+          "dists_seen": [
+            "cryptography-50.0.1-cp39-abi3-manylinux_2_28_x86_64.whl",
+            "lxml-6.1.2-cp39-cp39-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl",
+            "numpy-2.0.2-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+            "pydantic-2.13.5-py3-none-any.whl"
+          ],
+          "ext_status": [
+            "PYVER=3.9.25",
+            "DEPVER=numpy 2.0.2 cryptography 50.0.1 pydantic 2.13.5"
+          ]
+        }
+      ]
+    },
+    {
+      "base_id": "rocky8",
+      "image": "rockylinux:8",
+      "family": "rocky",
+      "digest": "sha256:9794037624aaa6212aeada1d28861ef5e0a935adaf93e4ef79837119f2a2d04c",
+      "prep": {
+        "prep_image": "cnstudy-prep/rocky8:latest",
+        "committed": true,
+        "prep_exit": 0,
+        "prep_stdout_tail": "rustc 1.98.0 (88d9e12ae 2026-08-18)\n",
+        "prep_stderr_tail": "",
+        "commit_stdout": "sha256:1c5216fd7aa5f6dc4cb4585290c2ebf5c7268dfb1995d7434dac08640f3630af",
+        "prep_script_installs": [
+          "system toolchain via PREP",
+          "rustup stable -> /opt/cargo"
+        ]
+      },
+      "toolchain": {
+        "CC": "gcc",
+        "CXX": "g++",
+        "CC_VER": "gcc (GCC) 8.5.0 20210514 (Red Hat 8.5.0-28)",
+        "CXX_VER": "g++ (GCC) 8.5.0 20210514 (Red Hat 8.5.0-28)",
+        "LD_VER": "GNU ld version 2.30-128.el8_10",
+        "PY": "python3.11",
+        "PY_VER": "Python 3.11.13",
+        "CARGO": "",
+        "RUSTC_VER": "",
+        "_prep_exit": 0,
+        "_prep_stderr_tail": ""
+      },
+      "builds": [
+        {
+          "lang": "c",
+          "build_cmd": "gcc -O2 -o /out/rocky8__c /src/probe_c.c -lm -ldl",
+          "build_exit": 0,
+          "build_stderr_tail": "+ gcc -O2 -o /out/rocky8__c /src/probe_c.c -lm -ldl\n",
+          "artifact": {
+            "path": "artifacts/rocky8/rocky8__c",
+            "sha256": "cd128718aabb0201e1673e8f5fe9097cf061e02bd47c58252cdffe5e2c277ae2",
+            "bytes": 18184
+          },
+          "symbols": {
+            "SIZE": "18184",
+            "GLIBC_MAX": "GLIBC_2.2.5",
+            "GLIBCXX_MAX": "",
+            "CXXABI_MAX": "",
+            "GLIBC_ALL": "GLIBC_2.2.5",
+            "GLIBCXX_ALL": "",
+            "INTERP": "/lib64/ld-linux-x86-64.so.2",
+            "NEEDED": "libm.so.6 libdl.so.2 libc.so.6",
+            "ELFTYPE": "EXEC",
+            "_exit": 0
+          }
+        },
+        {
+          "lang": "cxx_cons",
+          "build_cmd": "g++ -O2 -std=c++11 -o /out/rocky8__cxx_cons /src/probe_cxx_conservative.cpp",
+          "build_exit": 0,
+          "build_stderr_tail": "+ g++ -O2 -std=c++11 -o /out/rocky8__cxx_cons /src/probe_cxx_conservative.cpp\n",
+          "artifact": {
+            "path": "artifacts/rocky8/rocky8__cxx_cons",
+            "sha256": "ec78cc45f4e5205128e01fb8411921eea2458f80fec0781cce8696b78a9dc194",
+            "bytes": 29168
+          },
+          "symbols": {
+            "SIZE": "29168",
+            "GLIBC_MAX": "GLIBC_2.14",
+            "GLIBCXX_MAX": "GLIBCXX_3.4.21",
+            "CXXABI_MAX": "",
+            "GLIBC_ALL": "GLIBC_2.2.5 GLIBC_2.14",
+            "GLIBCXX_ALL": "GLIBCXX_3.4.21",
+            "INTERP": "/lib64/ld-linux-x86-64.so.2",
+            "NEEDED": "libstdc++.so.6 libm.so.6 libgcc_s.so.1 libc.so.6",
+            "ELFTYPE": "EXEC",
+            "_exit": 0
+          }
+        },
+        {
+          "lang": "cxx_fs",
+          "build_cmd": "g++ -O2 -std=c++17 -o /out/rocky8__cxx_fs /src/probe_cxx_fs.cpp",
+          "build_exit": 1,
+          "build_stderr_tail": "+ g++ -O2 -std=c++17 -o /out/rocky8__cxx_fs /src/probe_cxx_fs.cpp\n/tmp/ccOYip0U.o: In function `main':\nprobe_cxx_fs.cpp:(.text.startup+0x65): undefined reference to `std::filesystem::__cxx11::path::_M_split_cmpts()'\nprobe_cxx_fs.cpp:(.text.startup+0xad): undefined reference to `std::filesystem::__cxx11::path::_M_split_cmpts()'\nprobe_cxx_fs.cpp:(.text.startup+0xc7): undefined reference to `std::filesystem::__cxx11::path::has_root_directory() const'\nprobe_cxx_fs.cpp:(.text.startup+0xd7): undefined reference to `std::filesystem::__cxx11::path::has_filename() const'\nprobe_cxx_fs.cpp:(.text.startup+0x155): undefined reference to `std::filesystem::__cxx11::path::_M_split_cmpts()'\nprobe_cxx_fs.cpp:(.text.startup+0x1a8): undefined reference to `std::filesystem::status(std::filesystem::__cxx11::path const&)'\ncollect2: error: ld returned 1 exit status\n",
+          "artifact": null
+        },
+        {
+          "lang": "rust",
+          "build_cmd": "rustc -O (stable via rustup)",
+          "build_exit": 0,
+          "build_stdout_tail": "rustc 1.98.0 (88d9e12ae 2026-08-18)\n",
+          "build_stderr_tail": "",
+          "artifact": {
+            "path": "artifacts/rocky8/rocky8__rust",
+            "sha256": "bdc9623ae999d826a41970e411fae12eb370a00d288aa5a11da995a301a057e6",
+            "bytes": 4518112
+          },
+          "rustc_version": "rustc 1.98.0 (88d9e12ae 2026-08-18)",
+          "symbols": {
+            "SIZE": "4518112",
+            "GLIBC_MAX": "GLIBC_2.28",
+            "GLIBCXX_MAX": "",
+            "CXXABI_MAX": "",
+            "GLIBC_ALL": "GLIBC_2.2.5 GLIBC_2.3 GLIBC_2.3.4 GLIBC_2.14 GLIBC_2.16 GLIBC_2.18 GLIBC_2.28",
+            "GLIBCXX_ALL": "",
+            "INTERP": "/lib64/ld-linux-x86-64.so.2",
+            "NEEDED": "libgcc_s.so.1 libpthread.so.0 libc.so.6 ld-linux-x86-64.so.2",
+            "ELFTYPE": "DYN",
+            "_exit": 0
+          }
+        },
+        {
+          "lang": "py",
+          "build_cmd": "pyinstaller --onefile",
+          "build_exit": 0,
+          "build_stdout_tail": "PYVER=3.11.13\nPYINSTALLER=6.22.2\n",
+          "build_stderr_tail": "",
+          "artifact": {
+            "path": "artifacts/rocky8/rocky8__py",
+            "sha256": "1dd426ebaf267fe2eacac9010d0c65a280a19a3fe31330c8dbba4f01b631b4fb",
+            "bytes": 7691456
+          },
+          "pyver": "3.11.13",
+          "pyinstaller": "6.22.2",
+          "symbols": {
+            "SIZE": "7691456",
+            "GLIBC_MAX": "GLIBC_2.14",
+            "GLIBCXX_MAX": "",
+            "CXXABI_MAX": "",
+            "GLIBC_ALL": "GLIBC_2.2.5 GLIBC_2.3 GLIBC_2.3.4 GLIBC_2.4 GLIBC_2.7 GLIBC_2.14",
+            "GLIBCXX_ALL": "",
+            "INTERP": "/lib64/ld-linux-x86-64.so.2",
+            "NEEDED": "libdl.so.2 libz.so.1 libpthread.so.0 libc.so.6",
+            "ELFTYPE": "EXEC",
+            "_exit": 0
+          }
+        },
+        {
+          "lang": "py_native",
+          "build_cmd": "pyinstaller --onefile (包内 C/C++/Cython 扩展)",
+          "build_exit": 1,
+          "build_stdout_tail": "PYVER=3.11.13\nDEPS=pybind11 3.1.0 cython 3.3.0 pyinstaller 6.22.2\n",
+          "build_stderr_tail": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nImportError: cannot import name 'cext' from 'nativepkg' (/tmp/np/nativepkg/__init__.py)\n",
+          "artifact": null,
+          "dists_seen": [],
+          "ext_status": [
+            "PYVER=3.11.13",
+            "DEPS=pybind11 3.1.0 cython 3.3.0 pyinstaller 6.22.2"
+          ]
+        },
+        {
+          "lang": "py_wheels",
+          "build_cmd": "pyinstaller --onefile (numpy/lxml/cryptography/pydantic)",
+          "build_exit": 0,
+          "build_stdout_tail": "PYVER=3.11.13\nDIST=cryptography-50.0.1-cp311-abi3-manylinux_2_28_x86_64.whl\nDIST=lxml-6.1.2-cp311-cp311-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl\nDIST=numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl\nDIST=pydantic-2.13.5-py3-none-any.whl\nDEPVER=numpy 2.4.6 cryptography 50.0.1 pydantic 2.13.5\n",
+          "build_stderr_tail": "",
+          "artifact": {
+            "path": "artifacts/rocky8/rocky8__py_wheels",
+            "sha256": "55319e8ecab552f05c5f22d01bfd055e1f46c2265d74cd90a25b46c420a35734",
+            "bytes": 45690952
+          },
+          "dists_seen": [
+            "cryptography-50.0.1-cp311-abi3-manylinux_2_28_x86_64.whl",
+            "lxml-6.1.2-cp311-cp311-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl",
+            "numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+            "pydantic-2.13.5-py3-none-any.whl"
+          ],
+          "ext_status": [
+            "PYVER=3.11.13",
+            "DEPVER=numpy 2.4.6 cryptography 50.0.1 pydantic 2.13.5"
+          ],
+          "symbols": {
+            "SIZE": "45690952",
+            "GLIBC_MAX": "GLIBC_2.14",
+            "GLIBCXX_MAX": "",
+            "CXXABI_MAX": "",
+            "GLIBC_ALL": "GLIBC_2.2.5 GLIBC_2.3 GLIBC_2.3.4 GLIBC_2.4 GLIBC_2.7 GLIBC_2.14",
+            "GLIBCXX_ALL": "",
+            "INTERP": "/lib64/ld-linux-x86-64.so.2",
+            "NEEDED": "libdl.so.2 libz.so.1 libpthread.so.0 libc.so.6",
+            "ELFTYPE": "EXEC",
+            "_exit": 0
+          }
+        }
+      ]
+    },
+    {
+      "base_id": "ubuntu1804",
+      "image": "ubuntu:18.04",
+      "family": "ubuntu",
+      "digest": "sha256:152dc042452c496007f07ca9127571cb9c29697f42acbfad72324b2bb2e43c98",
+      "prep": {
+        "prep_image": "cnstudy-prep/ubuntu1804:latest",
+        "committed": true,
+        "prep_exit": 0,
+        "prep_stdout_tail": "rustc 1.98.0 (88d9e12ae 2026-08-18)\n",
+        "prep_stderr_tail": "",
+        "commit_stdout": "sha256:2978996ae6970395c75aadb0713b761342f020a602b524ab3e98ac0af68f33d0",
+        "prep_script_installs": [
+          "system toolchain via PREP",
+          "rustup stable -> /opt/cargo"
+        ]
+      },
+      "toolchain": {
+        "CC": "gcc",
+        "CXX": "g++",
+        "CC_VER": "gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0",
+        "CXX_VER": "g++ (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0",
+        "LD_VER": "GNU ld (GNU Binutils for Ubuntu) 2.30",
+        "PY": "python3",
+        "PY_VER": "Python 3.6.9",
+        "CARGO": "",
+        "RUSTC_VER": "",
+        "_prep_exit": 0,
+        "_prep_stderr_tail": ""
+      },
+      "builds": [
+        {
+          "lang": "c",
+          "build_cmd": "gcc -O2 -o /out/ubuntu1804__c /src/probe_c.c -lm -ldl",
+          "build_exit": 0,
+          "build_stderr_tail": "+ gcc -O2 -o /out/ubuntu1804__c /src/probe_c.c -lm -ldl\n",
+          "artifact": {
+            "path": "artifacts/ubuntu1804/ubuntu1804__c",
+            "sha256": "1bc3a35c38960fce4639e37a443b2f325d10dfcad67db3b916488de163abd347",
+            "bytes": 8456
+          },
+          "symbols": {
+            "SIZE": "8456",
+            "GLIBC_MAX": "GLIBC_2.4",
+            "GLIBCXX_MAX": "",
+            "CXXABI_MAX": "",
+            "GLIBC_ALL": "GLIBC_2.2.5 GLIBC_2.3.4 GLIBC_2.4",
+            "GLIBCXX_ALL": "",
+            "INTERP": "/lib64/ld-linux-x86-64.so.2",
+            "NEEDED": "libdl.so.2 libc.so.6",
+            "ELFTYPE": "DYN",
+            "_exit": 0
+          }
+        },
+        {
+          "lang": "cxx_cons",
+          "build_cmd": "g++ -O2 -std=c++11 -o /out/ubuntu1804__cxx_cons /src/probe_cxx_conservative.cpp",
+          "build_exit": 0,
+          "build_stderr_tail": "+ g++ -O2 -std=c++11 -o /out/ubuntu1804__cxx_cons /src/probe_cxx_conservative.cpp\n",
+          "artifact": {
+            "path": "artifacts/ubuntu1804/ubuntu1804__cxx_cons",
+            "sha256": "da87c41cb9b99b035a396f84fec09f1ad2192bfac3c1e61d4ace806be6a920a6",
+            "bytes": 19600
+          },
+          "symbols": {
+            "SIZE": "19600",
+            "GLIBC_MAX": "GLIBC_2.14",
+            "GLIBCXX_MAX": "GLIBCXX_3.4.21",
+            "CXXABI_MAX": "",
+            "GLIBC_ALL": "GLIBC_2.2.5 GLIBC_2.3.4 GLIBC_2.4 GLIBC_2.14",
+            "GLIBCXX_ALL": "GLIBCXX_3.4.21",
+            "INTERP": "/lib64/ld-linux-x86-64.so.2",
+            "NEEDED": "libstdc++.so.6 libgcc_s.so.1 libc.so.6",
+            "ELFTYPE": "DYN",
+            "_exit": 0
+          }
+        },
+        {
+          "lang": "cxx_fs",
+          "build_cmd": "g++ -O2 -std=c++17 -o /out/ubuntu1804__cxx_fs /src/probe_cxx_fs.cpp",
+          "build_exit": 1,
+          "build_stderr_tail": "+ g++ -O2 -std=c++17 -o /out/ubuntu1804__cxx_fs /src/probe_cxx_fs.cpp\n/src/probe_cxx_fs.cpp:5:10: fatal error: filesystem: No such file or directory\n #include <filesystem>\n          ^~~~~~~~~~~~\ncompilation terminated.\n",
+          "artifact": null
+        },
+        {
+          "lang": "rust",
+          "build_cmd": "rustc -O (stable via rustup)",
+          "build_exit": 0,
+          "build_stdout_tail": "rustc 1.98.0 (88d9e12ae 2026-08-18)\n",
+          "build_stderr_tail": "",
+          "artifact": {
+            "path": "artifacts/ubuntu1804/ubuntu1804__rust",
+            "sha256": "8356f8bfc24992dfdf3e84695af1f8bf288226fbbd6226b82adcdfe0e0efdebc",
+            "bytes": 4515192
+          },
+          "rustc_version": "rustc 1.98.0 (88d9e12ae 2026-08-18)",
+          "symbols": {
+            "SIZE": "4515192",
+            "GLIBC_MAX": "GLIBC_2.18",
+            "GLIBCXX_MAX": "",
+            "CXXABI_MAX": "",
+            "GLIBC_ALL": "GLIBC_2.2.5 GLIBC_2.3 GLIBC_2.3.4 GLIBC_2.14 GLIBC_2.16 GLIBC_2.18",
+            "GLIBCXX_ALL": "",
+            "INTERP": "/lib64/ld-linux-x86-64.so.2",
+            "NEEDED": "libgcc_s.so.1 libpthread.so.0 libc.so.6 ld-linux-x86-64.so.2",
+            "ELFTYPE": "DYN",
+            "_exit": 0
+          }
+        },
+        {
+          "lang": "py",
+          "build_cmd": "pyinstaller --onefile",
+          "build_exit": 0,
+          "build_stdout_tail": "PYVER=3.6.9\nPYINSTALLER=4.10\n",
+          "build_stderr_tail": "",
+          "artifact": {
+            "path": "artifacts/ubuntu1804/ubuntu1804__py",
+            "sha256": "548a4c5c31d6207bcc81116cafe3470e41fadd0d794624637a07afb9df9045b0",
+            "bytes": 5843912
+          },
+          "pyver": "3.6.9",
+          "pyinstaller": "4.10",
+          "symbols": {
+            "SIZE": "5843912",
+            "GLIBC_MAX": "GLIBC_2.14",
+            "GLIBCXX_MAX": "",
+            "CXXABI_MAX": "",
+            "GLIBC_ALL": "GLIBC_2.2.5 GLIBC_2.3 GLIBC_2.3.4 GLIBC_2.4 GLIBC_2.7 GLIBC_2.14",
+            "GLIBCXX_ALL": "",
+            "INTERP": "/lib64/ld-linux-x86-64.so.2",
+            "NEEDED": "libdl.so.2 libz.so.1 libpthread.so.0 libc.so.6",
+            "ELFTYPE": "EXEC",
+            "_exit": 0
+          }
+        },
+        {
+          "lang": "py_native",
+          "build_cmd": "pyinstaller --onefile (包内 C/C++/Cython 扩展)",
+          "build_exit": 1,
+          "build_stdout_tail": "PYVER=3.6.9\nDEPS=pybind11 2.12.1 cython 3.0.12 pyinstaller 4.10\n",
+          "build_stderr_tail": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nImportError: cannot import name 'cext'\n",
+          "artifact": null,
+          "dists_seen": [],
+          "ext_status": [
+            "PYVER=3.6.9",
+            "DEPS=pybind11 2.12.1 cython 3.0.12 pyinstaller 4.10"
+          ]
+        },
+        {
+          "lang": "py_wheels",
+          "build_cmd": "pyinstaller --onefile (numpy/lxml/cryptography/pydantic)",
+          "build_exit": 1,
+          "build_stdout_tail": "fore, support for it is deprecated in cryptography. The next release of cryptography will remove support for Python 3.6.\n855 WARNING: Unable to find package for requirement typing-extensions from package pydantic.\n855 WARNING: Unable to find package for requirement dataclasses from package pydantic.\n857 WARNING: Unable to copy metadata for pydantic_core: The 'pydantic_core' distribution was not found and is required by the application\nTraceback (most recent call last):\n  File \"<string>\", line 2, in <module>\nModuleNotFoundError: No module named 'pydantic_core'\nTraceback (most recent call last):\n  File \"/tmp/venv/lib/python3.6/site-packages/PyInstaller/utils/hooks/__init__.py\", line 366, in get_module_file_attribute\n    attr = loader.get_filename(package)\nAttributeError: 'NoneType' object has no attribute 'get_filename'\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/tmp/venv/bin/pyinstaller\", line 8, in <module>\n    sys.exit(run())\n  File \"/tmp/venv/lib/python3.6/site-packages/PyInstaller/__main__.py\", line 124, in run\n    run_build(pyi_config, spec_file, **vars(args))\n  File \"/tmp/venv/lib/python3.6/site-packages/PyInstaller/__main__.py\", line 58, in run_build\n    PyInstaller.building.build_main.main(pyi_config, spec_file, **kwargs)\n  File \"/tmp/venv/lib/python3.6/site-packages/PyInstaller/building/build_main.py\", line 803, in main\n    build(specfile, distpath, workpath, clean_build)\n  File \"/tmp/venv/lib/python3.6/site-packages/PyInstaller/building/build_main.py\", line 725, in build\n    exec(code, spec_namespace)\n  File \"/tmp/ubuntu1804__py_wheels.spec\", line 15, in <module>\n    tmp_ret = collect_all('pydantic_core')\n  File \"/tmp/venv/lib/python3.6/site-packages/PyInstaller/utils/hooks/__init__.py\", line 1078, in collect_all\n    datas += collect_data_files(package_name, include_py_files, excludes=exclude_datas, includes=include_datas)\n  File \"/tmp/venv/lib/python3.6/site-packages/PyInstaller/utils/hooks/__init__.py\", line 723, in collect_data_files\n    pkg_base, pkg_dir = get_package_paths(package)\n  File \"/tmp/venv/lib/python3.6/site-packages/PyInstaller/utils/hooks/__init__.py\", line 518, in get_package_paths\n    file_attr = get_module_file_attribute(package)\n  File \"/tmp/venv/lib/python3.6/site-packages/PyInstaller/utils/hooks/__init__.py\", line 383, in get_module_file_attribute\n    raise ImportError('Unable to load module attribute') from e\nImportError: Unable to load module attribute\n",
+          "build_stderr_tail": "-c:1: CryptographyDeprecationWarning: Python 3.6 is no longer supported by the Python core team. Therefore, support for it is deprecated in cryptography. The next release of cryptography will remove support for Python 3.6.\n",
+          "artifact": null,
+          "dists_seen": [
+            "cryptography-40.0.2-cp36-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+            "lxml-5.4.0-cp36-cp36m-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+            "numpy-1.19.5-cp36-cp36m-manylinux2010_x86_64.whl",
+            "pydantic-1.9.2-cp36-cp36m-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+          ],
+          "ext_status": [
+            "PYVER=3.6.9",
+            "DEPVER=numpy 1.19.5 cryptography 40.0.2 pydantic 1.9.2"
+          ]
+        }
+      ]
+    },
+    {
+      "base_id": "ubuntu2004",
+      "image": "ubuntu:20.04",
+      "family": "ubuntu",
+      "digest": "sha256:8feb4d8ca5354def3d8fce243717141ce31e2c428701f6682bd2fafe15388214",
+      "prep": {
+        "prep_image": "cnstudy-prep/ubuntu2004:latest",
+        "committed": true,
+        "prep_exit": 0,
+        "prep_stdout_tail": "rustc 1.98.0 (88d9e12ae 2026-08-18)\n",
+        "prep_stderr_tail": "",
+        "commit_stdout": "sha256:4b2e8ff1e57b6367cc017484777375a49aff402a11ffffb926b8c2e7398093f9",
+        "prep_script_installs": [
+          "system toolchain via PREP",
+          "rustup stable -> /opt/cargo"
+        ]
+      },
+      "toolchain": {
+        "CC": "gcc",
+        "CXX": "g++",
+        "CC_VER": "gcc (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0",
+        "CXX_VER": "g++ (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0",
+        "LD_VER": "GNU ld (GNU Binutils for Ubuntu) 2.34",
+        "PY": "python3",
+        "PY_VER": "Python 3.8.10",
+        "CARGO": "",
+        "RUSTC_VER": "",
+        "_prep_exit": 0,
+        "_prep_stderr_tail": ""
+      },
+      "builds": [
+        {
+          "lang": "c",
+          "build_cmd": "gcc -O2 -o /out/ubuntu2004__c /src/probe_c.c -lm -ldl",
+          "build_exit": 0,
+          "build_stderr_tail": "+ gcc -O2 -o /out/ubuntu2004__c /src/probe_c.c -lm -ldl\n",
+          "artifact": {
+            "path": "artifacts/ubuntu2004/ubuntu2004__c",
+            "sha256": "9a51a13ae7599993b18d91890c76022a29145efbc1dd7487e071995381556165",
+            "bytes": 16856
+          },
+          "symbols": {
+            "SIZE": "16856",
+            "GLIBC_MAX": "GLIBC_2.4",
+            "GLIBCXX_MAX": "",
+            "CXXABI_MAX": "",
+            "GLIBC_ALL": "GLIBC_2.2.5 GLIBC_2.3.4 GLIBC_2.4",
+            "GLIBCXX_ALL": "",
+            "INTERP": "/lib64/ld-linux-x86-64.so.2",
+            "NEEDED": "libdl.so.2 libc.so.6",
+            "ELFTYPE": "DYN",
+            "_exit": 0
+          }
+        },
+        {
+          "lang": "cxx_cons",
+          "build_cmd": "g++ -O2 -std=c++11 -o /out/ubuntu2004__cxx_cons /src/probe_cxx_conservative.cpp",
+          "build_exit": 0,
+          "build_stderr_tail": "+ g++ -O2 -std=c++11 -o /out/ubuntu2004__cxx_cons /src/probe_cxx_conservative.cpp\n",
+          "artifact": {
+            "path": "artifacts/ubuntu2004/ubuntu2004__cxx_cons",
+            "sha256": "ee5f9600fd404b4a74704763daa1cadc45a369ea05eb2279bf5495f1008ef765",
+            "bytes": 23336
+          },
+          "symbols": {
+            "SIZE": "23336",
+            "GLIBC_MAX": "GLIBC_2.14",
+            "GLIBCXX_MAX": "GLIBCXX_3.4.21",
+            "CXXABI_MAX": "",
+            "GLIBC_ALL": "GLIBC_2.2.5 GLIBC_2.3.4 GLIBC_2.4 GLIBC_2.14",
+            "GLIBCXX_ALL": "GLIBCXX_3.4.21",
+            "INTERP": "/lib64/ld-linux-x86-64.so.2",
+            "NEEDED": "libstdc++.so.6 libgcc_s.so.1 libc.so.6",
+            "ELFTYPE": "DYN",
+            "_exit": 0
+          }
+        },
+        {
+          "lang": "cxx_fs",
+          "build_cmd": "g++ -O2 -std=c++17 -o /out/ubuntu2004__cxx_fs /src/probe_cxx_fs.cpp",
+          "build_exit": 0,
+          "build_stderr_tail": "+ g++ -O2 -std=c++17 -o /out/ubuntu2004__cxx_fs /src/probe_cxx_fs.cpp\n",
+          "artifact": {
+            "path": "artifacts/ubuntu2004/ubuntu2004__cxx_fs",
+            "sha256": "efc32d402a880fcfd26fec2b2fcc9cd1ce3d055568372cdd21ca0e8e519d9320",
+            "bytes": 18104
+          },
+          "symbols": {
+            "SIZE": "18104",
+            "GLIBC_MAX": "GLIBC_2.14",
+            "GLIBCXX_MAX": "GLIBCXX_3.4.26",
+            "CXXABI_MAX": "",
+            "GLIBC_ALL": "GLIBC_2.2.5 GLIBC_2.3.4 GLIBC_2.4 GLIBC_2.14",
+            "GLIBCXX_ALL": "GLIBCXX_3.4.21 GLIBCXX_3.4.26",
+            "INTERP": "/lib64/ld-linux-x86-64.so.2",
+            "NEEDED": "libstdc++.so.6 libgcc_s.so.1 libc.so.6",
+            "ELFTYPE": "DYN",
+            "_exit": 0
+          }
+        },
+        {
+          "lang": "rust",
+          "build_cmd": "rustc -O (stable via rustup)",
+          "build_exit": 0,
+          "build_stdout_tail": "rustc 1.98.0 (88d9e12ae 2026-08-18)\n",
+          "build_stderr_tail": "",
+          "artifact": {
+            "path": "artifacts/ubuntu2004/ubuntu2004__rust",
+            "sha256": "ccaec0d5f76126dd94ecd6bf621a0f0591bc8160ab94b1c3c98361303dac5651",
+            "bytes": 4515192
+          },
+          "rustc_version": "rustc 1.98.0 (88d9e12ae 2026-08-18)",
+          "symbols": {
+            "SIZE": "4515192",
+            "GLIBC_MAX": "GLIBC_2.30",
+            "GLIBCXX_MAX": "",
+            "CXXABI_MAX": "",
+            "GLIBC_ALL": "GLIBC_2.2.5 GLIBC_2.3 GLIBC_2.3.4 GLIBC_2.14 GLIBC_2.16 GLIBC_2.18 GLIBC_2.28 GLIBC_2.30",
+            "GLIBCXX_ALL": "",
+            "INTERP": "/lib64/ld-linux-x86-64.so.2",
+            "NEEDED": "libgcc_s.so.1 libpthread.so.0 libc.so.6 ld-linux-x86-64.so.2",
+            "ELFTYPE": "DYN",
+            "_exit": 0
+          }
+        },
+        {
+          "lang": "py",
+          "build_cmd": "pyinstaller --onefile",
+          "build_exit": 0,
+          "build_stdout_tail": "PYVER=3.8.10\nPYINSTALLER=6.22.2\n",
+          "build_stderr_tail": "",
+          "artifact": {
+            "path": "artifacts/ubuntu2004/ubuntu2004__py",
+            "sha256": "cf4d46c0e4cada18eba47b452b63cc72d0db4fc548362146d7f8a21a31381346",
+            "bytes": 5510008
+          },
+          "pyver": "3.8.10",
+          "pyinstaller": "6.22.2",
+          "symbols": {
+            "SIZE": "5510008",
+            "GLIBC_MAX": "GLIBC_2.14",
+            "GLIBCXX_MAX": "",
+            "CXXABI_MAX": "",
+            "GLIBC_ALL": "GLIBC_2.2.5 GLIBC_2.3 GLIBC_2.3.4 GLIBC_2.4 GLIBC_2.7 GLIBC_2.14",
+            "GLIBCXX_ALL": "",
+            "INTERP": "/lib64/ld-linux-x86-64.so.2",
+            "NEEDED": "libdl.so.2 libz.so.1 libpthread.so.0 libc.so.6",
+            "ELFTYPE": "EXEC",
+            "_exit": 0
+          }
+        },
+        {
+          "lang": "py_native",
+          "build_cmd": "pyinstaller --onefile (包内 C/C++/Cython 扩展)",
+          "build_exit": 1,
+          "build_stdout_tail": "PYVER=3.8.10\nDEPS=pybind11 3.0.4 cython 3.2.9 pyinstaller 6.22.2\n",
+          "build_stderr_tail": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nImportError: cannot import name 'cext' from 'nativepkg' (/tmp/np/nativepkg/__init__.py)\n",
+          "artifact": null,
+          "dists_seen": [],
+          "ext_status": [
+            "PYVER=3.8.10",
+            "DEPS=pybind11 3.0.4 cython 3.2.9 pyinstaller 6.22.2"
+          ]
+        },
+        {
+          "lang": "py_wheels",
+          "build_cmd": "pyinstaller --onefile (numpy/lxml/cryptography/pydantic)",
+          "build_exit": 0,
+          "build_stdout_tail": "PYVER=3.8.10\nDIST=cryptography-47.0.0-cp38-abi3-manylinux_2_28_x86_64.whl\nDIST=lxml-6.1.2-cp38-cp38-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl\nDIST=pydantic-2.10.6-py3-none-any.whl\nDEPVER=numpy 1.24.4 cryptography 47.0.0 pydantic 2.10.6\n",
+          "build_stderr_tail": "<string>:1: CryptographyDeprecationWarning: Python 3.8 is no longer supported by the Python core team and support for it is deprecated in cryptography. The next release of cryptography will remove support for Python 3.8.\n",
+          "artifact": {
+            "path": "artifacts/ubuntu2004/ubuntu2004__py_wheels",
+            "sha256": "c962c48055ac10bb212e19e682f187d095261f8fa959148f0b373051d15cc9cf",
+            "bytes": 41759720
+          },
+          "dists_seen": [
+            "cryptography-47.0.0-cp38-abi3-manylinux_2_28_x86_64.whl",
+            "lxml-6.1.2-cp38-cp38-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl",
+            "pydantic-2.10.6-py3-none-any.whl"
+          ],
+          "ext_status": [
+            "PYVER=3.8.10",
+            "DEPVER=numpy 1.24.4 cryptography 47.0.0 pydantic 2.10.6"
+          ],
+          "symbols": {
+            "SIZE": "41759720",
+            "GLIBC_MAX": "GLIBC_2.14",
+            "GLIBCXX_MAX": "",
+            "CXXABI_MAX": "",
+            "GLIBC_ALL": "GLIBC_2.2.5 GLIBC_2.3 GLIBC_2.3.4 GLIBC_2.4 GLIBC_2.7 GLIBC_2.14",
+            "GLIBCXX_ALL": "",
+            "INTERP": "/lib64/ld-linux-x86-64.so.2",
+            "NEEDED": "libdl.so.2 libz.so.1 libpthread.so.0 libc.so.6",
+            "ELFTYPE": "EXEC",
+            "_exit": 0
+          }
+        }
+      ]
+    },
+    {
+      "base_id": "ubuntu2204",
+      "image": "ubuntu:22.04",
+      "family": "ubuntu",
+      "digest": "sha256:2edbbc5dc405e9612ba3584ce95480277e3eb374407b5505fe26f17df77c7dbc",
+      "prep": {
+        "prep_image": "cnstudy-prep/ubuntu2204:latest",
+        "committed": true,
+        "prep_exit": 0,
+        "prep_stdout_tail": "rustc 1.98.0 (88d9e12ae 2026-08-18)\n",
+        "prep_stderr_tail": "",
+        "commit_stdout": "sha256:ff184c88d7ed3772933dbef77c16f5d2306fba3fb49b3f66fc3b2600f3d40c19",
+        "prep_script_installs": [
+          "system toolchain via PREP",
+          "rustup stable -> /opt/cargo"
+        ]
+      },
+      "toolchain": {
+        "CC": "gcc",
+        "CXX": "g++",
+        "CC_VER": "gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+        "CXX_VER": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+        "LD_VER": "GNU ld (GNU Binutils for Ubuntu) 2.38",
+        "PY": "python3",
+        "PY_VER": "Python 3.10.12",
+        "CARGO": "",
+        "RUSTC_VER": "",
+        "_prep_exit": 0,
+        "_prep_stderr_tail": ""
+      },
+      "builds": [
+        {
+          "lang": "c",
+          "build_cmd": "gcc -O2 -o /out/ubuntu2204__c /src/probe_c.c -lm -ldl",
+          "build_exit": 0,
+          "build_stderr_tail": "+ gcc -O2 -o /out/ubuntu2204__c /src/probe_c.c -lm -ldl\n",
+          "artifact": {
+            "path": "artifacts/ubuntu2204/ubuntu2204__c",
+            "sha256": "cea0e06f1ee618ab9a70a2d740742f600fafafb53676f18e52e8357cc68c7c23",
+            "bytes": 16160
+          },
+          "symbols": {
+            "SIZE": "16160",
+            "GLIBC_MAX": "GLIBC_2.34",
+            "GLIBCXX_MAX": "",
+            "CXXABI_MAX": "",
+            "GLIBC_ALL": "GLIBC_2.2.5 GLIBC_2.3.4 GLIBC_2.4 GLIBC_2.34",
+            "GLIBCXX_ALL": "",
+            "INTERP": "/lib64/ld-linux-x86-64.so.2",
+            "NEEDED": "libc.so.6",
+            "ELFTYPE": "DYN",
+            "_exit": 0
+          }
+        },
+        {
+          "lang": "cxx_cons",
+          "build_cmd": "g++ -O2 -std=c++11 -o /out/ubuntu2204__cxx_cons /src/probe_cxx_conservative.cpp",
+          "build_exit": 0,
+          "build_stderr_tail": "+ g++ -O2 -std=c++11 -o /out/ubuntu2204__cxx_cons /src/probe_cxx_conservative.cpp\n",
+          "artifact": {
+            "path": "artifacts/ubuntu2204/ubuntu2204__cxx_cons",
+            "sha256": "6f8eb21e2f97710b822de222e36dd3b74a939c33edd83625f2dd9fbdff1d2ca4",
+            "bytes": 22832
+          },
+          "symbols": {
+            "SIZE": "22832",
+            "GLIBC_MAX": "GLIBC_2.34",
+            "GLIBCXX_MAX": "GLIBCXX_3.4.21",
+            "CXXABI_MAX": "",
+            "GLIBC_ALL": "GLIBC_2.2.5 GLIBC_2.3.4 GLIBC_2.4 GLIBC_2.14 GLIBC_2.34",
+            "GLIBCXX_ALL": "GLIBCXX_3.4.21",
+            "INTERP": "/lib64/ld-linux-x86-64.so.2",
+            "NEEDED": "libstdc++.so.6 libgcc_s.so.1 libc.so.6",
+            "ELFTYPE": "DYN",
+            "_exit": 0
+          }
+        },
+        {
+          "lang": "cxx_fs",
+          "build_cmd": "g++ -O2 -std=c++17 -o /out/ubuntu2204__cxx_fs /src/probe_cxx_fs.cpp",
+          "build_exit": 0,
+          "build_stderr_tail": "+ g++ -O2 -std=c++17 -o /out/ubuntu2204__cxx_fs /src/probe_cxx_fs.cpp\n",
+          "artifact": {
+            "path": "artifacts/ubuntu2204/ubuntu2204__cxx_fs",
+            "sha256": "0fab38486fd5526c948f9ecd05bc8661bae68ac39e5f82d3fd6a839c8150051d",
+            "bytes": 17504
+          },
+          "symbols": {
+            "SIZE": "17504",
+            "GLIBC_MAX": "GLIBC_2.34",
+            "GLIBCXX_MAX": "GLIBCXX_3.4.26",
+            "CXXABI_MAX": "",
+            "GLIBC_ALL": "GLIBC_2.2.5 GLIBC_2.3.4 GLIBC_2.4 GLIBC_2.14 GLIBC_2.34",
+            "GLIBCXX_ALL": "GLIBCXX_3.4.21 GLIBCXX_3.4.26",
+            "INTERP": "/lib64/ld-linux-x86-64.so.2",
+            "NEEDED": "libstdc++.so.6 libgcc_s.so.1 libc.so.6",
+            "ELFTYPE": "DYN",
+            "_exit": 0
+          }
+        },
+        {
+          "lang": "rust",
+          "build_cmd": "rustc -O (stable via rustup)",
+          "build_exit": 0,
+          "build_stdout_tail": "rustc 1.98.0 (88d9e12ae 2026-08-18)\n",
+          "build_stderr_tail": "",
+          "artifact": {
+            "path": "artifacts/ubuntu2204/ubuntu2204__rust",
+            "sha256": "bdd526426fa4c5981b2c7280d4c8aae9f28c7b27a090cc8a340069d294758832",
+            "bytes": 4514544
+          },
+          "rustc_version": "rustc 1.98.0 (88d9e12ae 2026-08-18)",
+          "symbols": {
+            "SIZE": "4514544",
+            "GLIBC_MAX": "GLIBC_2.34",
+            "GLIBCXX_MAX": "",
+            "CXXABI_MAX": "",
+            "GLIBC_ALL": "GLIBC_2.2.5 GLIBC_2.3 GLIBC_2.3.4 GLIBC_2.14 GLIBC_2.16 GLIBC_2.18 GLIBC_2.28 GLIBC_2.30 GLIBC_2.32 GLIBC_2.33 GLIBC_2.34",
+            "GLIBCXX_ALL": "",
+            "INTERP": "/lib64/ld-linux-x86-64.so.2",
+            "NEEDED": "libgcc_s.so.1 libc.so.6 ld-linux-x86-64.so.2",
+            "ELFTYPE": "DYN",
+            "_exit": 0
+          }
+        },
+        {
+          "lang": "py",
+          "build_cmd": "pyinstaller --onefile",
+          "build_exit": 0,
+          "build_stdout_tail": "PYVER=3.10.12\nPYINSTALLER=6.22.2\n",
+          "build_stderr_tail": "",
+          "artifact": {
+            "path": "artifacts/ubuntu2204/ubuntu2204__py",
+            "sha256": "a633738b39b2152c5e2c1f028e8aa3678cffbfb493d7183486ae30db93789b92",
+            "bytes": 6584064
+          },
+          "pyver": "3.10.12",
+          "pyinstaller": "6.22.2",
+          "symbols": {
+            "SIZE": "6584064",
+            "GLIBC_MAX": "GLIBC_2.14",
+            "GLIBCXX_MAX": "",
+            "CXXABI_MAX": "",
+            "GLIBC_ALL": "GLIBC_2.2.5 GLIBC_2.3 GLIBC_2.3.4 GLIBC_2.4 GLIBC_2.7 GLIBC_2.14",
+            "GLIBCXX_ALL": "",
+            "INTERP": "/lib64/ld-linux-x86-64.so.2",
+            "NEEDED": "libdl.so.2 libz.so.1 libpthread.so.0 libc.so.6",
+            "ELFTYPE": "EXEC",
+            "_exit": 0
+          }
+        },
+        {
+          "lang": "py_native",
+          "build_cmd": "pyinstaller --onefile (包内 C/C++/Cython 扩展)",
+          "build_exit": 1,
+          "build_stdout_tail": "PYVER=3.10.12\nDEPS=pybind11 3.1.0 cython 3.3.0 pyinstaller 6.22.2\n",
+          "build_stderr_tail": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nImportError: cannot import name 'cext' from 'nativepkg' (/tmp/np/nativepkg/__init__.py)\n",
+          "artifact": null,
+          "dists_seen": [],
+          "ext_status": [
+            "PYVER=3.10.12",
+            "DEPS=pybind11 3.1.0 cython 3.3.0 pyinstaller 6.22.2"
+          ]
+        },
+        {
+          "lang": "py_wheels",
+          "build_cmd": "pyinstaller --onefile (numpy/lxml/cryptography/pydantic)",
+          "build_exit": 0,
+          "build_stdout_tail": "PYVER=3.10.12\nDIST=cryptography-50.0.1-cp39-abi3-manylinux_2_34_x86_64.whl\nDIST=lxml-6.1.2-cp310-cp310-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl\nDIST=numpy-2.2.6-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl\nDIST=pydantic-2.13.5-py3-none-any.whl\nDEPVER=numpy 2.2.6 cryptography 50.0.1 pydantic 2.13.5\n",
+          "build_stderr_tail": "",
+          "artifact": {
+            "path": "artifacts/ubuntu2204/ubuntu2204__py_wheels",
+            "sha256": "67220db92b629da0e4a72f5d4d5f03dd6c66a797aa22fd98927c38b9b04c7484",
+            "bytes": 42101056
+          },
+          "dists_seen": [
+            "cryptography-50.0.1-cp39-abi3-manylinux_2_34_x86_64.whl",
+            "lxml-6.1.2-cp310-cp310-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl",
+            "numpy-2.2.6-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+            "pydantic-2.13.5-py3-none-any.whl"
+          ],
+          "ext_status": [
+            "PYVER=3.10.12",
+            "DEPVER=numpy 2.2.6 cryptography 50.0.1 pydantic 2.13.5"
+          ],
+          "symbols": {
+            "SIZE": "42101056",
+            "GLIBC_MAX": "GLIBC_2.14",
+            "GLIBCXX_MAX": "",
+            "CXXABI_MAX": "",
+            "GLIBC_ALL": "GLIBC_2.2.5 GLIBC_2.3 GLIBC_2.3.4 GLIBC_2.4 GLIBC_2.7 GLIBC_2.14",
+            "GLIBCXX_ALL": "",
+            "INTERP": "/lib64/ld-linux-x86-64.so.2",
+            "NEEDED": "libdl.so.2 libz.so.1 libpthread.so.0 libc.so.6",
+            "ELFTYPE": "EXEC",
+            "_exit": 0
+          }
+        }
+      ]
+    },
+    {
+      "base_id": "ubuntu2404",
+      "image": "ubuntu:24.04",
+      "family": "ubuntu",
+      "digest": "sha256:33ceb71981b602c1a7443a53469e4dba065f7503eab3078a2d7a57a2ab987517",
+      "prep": {
+        "prep_image": "cnstudy-prep/ubuntu2404:latest",
+        "committed": true,
+        "prep_exit": 0,
+        "prep_stdout_tail": "rustc 1.98.0 (88d9e12ae 2026-08-18)\n",
+        "prep_stderr_tail": "",
+        "commit_stdout": "sha256:0f78a76a2fed177266de73ec1d8015e84de15cde8f51c3af7434f157e052d085",
+        "prep_script_installs": [
+          "system toolchain via PREP",
+          "rustup stable -> /opt/cargo"
+        ]
+      },
+      "toolchain": {
+        "CC": "gcc",
+        "CXX": "g++",
+        "CC_VER": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+        "CXX_VER": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+        "LD_VER": "GNU ld (GNU Binutils for Ubuntu) 2.42",
+        "PY": "python3.12",
+        "PY_VER": "Python 3.12.3",
+        "CARGO": "",
+        "RUSTC_VER": "",
+        "_prep_exit": 0,
+        "_prep_stderr_tail": ""
+      },
+      "builds": [
+        {
+          "lang": "c",
+          "build_cmd": "gcc -O2 -o /out/ubuntu2404__c /src/probe_c.c -lm -ldl",
+          "build_exit": 0,
+          "build_stderr_tail": "+ gcc -O2 -o /out/ubuntu2404__c /src/probe_c.c -lm -ldl\n",
+          "artifact": {
+            "path": "artifacts/ubuntu2404/ubuntu2404__c",
+            "sha256": "cce6121d8ae7f03f2500d57914796a98a121580c5562b10f10dde16125da0d72",
+            "bytes": 16160
+          },
+          "symbols": {
+            "SIZE": "16160",
+            "GLIBC_MAX": "GLIBC_2.34",
+            "GLIBCXX_MAX": "",
+            "CXXABI_MAX": "",
+            "GLIBC_ALL": "GLIBC_2.2.5 GLIBC_2.3.4 GLIBC_2.4 GLIBC_2.34",
+            "GLIBCXX_ALL": "",
+            "INTERP": "/lib64/ld-linux-x86-64.so.2",
+            "NEEDED": "libc.so.6",
+            "ELFTYPE": "DYN",
+            "_exit": 0
+          }
+        },
+        {
+          "lang": "cxx_cons",
+          "build_cmd": "g++ -O2 -std=c++11 -o /out/ubuntu2404__cxx_cons /src/probe_cxx_conservative.cpp",
+          "build_exit": 0,
+          "build_stderr_tail": "+ g++ -O2 -std=c++11 -o /out/ubuntu2404__cxx_cons /src/probe_cxx_conservative.cpp\n",
+          "artifact": {
+            "path": "artifacts/ubuntu2404/ubuntu2404__cxx_cons",
+            "sha256": "3a014999fe80319c4022a6c16588522ef2cb7a403d99763e391f7dfa215484ef",
+            "bytes": 27088
+          },
+          "symbols": {
+            "SIZE": "27088",
+            "GLIBC_MAX": "GLIBC_2.34",
+            "GLIBCXX_MAX": "GLIBCXX_3.4.21",
+            "CXXABI_MAX": "",
+            "GLIBC_ALL": "GLIBC_2.2.5 GLIBC_2.3.4 GLIBC_2.4 GLIBC_2.14 GLIBC_2.34",
+            "GLIBCXX_ALL": "GLIBCXX_3.4.21",
+            "INTERP": "/lib64/ld-linux-x86-64.so.2",
+            "NEEDED": "libstdc++.so.6 libgcc_s.so.1 libc.so.6",
+            "ELFTYPE": "DYN",
+            "_exit": 0
+          }
+        },
+        {
+          "lang": "cxx_fs",
+          "build_cmd": "g++ -O2 -std=c++17 -o /out/ubuntu2404__cxx_fs /src/probe_cxx_fs.cpp",
+          "build_exit": 0,
+          "build_stderr_tail": "+ g++ -O2 -std=c++17 -o /out/ubuntu2404__cxx_fs /src/probe_cxx_fs.cpp\n",
+          "artifact": {
+            "path": "artifacts/ubuntu2404/ubuntu2404__cxx_fs",
+            "sha256": "51eb15ce40c6a238f91a2f92ef957b4ab08ab48df28ccde15e92cda4b8c53fd8",
+            "bytes": 17440
+          },
+          "symbols": {
+            "SIZE": "17440",
+            "GLIBC_MAX": "GLIBC_2.34",
+            "GLIBCXX_MAX": "GLIBCXX_3.4.26",
+            "CXXABI_MAX": "",
+            "GLIBC_ALL": "GLIBC_2.2.5 GLIBC_2.3.4 GLIBC_2.4 GLIBC_2.14 GLIBC_2.34",
+            "GLIBCXX_ALL": "GLIBCXX_3.4.21 GLIBCXX_3.4.26",
+            "INTERP": "/lib64/ld-linux-x86-64.so.2",
+            "NEEDED": "libstdc++.so.6 libgcc_s.so.1 libc.so.6",
+            "ELFTYPE": "DYN",
+            "_exit": 0
+          }
+        },
+        {
+          "lang": "rust",
+          "build_cmd": "rustc -O (stable via rustup)",
+          "build_exit": 0,
+          "build_stdout_tail": "rustc 1.98.0 (88d9e12ae 2026-08-18)\n",
+          "build_stderr_tail": "",
+          "artifact": {
+            "path": "artifacts/ubuntu2404/ubuntu2404__rust",
+            "sha256": "a40de88b9b98f2fec492b83e8aa24714755c4e81f4dfc957005767b5c4e96952",
+            "bytes": 4514544
+          },
+          "rustc_version": "rustc 1.98.0 (88d9e12ae 2026-08-18)",
+          "symbols": {
+            "SIZE": "4514544",
+            "GLIBC_MAX": "GLIBC_2.34",
+            "GLIBCXX_MAX": "",
+            "CXXABI_MAX": "",
+            "GLIBC_ALL": "GLIBC_2.2.5 GLIBC_2.3 GLIBC_2.3.4 GLIBC_2.14 GLIBC_2.16 GLIBC_2.18 GLIBC_2.28 GLIBC_2.30 GLIBC_2.32 GLIBC_2.33 GLIBC_2.34",
+            "GLIBCXX_ALL": "",
+            "INTERP": "/lib64/ld-linux-x86-64.so.2",
+            "NEEDED": "libgcc_s.so.1 libc.so.6 ld-linux-x86-64.so.2",
+            "ELFTYPE": "DYN",
+            "_exit": 0
+          }
+        },
+        {
+          "lang": "py",
+          "build_cmd": "pyinstaller --onefile",
+          "build_exit": 0,
+          "build_stdout_tail": "PYVER=3.12.3\nPYINSTALLER=6.22.2\n",
+          "build_stderr_tail": "",
+          "artifact": {
+            "path": "artifacts/ubuntu2404/ubuntu2404__py",
+            "sha256": "2b94ac243c00a65625e7ad9e010f88c693aa7a916af0bd94783d76cfe53f81ae",
+            "bytes": 7993816
+          },
+          "pyver": "3.12.3",
+          "pyinstaller": "6.22.2",
+          "symbols": {
+            "SIZE": "7993816",
+            "GLIBC_MAX": "GLIBC_2.14",
+            "GLIBCXX_MAX": "",
+            "CXXABI_MAX": "",
+            "GLIBC_ALL": "GLIBC_2.2.5 GLIBC_2.3 GLIBC_2.3.4 GLIBC_2.4 GLIBC_2.7 GLIBC_2.14",
+            "GLIBCXX_ALL": "",
+            "INTERP": "/lib64/ld-linux-x86-64.so.2",
+            "NEEDED": "libdl.so.2 libz.so.1 libpthread.so.0 libc.so.6",
+            "ELFTYPE": "EXEC",
+            "_exit": 0
+          }
+        },
+        {
+          "lang": "py_native",
+          "build_cmd": "pyinstaller --onefile (包内 C/C++/Cython 扩展)",
+          "build_exit": 1,
+          "build_stdout_tail": "",
+          "build_stderr_tail": "",
+          "artifact": null,
+          "dists_seen": [],
+          "ext_status": []
+        },
+        {
+          "lang": "py_wheels",
+          "build_cmd": "pyinstaller --onefile (numpy/lxml/cryptography/pydantic)",
+          "build_exit": 0,
+          "build_stdout_tail": "PYVER=3.12.3\nDIST=cryptography-50.0.1-cp311-abi3-manylinux_2_34_x86_64.whl\nDIST=lxml-6.1.2-cp312-cp312-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl\nDIST=numpy-2.5.2-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl\nDIST=pydantic-2.13.5-py3-none-any.whl\nDEPVER=numpy 2.5.2 cryptography 50.0.1 pydantic 2.13.5\n",
+          "build_stderr_tail": "",
+          "artifact": {
+            "path": "artifacts/ubuntu2404/ubuntu2404__py_wheels",
+            "sha256": "263e71083b8bad0a721ed76fb0ac4698b190692e345c2e046138af505b2cb395",
+            "bytes": 44985192
+          },
+          "dists_seen": [
+            "cryptography-50.0.1-cp311-abi3-manylinux_2_34_x86_64.whl",
+            "lxml-6.1.2-cp312-cp312-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl",
+            "numpy-2.5.2-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+            "pydantic-2.13.5-py3-none-any.whl"
+          ],
+          "ext_status": [
+            "PYVER=3.12.3",
+            "DEPVER=numpy 2.5.2 cryptography 50.0.1 pydantic 2.13.5"
+          ],
+          "symbols": {
+            "SIZE": "44985192",
+            "GLIBC_MAX": "GLIBC_2.14",
+            "GLIBCXX_MAX": "",
+            "CXXABI_MAX": "",
+            "GLIBC_ALL": "GLIBC_2.2.5 GLIBC_2.3 GLIBC_2.3.4 GLIBC_2.4 GLIBC_2.7 GLIBC_2.14",
+            "GLIBCXX_ALL": "",
+            "INTERP": "/lib64/ld-linux-x86-64.so.2",
+            "NEEDED": "libdl.so.2 libz.so.1 libpthread.so.0 libc.so.6",
+            "ELFTYPE": "EXEC",
+            "_exit": 0
+          }
+        }
+      ]
+    }
+  ]
+}

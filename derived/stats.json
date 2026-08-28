@@ -1,0 +1,2612 @@
+{
+  "n_images_probed": 27,
+  "n_bases": 7,
+  "n_targets": 20,
+  "d1_collected_at": "2026-08-28T17:00:40Z",
+  "_by_id": {
+    "ml2014": {
+      "glibc": "2.17",
+      "glibcxx": "GLIBCXX_3.4.19",
+      "soname": "libstdc++.so.6.0.19",
+      "pretty": "CentOS Linux 7 (Core)",
+      "pkgfmt": "rpm",
+      "role": "base",
+      "image": "quay.io/pypa/manylinux2014_x86_64",
+      "digest": "sha256:edb6edbd84c2fa9d40ee83abb160e302ebce82eb93570d43343942a1fb10b962",
+      "spec": {
+        "id": "ml2014",
+        "image": "quay.io/pypa/manylinux2014_x86_64",
+        "family": "manylinux",
+        "note": "CentOS 7 底座，PyPA 官方维护，gcc 走 devtoolset"
+      }
+    },
+    "ml_2_28": {
+      "glibc": "2.28",
+      "glibcxx": "GLIBCXX_3.4.25",
+      "soname": "libstdc++.so.6.0.25",
+      "pretty": "AlmaLinux 8.10 (Cerulean Leopard)",
+      "pkgfmt": "rpm",
+      "role": "base",
+      "image": "quay.io/pypa/manylinux_2_28_x86_64",
+      "digest": "sha256:4dc41da7df20400310c80d162a2fe2d2c2f3d9734d8dec20f6b9843711618deb",
+      "spec": {
+        "id": "ml_2_28",
+        "image": "quay.io/pypa/manylinux_2_28_x86_64",
+        "family": "manylinux",
+        "note": "AlmaLinux 8 底座，PyPA 官方维护，gcc 走 gcc-toolset"
+      }
+    },
+    "rocky8": {
+      "glibc": "2.28",
+      "glibcxx": "GLIBCXX_3.4.25",
+      "soname": "libstdc++.so.6.0.25",
+      "pretty": "Rocky Linux 8.9 (Green Obsidian)",
+      "pkgfmt": "rpm",
+      "role": "base",
+      "image": "rockylinux:8",
+      "digest": "sha256:9794037624aaa6212aeada1d28861ef5e0a935adaf93e4ef79837119f2a2d04c",
+      "spec": {
+        "id": "rocky8",
+        "image": "rockylinux:8",
+        "family": "rocky",
+        "note": "AlmaLinux/Rocky 8 系，glibc 2.28 与 manylinux_2_28 同档；但系统 python3.11 是 --enable-shared 构建，因此是本实验里唯一既能压到 2.28 地板、又能跑 PyInstaller 的基座"
+      }
+    },
+    "ubuntu1804": {
+      "glibc": "2.27",
+      "glibcxx": "GLIBCXX_3.4.25",
+      "soname": "libstdc++.so.6.0.25",
+      "pretty": "Ubuntu 18.04.6 LTS",
+      "pkgfmt": "deb",
+      "role": "base",
+      "image": "ubuntu:18.04",
+      "digest": "sha256:152dc042452c496007f07ca9127571cb9c29697f42acbfad72324b2bb2e43c98",
+      "spec": {
+        "id": "ubuntu1804",
+        "image": "ubuntu:18.04",
+        "family": "ubuntu",
+        "note": "对照组：Debian 系最低仍可用的 LTS，系统自带 gcc"
+      }
+    },
+    "ubuntu2004": {
+      "glibc": "2.31",
+      "glibcxx": "GLIBCXX_3.4.28",
+      "soname": "libstdc++.so.6.0.28",
+      "pretty": "Ubuntu 20.04.6 LTS",
+      "pkgfmt": "deb",
+      "role": "base",
+      "image": "ubuntu:20.04",
+      "digest": "sha256:8feb4d8ca5354def3d8fce243717141ce31e2c428701f6682bd2fafe15388214",
+      "spec": {
+        "id": "ubuntu2004",
+        "image": "ubuntu:20.04",
+        "family": "ubuntu",
+        "note": "对照组：跨过 2.28 档但仍在 2.34 断崖以下"
+      }
+    },
+    "ubuntu2204": {
+      "glibc": "2.35",
+      "glibcxx": "GLIBCXX_3.4.30",
+      "soname": "libstdc++.so.6.0.30",
+      "pretty": "Ubuntu 22.04.5 LTS",
+      "pkgfmt": "deb",
+      "role": "base",
+      "image": "ubuntu:22.04",
+      "digest": "sha256:2edbbc5dc405e9612ba3584ce95480277e3eb374407b5505fe26f17df77c7dbc",
+      "spec": {
+        "id": "ubuntu2204",
+        "image": "ubuntu:22.04",
+        "family": "ubuntu",
+        "note": "对照组：刚跨过 2.34 断崖，用于证明断崖存在"
+      }
+    },
+    "ubuntu2404": {
+      "glibc": "2.39",
+      "glibcxx": "GLIBCXX_3.4.33",
+      "soname": "libstdc++.so.6.0.33",
+      "pretty": "Ubuntu 24.04.4 LTS",
+      "pkgfmt": "deb",
+      "role": "base",
+      "image": "ubuntu:24.04",
+      "digest": "sha256:33ceb71981b602c1a7443a53469e4dba065f7503eab3078a2d7a57a2ab987517",
+      "spec": {
+        "id": "ubuntu2404",
+        "image": "ubuntu:24.04",
+        "family": "ubuntu",
+        "note": "对照组：当前主流 CI 默认档"
+      }
+    },
+    "kylin_srv_v10sp1": {
+      "glibc": "2.28",
+      "glibcxx": "GLIBCXX_3.4.24",
+      "soname": "libstdc++.so.6.0.24",
+      "pretty": "Kylin Linux Advanced Server V10 (Tercel)",
+      "pkgfmt": "rpm",
+      "role": "target",
+      "image": "cr.kylinos.cn/kylin/kylin-server-minimal:v10sp1",
+      "digest": "sha256:905a2ad4e37bc87c76dcb84af38e4db439276fc9318547d9ef776f56d3d58f49",
+      "spec": {
+        "id": "kylin_srv_v10sp1",
+        "image": "cr.kylinos.cn/kylin/kylin-server-minimal:v10sp1",
+        "vendor": "麒麟软件",
+        "official": true,
+        "registry": "cr.kylinos.cn",
+        "desktop_counterpart": "银河麒麟桌面 V10 SP1",
+        "counterpart_glibc": "2.31",
+        "counterpart_libstdcxx": "6.0.28",
+        "gate_relation": "conservative"
+      }
+    },
+    "kylin_srv_v10sp2": {
+      "glibc": "2.28",
+      "glibcxx": "GLIBCXX_3.4.24",
+      "soname": "libstdc++.so.6.0.24",
+      "pretty": "Kylin Linux Advanced Server V10 (Sword)",
+      "pkgfmt": "rpm",
+      "role": "target",
+      "image": "cr.kylinos.cn/kylin/kylin-server-minimal:v10sp2",
+      "digest": "sha256:1d27c8e6966946d7a39750ebf4a40d9f303e53d02d966f8fa28c1ecb6b652d5d",
+      "spec": {
+        "id": "kylin_srv_v10sp2",
+        "image": "cr.kylinos.cn/kylin/kylin-server-minimal:v10sp2",
+        "vendor": "麒麟软件",
+        "official": true,
+        "registry": "cr.kylinos.cn",
+        "desktop_counterpart": "银河麒麟桌面 V10 SP1（SP2 服务器同档）",
+        "counterpart_glibc": "2.31",
+        "counterpart_libstdcxx": "6.0.28",
+        "gate_relation": "conservative"
+      }
+    },
+    "kylin_srv_v10sp3": {
+      "glibc": "2.28",
+      "glibcxx": "GLIBCXX_3.4.24",
+      "soname": "libstdc++.so.6.0.24",
+      "pretty": "Kylin Linux Advanced Server V10 (Lance)",
+      "pkgfmt": "rpm",
+      "role": "target",
+      "image": "cr.kylinos.cn/kylin/kylin-server-minimal:v10sp3",
+      "digest": "sha256:a5553a4ef93183ab085e146fda25c8ec0b504cf54a20117a660a162547bd0eff",
+      "spec": {
+        "id": "kylin_srv_v10sp3",
+        "image": "cr.kylinos.cn/kylin/kylin-server-minimal:v10sp3",
+        "vendor": "麒麟软件",
+        "official": true,
+        "registry": "cr.kylinos.cn",
+        "desktop_counterpart": "银河麒麟桌面 V10 SP1",
+        "counterpart_glibc": "2.31",
+        "counterpart_libstdcxx": "6.0.28",
+        "gate_relation": "conservative"
+      }
+    },
+    "kylin_srv_v10sp3_2403": {
+      "glibc": "2.28",
+      "glibcxx": "GLIBCXX_3.4.24",
+      "soname": "libstdc++.so.6.0.24",
+      "pretty": "Kylin Linux Advanced Server V10 (Halberd)",
+      "pkgfmt": "rpm",
+      "role": "target",
+      "image": "cr.kylinos.cn/kylin/kylin-server-minimal:v10sp3-2403",
+      "digest": "sha256:e9d280c139f736c531a742261fca4636ab182b238913c6c4243b9c19371daa66",
+      "spec": {
+        "id": "kylin_srv_v10sp3_2403",
+        "image": "cr.kylinos.cn/kylin/kylin-server-minimal:v10sp3-2403",
+        "vendor": "麒麟软件",
+        "official": true,
+        "registry": "cr.kylinos.cn",
+        "desktop_counterpart": "银河麒麟桌面 V10 SP1 2403",
+        "counterpart_glibc": "2.31",
+        "counterpart_libstdcxx": "6.0.28",
+        "gate_relation": "conservative"
+      }
+    },
+    "kylin_srv_v11_2503": {
+      "glibc": "2.38",
+      "glibcxx": "GLIBCXX_3.4.30",
+      "soname": "libstdc++.so.6.0.30",
+      "pretty": "Kylin Linux Advanced Server V11 (Swan25)",
+      "pkgfmt": "rpm",
+      "role": "target",
+      "image": "cr.kylinos.cn/kylin/kylin-server-minimal:v11-2503",
+      "digest": "sha256:e6534b0d1bc34936121a1d726dd9c741299ec1bd2c4e32e1fc6e032e95f90fcc",
+      "spec": {
+        "id": "kylin_srv_v11_2503",
+        "image": "cr.kylinos.cn/kylin/kylin-server-minimal:v11-2503",
+        "vendor": "麒麟软件",
+        "official": true,
+        "registry": "cr.kylinos.cn",
+        "desktop_counterpart": "银河麒麟桌面 V11 2503 / 2603",
+        "counterpart_glibc": "2.38",
+        "counterpart_libstdcxx": "6.0.32",
+        "gate_relation": "conservative"
+      }
+    },
+    "kylin_srv_micro_v11_2503": {
+      "glibc": "2.38",
+      "glibcxx": "GLIBCXX_3.4.30",
+      "soname": "libstdc++.so.6.0.30",
+      "pretty": "Kylin Linux Advanced Server V11 (Swan25)",
+      "pkgfmt": "",
+      "role": "target",
+      "image": "cr.kylinos.cn/kylin/kylin-server-micro:v11-2503",
+      "digest": "sha256:e6f7d1f8f012e4e73e9585eea5f78750c2266f717bcff1857e61e2ccba39c178",
+      "spec": {
+        "id": "kylin_srv_micro_v11_2503",
+        "image": "cr.kylinos.cn/kylin/kylin-server-micro:v11-2503",
+        "vendor": "麒麟软件",
+        "official": true,
+        "registry": "cr.kylinos.cn",
+        "desktop_counterpart": "银河麒麟桌面 V11（micro 档，无包管理器）",
+        "counterpart_glibc": "2.38",
+        "counterpart_libstdcxx": "6.0.32",
+        "gate_relation": "conservative"
+      }
+    },
+    "openkylin_20": {
+      "glibc": "2.38",
+      "glibcxx": "GLIBCXX_3.4.32",
+      "soname": "libstdc++.so.6.0.32",
+      "pretty": "openKylin 2.0 SP2",
+      "pkgfmt": "deb",
+      "role": "target",
+      "image": "openkylin/openkylin:2.0",
+      "digest": "sha256:ead96f8876f756fdd71e89887fd16a4cd468c9dfb8bc4bf61a72c5fd9b90e766",
+      "spec": {
+        "id": "openkylin_20",
+        "image": "openkylin/openkylin:2.0",
+        "vendor": "开放原子基金会",
+        "official": true,
+        "registry": "docker.io",
+        "desktop_counterpart": "openKylin 2.0 SP2；同时是银河麒麟桌面 V11 的同源代理",
+        "counterpart_glibc": "2.38",
+        "counterpart_libstdcxx": "6.0.32",
+        "gate_relation": "equivalent"
+      }
+    },
+    "openkylin_30": {
+      "glibc": "2.43",
+      "glibcxx": "GLIBCXX_3.4.34",
+      "soname": "libstdc++.so.6.0.34",
+      "pretty": "openKylin 3.0",
+      "pkgfmt": "deb",
+      "role": "target",
+      "image": "openkylin/openkylin:3.0",
+      "digest": "sha256:d9ca3ab48cc7e63079058343a3b6e3b3ace4d043b72be21f36568885458128a9",
+      "spec": {
+        "id": "openkylin_30",
+        "image": "openkylin/openkylin:3.0",
+        "vendor": "开放原子基金会",
+        "official": true,
+        "registry": "docker.io",
+        "desktop_counterpart": "openKylin 3.0",
+        "counterpart_glibc": "2.43",
+        "counterpart_libstdcxx": "6.0.34",
+        "gate_relation": "equivalent"
+      }
+    },
+    "deepin_crimson": {
+      "glibc": "2.38",
+      "glibcxx": "GLIBCXX_3.4.32",
+      "soname": "libstdc++.so.6.0.32",
+      "pretty": "Deepin 25",
+      "pkgfmt": "deb",
+      "role": "target",
+      "image": "linuxdeepin/deepin:crimson",
+      "digest": "sha256:1f988aeed0675f2c594d253095dfda4e9f0242d2110f8a8618d9336695df66e1",
+      "spec": {
+        "id": "deepin_crimson",
+        "image": "linuxdeepin/deepin:crimson",
+        "vendor": "深之度（统信全资子公司）",
+        "official": true,
+        "registry": "docker.io",
+        "desktop_counterpart": "deepin 25.x",
+        "counterpart_glibc": "2.38",
+        "counterpart_libstdcxx": "6.0.32",
+        "gate_relation": "same_source"
+      }
+    },
+    "deepin_beige": {
+      "glibc": "2.38",
+      "glibcxx": "GLIBCXX_3.4.32",
+      "soname": "libstdc++.so.6.0.32",
+      "pretty": "Deepin 23",
+      "pkgfmt": "deb",
+      "role": "target",
+      "image": "linuxdeepin/deepin:beige",
+      "digest": "sha256:54cd8e79c5a840914abaf0e5a4a0eadd8299a29440c9b61abb3440524112c3d6",
+      "spec": {
+        "id": "deepin_beige",
+        "image": "linuxdeepin/deepin:beige",
+        "vendor": "深之度（统信全资子公司）",
+        "official": true,
+        "registry": "docker.io",
+        "desktop_counterpart": "deepin 23",
+        "counterpart_glibc": "2.38",
+        "counterpart_libstdcxx": "6.0.32",
+        "gate_relation": "same_source"
+      }
+    },
+    "uos_srv_20_1070a": {
+      "glibc": "2.28",
+      "glibcxx": "GLIBCXX_3.4.25",
+      "soname": "libstdc++.so.6.0.25",
+      "pretty": "UOS Server 20",
+      "pkgfmt": "rpm",
+      "role": "target",
+      "image": "cnxc/uos:server-20-1070a",
+      "digest": "sha256:54c6944bb12b860f171aabfd67a3f8574cdd697c494641c65616829953d8aa5d",
+      "spec": {
+        "id": "uos_srv_20_1070a",
+        "image": "cnxc/uos:server-20-1070a",
+        "vendor": "统信软件（第三方转发）",
+        "official": false,
+        "registry": "docker.io",
+        "desktop_counterpart": "统信 UOS 桌面 V20 1070",
+        "counterpart_glibc": "2.28",
+        "counterpart_libstdcxx": "6.0.25",
+        "gate_relation": "equivalent",
+        "note": "统信官方 registry.uniontech.com 仅中国大陆网络可达，本机不可达；本镜像内容为 UOS Server 20 1070 A 版，用作可复现替身，其官方性未确证"
+      }
+    },
+    "uos_srv_20_1050a": {
+      "glibc": "2.28",
+      "glibcxx": "GLIBCXX_3.4.25",
+      "soname": "libstdc++.so.6.0.25",
+      "pretty": "UnionTech OS Server 20",
+      "pkgfmt": "rpm",
+      "role": "target",
+      "image": "cnxc/uos:server-20-1050a",
+      "digest": "sha256:9f8c756c32a0f426cdc5e9e0a196cd66003d62186dc16597a03ac37ef0b208de",
+      "spec": {
+        "id": "uos_srv_20_1050a",
+        "image": "cnxc/uos:server-20-1050a",
+        "vendor": "统信软件（第三方转发）",
+        "official": false,
+        "registry": "docker.io",
+        "desktop_counterpart": "统信 UOS 桌面 V20 1050",
+        "counterpart_glibc": "2.28",
+        "counterpart_libstdcxx": "6.0.25",
+        "gate_relation": "equivalent"
+      }
+    },
+    "uos_srv_v20_1070_macrosan": {
+      "glibc": "2.28",
+      "glibcxx": "GLIBCXX_3.4.24",
+      "soname": "libstdc++.so.6.0.24",
+      "pretty": "UOS Server 20",
+      "pkgfmt": "rpm",
+      "role": "target",
+      "image": "macrosan/uos:v20-1070",
+      "digest": "sha256:8037b012a311412e5bd4d79a37bf27367f8b2868a82a3cd449cbbf398024a5e6",
+      "spec": {
+        "id": "uos_srv_v20_1070_macrosan",
+        "image": "macrosan/uos:v20-1070",
+        "vendor": "统信软件（第三方转发）",
+        "official": false,
+        "registry": "docker.io",
+        "desktop_counterpart": "统信 UOS 桌面 V20 1070",
+        "counterpart_glibc": "2.28",
+        "counterpart_libstdcxx": "6.0.25",
+        "gate_relation": "equivalent",
+        "note": "第二个独立来源，用于交叉核对 UOS Server 20 的 ABI 数值"
+      }
+    },
+    "openeuler_2003": {
+      "glibc": "2.28",
+      "glibcxx": "GLIBCXX_3.4.24",
+      "soname": "libstdc++.so.6.0.24",
+      "pretty": "openEuler 20.03 (LTS-SP4)",
+      "pkgfmt": "rpm",
+      "role": "target",
+      "image": "openeuler/openeuler:20.03-lts-sp4",
+      "digest": "sha256:4ddffd12e6506927f1bfd17d7ef587c5f89f16e47421edd169d18a66e2cc7053",
+      "spec": {
+        "id": "openeuler_2003",
+        "image": "openeuler/openeuler:20.03-lts-sp4",
+        "vendor": "openEuler 社区",
+        "official": true,
+        "registry": "docker.io",
+        "desktop_counterpart": "openEuler 20.03（无官方桌面 spin，作 2.28 档参照）",
+        "counterpart_glibc": "2.28",
+        "counterpart_libstdcxx": "6.0.24",
+        "gate_relation": "reference"
+      }
+    },
+    "openeuler_2203": {
+      "glibc": "2.34",
+      "glibcxx": "GLIBCXX_3.4.28",
+      "soname": "libstdc++.so.6.0.28",
+      "pretty": "openEuler 22.03 (LTS-SP4)",
+      "pkgfmt": "rpm",
+      "role": "target",
+      "image": "openeuler/openeuler:22.03-lts-sp4",
+      "digest": "sha256:f4f7b49430a7eec2f8dfd9d25d6d677cb81aa7ccbf2cd4cac70c4f9acc39f7ee",
+      "spec": {
+        "id": "openeuler_2203",
+        "image": "openeuler/openeuler:22.03-lts-sp4",
+        "vendor": "openEuler 社区",
+        "official": true,
+        "registry": "docker.io",
+        "desktop_counterpart": "openEuler 22.03",
+        "counterpart_glibc": "2.34",
+        "counterpart_libstdcxx": "6.0.28",
+        "gate_relation": "reference"
+      }
+    },
+    "openeuler_2403": {
+      "glibc": "2.38",
+      "glibcxx": "GLIBCXX_3.4.30",
+      "soname": "libstdc++.so.6.0.30",
+      "pretty": "openEuler 24.03 (LTS-SP4)",
+      "pkgfmt": "rpm",
+      "role": "target",
+      "image": "openeuler/openeuler:24.03-lts-sp4",
+      "digest": "sha256:17c15554be2a5bc46023acb6e04d609d77642b8c20e236e88deb18e41ae4558e",
+      "spec": {
+        "id": "openeuler_2403",
+        "image": "openeuler/openeuler:24.03-lts-sp4",
+        "vendor": "openEuler 社区",
+        "official": true,
+        "registry": "docker.io",
+        "desktop_counterpart": "openEuler 24.03 LTS SP4 桌面 spin（UKUI / DDE / Kiran）",
+        "counterpart_glibc": "2.38",
+        "counterpart_libstdcxx": "6.0.30",
+        "gate_relation": "same_source"
+      }
+    },
+    "openeuler_2509": {
+      "glibc": "2.38",
+      "glibcxx": "GLIBCXX_3.4.30",
+      "soname": "libstdc++.so.6.0.30",
+      "pretty": "openEuler 25.09",
+      "pkgfmt": "rpm",
+      "role": "target",
+      "image": "openeuler/openeuler:25.09",
+      "digest": "sha256:c4edb4683c17f34b133628e8628074e0da7515a3fe4fa4a7751fdf74112e4dfc",
+      "spec": {
+        "id": "openeuler_2509",
+        "image": "openeuler/openeuler:25.09",
+        "vendor": "openEuler 社区",
+        "official": true,
+        "registry": "docker.io",
+        "desktop_counterpart": "openEuler 25.09 DevStation（GNOME）",
+        "counterpart_glibc": "2.38",
+        "counterpart_libstdcxx": "6.0.30",
+        "gate_relation": "same_source"
+      }
+    },
+    "anolis_88": {
+      "glibc": "2.28",
+      "glibcxx": "GLIBCXX_3.4.25",
+      "soname": "libstdc++.so.6.0.25",
+      "pretty": "Anolis OS 8.8",
+      "pkgfmt": "rpm",
+      "role": "target",
+      "image": "openanolis/anolisos:8.8",
+      "digest": "sha256:b5aceb026244814de1a1ab62a8cc3dc322fcff1578c58de2722035ef47669da5",
+      "spec": {
+        "id": "anolis_88",
+        "image": "openanolis/anolisos:8.8",
+        "vendor": "龙蜥社区",
+        "official": true,
+        "registry": "docker.io",
+        "desktop_counterpart": "Anolis OS 8.x（2.28 档参照）",
+        "counterpart_glibc": "2.28",
+        "counterpart_libstdcxx": "6.0.25",
+        "gate_relation": "reference"
+      }
+    },
+    "anolis_234": {
+      "glibc": "2.38",
+      "glibcxx": "GLIBCXX_3.4.30",
+      "soname": "libstdc++.so.6.0.30",
+      "pretty": "Anolis OS 23.4",
+      "pkgfmt": "rpm",
+      "role": "target",
+      "image": "openanolis/anolisos:23.4",
+      "digest": "sha256:d0fce6f3cf1f760df03e0191a1ba0e624d8baf2ee58e6f4494e0fe422d8f34be",
+      "spec": {
+        "id": "anolis_234",
+        "image": "openanolis/anolisos:23.4",
+        "vendor": "龙蜥社区",
+        "official": true,
+        "registry": "docker.io",
+        "desktop_counterpart": "Anolis OS 23.4 + DDE 桌面",
+        "counterpart_glibc": "2.38",
+        "counterpart_libstdcxx": "6.0.30",
+        "gate_relation": "same_source"
+      }
+    },
+    "opencloudos9": {
+      "glibc": "2.38",
+      "glibcxx": "GLIBCXX_3.4.30",
+      "soname": "libstdc++.so.6.0.30",
+      "pretty": "OpenCloudOS 9.6",
+      "pkgfmt": "rpm",
+      "role": "target",
+      "image": "opencloudos/opencloudos9-minimal:latest",
+      "digest": "sha256:2dd5442e173dc38d206f60bcd46b7b5361b0dc7dc40ad13e76e94d2a2ecd2b62",
+      "spec": {
+        "id": "opencloudos9",
+        "image": "opencloudos/opencloudos9-minimal:latest",
+        "vendor": "OpenCloudOS 社区",
+        "official": true,
+        "registry": "docker.io",
+        "desktop_counterpart": "无桌面，作 2.38 rpm 档交叉核对",
+        "counterpart_glibc": "2.38",
+        "counterpart_libstdcxx": "6.0.30",
+        "gate_relation": "reference"
+      }
+    }
+  },
+  "target_glibc_tiers": {
+    "2.28": [
+      "anolis_88",
+      "kylin_srv_v10sp1",
+      "kylin_srv_v10sp2",
+      "kylin_srv_v10sp3",
+      "kylin_srv_v10sp3_2403",
+      "openeuler_2003",
+      "uos_srv_20_1050a",
+      "uos_srv_20_1070a",
+      "uos_srv_v20_1070_macrosan"
+    ],
+    "2.34": [
+      "openeuler_2203"
+    ],
+    "2.38": [
+      "anolis_234",
+      "deepin_beige",
+      "deepin_crimson",
+      "kylin_srv_micro_v11_2503",
+      "kylin_srv_v11_2503",
+      "opencloudos9",
+      "openeuler_2403",
+      "openeuler_2509",
+      "openkylin_20"
+    ],
+    "2.43": [
+      "openkylin_30"
+    ]
+  },
+  "n_target_glibc_tiers": 4,
+  "target_glibc_min": "2.28",
+  "target_glibc_max": "2.43",
+  "uos_thirdparty_same_claimed_version": "UOS Server 20 1070",
+  "uos_thirdparty_a_soname": "libstdc++.so.6.0.25",
+  "uos_thirdparty_b_soname": "libstdc++.so.6.0.24",
+  "uos_thirdparty_soname_agree": false,
+  "n_builds_attempted": 49,
+  "n_builds_ok": 41,
+  "n_builds_failed": 8,
+  "_art_index": {
+    "ml2014|c": {
+      "ok": true,
+      "req_glibc": "GLIBC_2.2.5",
+      "req_glibcxx": "",
+      "req_cxxabi": "",
+      "bytes": 16560,
+      "sha256": "6786c11eb4965ee24220f5ffad08bb1ec553def3bce6812a2591dc4e028764b8",
+      "interp": "/lib64/ld-linux-x86-64.so.2",
+      "needed": "libm.so.6 libdl.so.2 libc.so.6",
+      "dists": [],
+      "ext": [],
+      "fail_tail": "+ gcc -O2 -o /out/ml2014__c /src/probe_c.c -lm -ldl\n"
+    },
+    "ml2014|cxx_cons": {
+      "ok": true,
+      "req_glibc": "GLIBC_2.2.5",
+      "req_glibcxx": "",
+      "req_cxxabi": "",
+      "bytes": 22728,
+      "sha256": "c9982ca6fa7082b79f618ae14e42e8ad864b0e729f327d10e1f09409ae64b997",
+      "interp": "/lib64/ld-linux-x86-64.so.2",
+      "needed": "libstdc++.so.6 libm.so.6 libgcc_s.so.1 libc.so.6",
+      "dists": [],
+      "ext": [],
+      "fail_tail": "+ g++ -O2 -std=c++11 -o /out/ml2014__cxx_cons /src/probe_cxx_conservative.cpp\n"
+    },
+    "ml2014|rust": {
+      "ok": true,
+      "req_glibc": "GLIBC_2.16",
+      "req_glibcxx": "",
+      "req_cxxabi": "",
+      "bytes": 4515336,
+      "sha256": "ab33d88bd2d792cca365c5c99db4f4d3131fe906ff75cafa444ff4dd5dd9d341",
+      "interp": "/lib64/ld-linux-x86-64.so.2",
+      "needed": "libgcc_s.so.1 libpthread.so.0 libc.so.6 ld-linux-x86-64.so.2",
+      "dists": [],
+      "ext": [],
+      "fail_tail": "rustc 1.98.0 (88d9e12ae 2026-08-18)\n"
+    },
+    "ml2014|py": {
+      "ok": false,
+      "req_glibc": null,
+      "req_glibcxx": null,
+      "req_cxxabi": null,
+      "bytes": null,
+      "sha256": null,
+      "interp": null,
+      "needed": null,
+      "dists": [],
+      "ext": [],
+      "fail_tail": "PYVER=3.9.25\nPYINSTALLER=6.22.2\nERROR: Python was built without a shared library, which is required by PyInstaller. If you built Python from source, rebuild it with the `--enable-shared` option.\n"
+    },
+    "ml2014|py_wheels": {
+      "ok": false,
+      "req_glibc": null,
+      "req_glibcxx": null,
+      "req_cxxabi": null,
+      "bytes": null,
+      "sha256": null,
+      "interp": null,
+      "needed": null,
+      "dists": [
+        "cryptography-50.0.1-cp39-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "lxml-6.1.2-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "numpy-2.0.2-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "pydantic-2.13.5-py3-none-any.whl"
+      ],
+      "ext": [
+        "PYVER=3.9.25",
+        "DEPVER=numpy 2.0.2 cryptography 50.0.1 pydantic 2.13.5"
+      ],
+      "fail_tail": "3-none-any.whl\nDEPVER=numpy 2.0.2 cryptography 50.0.1 pydantic 2.13.5\nPYI_FAILED\n144 WARNING: Failed to collect submodules for 'numpy.f2py.tests' because importing 'numpy.f2py.tests' raised: ModuleNotFoundError: No module named 'pytest'\nERROR: Python was built without a shared library, which is required by PyInstaller. If you built Python from source, rebuild it with the `--enable-shared` option.\n"
+    },
+    "ml2014|cxx_fs": {
+      "ok": true,
+      "req_glibc": "GLIBC_2.14",
+      "req_glibcxx": "GLIBCXX_3.4.11",
+      "req_cxxabi": "CXXABI_1.3.5",
+      "bytes": 448904,
+      "sha256": "9c8e4ce3ec920846734a75bf6ba8a2bfd3a80d57391ce34644b81e6da27f63da",
+      "interp": "/lib64/ld-linux-x86-64.so.2",
+      "needed": "libstdc++.so.6 libm.so.6 libgcc_s.so.1 libc.so.6",
+      "dists": [],
+      "ext": [],
+      "fail_tail": "+ g++ -O2 -std=c++17 -o /out/ml2014__cxx_fs /src/probe_cxx_fs.cpp\n"
+    },
+    "ml2014|py_native": {
+      "ok": false,
+      "req_glibc": null,
+      "req_glibcxx": null,
+      "req_cxxabi": null,
+      "bytes": null,
+      "sha256": null,
+      "interp": null,
+      "needed": null,
+      "dists": [],
+      "ext": [
+        "PYVER=3.9.25",
+        "DEPS=pybind11 3.1.0 cython 3.3.0 pyinstaller 6.22.2",
+        "EXT_C_OK 4953295298048672641",
+        "EXT_PYBIND_OK",
+        "EXT_CYTHON_OK"
+      ],
+      "fail_tail": "PYVER=3.9.25\nDEPS=pybind11 3.1.0 cython 3.3.0 pyinstaller 6.22.2\nEXT_C_OK 4953295298048672641\nEXT_PYBIND_OK\nEXT_CYTHON_OK\nPYI_FAILED\nERROR: Python was built without a shared library, which is required by PyInstaller. If you built Python from source, rebuild it with the `--enable-shared` option.\n"
+    },
+    "ml_2_28|c": {
+      "ok": true,
+      "req_glibc": "GLIBC_2.2.5",
+      "req_glibcxx": "",
+      "req_cxxabi": "",
+      "bytes": 25768,
+      "sha256": "37b0865117faf411fe93051eb622f0a1c379a0a128d0a0f514f3626a29e5fce6",
+      "interp": "/lib64/ld-linux-x86-64.so.2",
+      "needed": "libm.so.6 libdl.so.2 libc.so.6",
+      "dists": [],
+      "ext": [],
+      "fail_tail": "+ gcc -O2 -o /out/ml_2_28__c /src/probe_c.c -lm -ldl\n"
+    },
+    "ml_2_28|cxx_cons": {
+      "ok": true,
+      "req_glibc": "GLIBC_2.14",
+      "req_glibcxx": "GLIBCXX_3.4.21",
+      "req_cxxabi": "",
+      "bytes": 36592,
+      "sha256": "233f0da667d6e60b0bd98c3f54970804e481ed9e28ff763299c1b82589d5a013",
+      "interp": "/lib64/ld-linux-x86-64.so.2",
+      "needed": "libstdc++.so.6 libm.so.6 libgcc_s.so.1 libc.so.6",
+      "dists": [],
+      "ext": [],
+      "fail_tail": "+ g++ -O2 -std=c++11 -o /out/ml_2_28__cxx_cons /src/probe_cxx_conservative.cpp\n"
+    },
+    "ml_2_28|rust": {
+      "ok": true,
+      "req_glibc": "GLIBC_2.28",
+      "req_glibcxx": "",
+      "req_cxxabi": "",
+      "bytes": 4518160,
+      "sha256": "02142419be8cc89a32dab19ef54d6d3cba5def2f39afcf38ef472975265bdc7d",
+      "interp": "/lib64/ld-linux-x86-64.so.2",
+      "needed": "libgcc_s.so.1 libpthread.so.0 libc.so.6 ld-linux-x86-64.so.2",
+      "dists": [],
+      "ext": [],
+      "fail_tail": "rustc 1.98.0 (88d9e12ae 2026-08-18)\n"
+    },
+    "ml_2_28|py": {
+      "ok": false,
+      "req_glibc": null,
+      "req_glibcxx": null,
+      "req_cxxabi": null,
+      "bytes": null,
+      "sha256": null,
+      "interp": null,
+      "needed": null,
+      "dists": [],
+      "ext": [],
+      "fail_tail": "PYVER=3.9.25\nPYINSTALLER=6.22.2\nERROR: Python was built without a shared library, which is required by PyInstaller. If you built Python from source, rebuild it with the `--enable-shared` option.\n"
+    },
+    "ml_2_28|py_wheels": {
+      "ok": false,
+      "req_glibc": null,
+      "req_glibcxx": null,
+      "req_cxxabi": null,
+      "bytes": null,
+      "sha256": null,
+      "interp": null,
+      "needed": null,
+      "dists": [
+        "cryptography-50.0.1-cp39-abi3-manylinux_2_28_x86_64.whl",
+        "lxml-6.1.2-cp39-cp39-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl",
+        "numpy-2.0.2-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "pydantic-2.13.5-py3-none-any.whl"
+      ],
+      "ext": [
+        "PYVER=3.9.25",
+        "DEPVER=numpy 2.0.2 cryptography 50.0.1 pydantic 2.13.5"
+      ],
+      "fail_tail": "3-none-any.whl\nDEPVER=numpy 2.0.2 cryptography 50.0.1 pydantic 2.13.5\nPYI_FAILED\n133 WARNING: Failed to collect submodules for 'numpy.f2py.tests' because importing 'numpy.f2py.tests' raised: ModuleNotFoundError: No module named 'pytest'\nERROR: Python was built without a shared library, which is required by PyInstaller. If you built Python from source, rebuild it with the `--enable-shared` option.\n"
+    },
+    "ml_2_28|cxx_fs": {
+      "ok": true,
+      "req_glibc": "GLIBC_2.17",
+      "req_glibcxx": "GLIBCXX_3.4.21",
+      "req_cxxabi": "CXXABI_1.3.9",
+      "bytes": 237920,
+      "sha256": "6ee98158488e3ee94ce0f38db83344a0cb5ddb9c95c41a72124c39e862dbe45f",
+      "interp": "/lib64/ld-linux-x86-64.so.2",
+      "needed": "libstdc++.so.6 libm.so.6 libgcc_s.so.1 libc.so.6",
+      "dists": [],
+      "ext": [],
+      "fail_tail": "+ g++ -O2 -std=c++17 -o /out/ml_2_28__cxx_fs /src/probe_cxx_fs.cpp\n"
+    },
+    "ml_2_28|py_native": {
+      "ok": false,
+      "req_glibc": null,
+      "req_glibcxx": null,
+      "req_cxxabi": null,
+      "bytes": null,
+      "sha256": null,
+      "interp": null,
+      "needed": null,
+      "dists": [],
+      "ext": [
+        "PYVER=3.9.25",
+        "DEPS=pybind11 3.1.0 cython 3.3.0 pyinstaller 6.22.2",
+        "EXT_C_OK 4953295298048672641",
+        "EXT_PYBIND_OK",
+        "EXT_CYTHON_OK"
+      ],
+      "fail_tail": "PYVER=3.9.25\nDEPS=pybind11 3.1.0 cython 3.3.0 pyinstaller 6.22.2\nEXT_C_OK 4953295298048672641\nEXT_PYBIND_OK\nEXT_CYTHON_OK\nPYI_FAILED\nERROR: Python was built without a shared library, which is required by PyInstaller. If you built Python from source, rebuild it with the `--enable-shared` option.\n"
+    },
+    "rocky8|c": {
+      "ok": true,
+      "req_glibc": "GLIBC_2.2.5",
+      "req_glibcxx": "",
+      "req_cxxabi": "",
+      "bytes": 18184,
+      "sha256": "cd128718aabb0201e1673e8f5fe9097cf061e02bd47c58252cdffe5e2c277ae2",
+      "interp": "/lib64/ld-linux-x86-64.so.2",
+      "needed": "libm.so.6 libdl.so.2 libc.so.6",
+      "dists": [],
+      "ext": [],
+      "fail_tail": "+ gcc -O2 -o /out/rocky8__c /src/probe_c.c -lm -ldl\n"
+    },
+    "rocky8|cxx_cons": {
+      "ok": true,
+      "req_glibc": "GLIBC_2.14",
+      "req_glibcxx": "GLIBCXX_3.4.21",
+      "req_cxxabi": "",
+      "bytes": 29168,
+      "sha256": "ec78cc45f4e5205128e01fb8411921eea2458f80fec0781cce8696b78a9dc194",
+      "interp": "/lib64/ld-linux-x86-64.so.2",
+      "needed": "libstdc++.so.6 libm.so.6 libgcc_s.so.1 libc.so.6",
+      "dists": [],
+      "ext": [],
+      "fail_tail": "+ g++ -O2 -std=c++11 -o /out/rocky8__cxx_cons /src/probe_cxx_conservative.cpp\n"
+    },
+    "rocky8|rust": {
+      "ok": true,
+      "req_glibc": "GLIBC_2.28",
+      "req_glibcxx": "",
+      "req_cxxabi": "",
+      "bytes": 4518112,
+      "sha256": "bdc9623ae999d826a41970e411fae12eb370a00d288aa5a11da995a301a057e6",
+      "interp": "/lib64/ld-linux-x86-64.so.2",
+      "needed": "libgcc_s.so.1 libpthread.so.0 libc.so.6 ld-linux-x86-64.so.2",
+      "dists": [],
+      "ext": [],
+      "fail_tail": "rustc 1.98.0 (88d9e12ae 2026-08-18)\n"
+    },
+    "rocky8|py": {
+      "ok": true,
+      "req_glibc": "GLIBC_2.14",
+      "req_glibcxx": "",
+      "req_cxxabi": "",
+      "bytes": 7691456,
+      "sha256": "1dd426ebaf267fe2eacac9010d0c65a280a19a3fe31330c8dbba4f01b631b4fb",
+      "interp": "/lib64/ld-linux-x86-64.so.2",
+      "needed": "libdl.so.2 libz.so.1 libpthread.so.0 libc.so.6",
+      "dists": [],
+      "ext": [],
+      "fail_tail": "PYVER=3.11.13\nPYINSTALLER=6.22.2\n"
+    },
+    "rocky8|py_wheels": {
+      "ok": true,
+      "req_glibc": "GLIBC_2.14",
+      "req_glibcxx": "",
+      "req_cxxabi": "",
+      "bytes": 45690952,
+      "sha256": "55319e8ecab552f05c5f22d01bfd055e1f46c2265d74cd90a25b46c420a35734",
+      "interp": "/lib64/ld-linux-x86-64.so.2",
+      "needed": "libdl.so.2 libz.so.1 libpthread.so.0 libc.so.6",
+      "dists": [
+        "cryptography-50.0.1-cp311-abi3-manylinux_2_28_x86_64.whl",
+        "lxml-6.1.2-cp311-cp311-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl",
+        "numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "pydantic-2.13.5-py3-none-any.whl"
+      ],
+      "ext": [
+        "PYVER=3.11.13",
+        "DEPVER=numpy 2.4.6 cryptography 50.0.1 pydantic 2.13.5"
+      ],
+      "fail_tail": "PYVER=3.11.13\nDIST=cryptography-50.0.1-cp311-abi3-manylinux_2_28_x86_64.whl\nDIST=lxml-6.1.2-cp311-cp311-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl\nDIST=numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl\nDIST=pydantic-2.13.5-py3-none-any.whl\nDEPVER=numpy 2.4.6 cryptography 50.0.1 pydantic 2.13.5\n"
+    },
+    "rocky8|cxx_fs": {
+      "ok": true,
+      "req_glibc": "GLIBC_2.14",
+      "req_glibcxx": "GLIBCXX_3.4.21",
+      "req_cxxabi": "CXXABI_1.3.9",
+      "bytes": 195232,
+      "sha256": "5ec9919d1c8a8e37551370a7a1ef00188dca12eb463dbf92494abedd3a365fcd",
+      "interp": "/lib64/ld-linux-x86-64.so.2",
+      "needed": "libstdc++.so.6 libm.so.6 libgcc_s.so.1 libc.so.6",
+      "dists": [],
+      "ext": [],
+      "fail_tail": ":__cxx11::path::has_filename() const'\nprobe_cxx_fs.cpp:(.text.startup+0x155): undefined reference to `std::filesystem::__cxx11::path::_M_split_cmpts()'\nprobe_cxx_fs.cpp:(.text.startup+0x1a8): undefined reference to `std::filesystem::status(std::filesystem::__cxx11::path const&)'\ncollect2: error: ld returned 1 exit status\n+ g++ -O2 -std=c++17 -o /out/rocky8__cxx_fs /src/probe_cxx_fs.cpp -lstdc++fs\n"
+    },
+    "rocky8|py_native": {
+      "ok": true,
+      "req_glibc": "GLIBC_2.14",
+      "req_glibcxx": "",
+      "req_cxxabi": "",
+      "bytes": 9200072,
+      "sha256": "0c8db6a18b5f43844d6c3c012757f1ac0c863457c989ee6d3bdd8d4b6ac34c06",
+      "interp": "/lib64/ld-linux-x86-64.so.2",
+      "needed": "libdl.so.2 libz.so.1 libpthread.so.0 libc.so.6",
+      "dists": [],
+      "ext": [
+        "PYVER=3.11.13",
+        "DEPS=pybind11 3.1.0 cython 3.3.0 pyinstaller 6.22.2",
+        "EXT_C_OK 4953295298048672641",
+        "EXT_PYBIND_OK",
+        "EXT_CYTHON_OK"
+      ],
+      "fail_tail": "PYVER=3.11.13\nDEPS=pybind11 3.1.0 cython 3.3.0 pyinstaller 6.22.2\nEXT_C_OK 4953295298048672641\nEXT_PYBIND_OK\nEXT_CYTHON_OK\n"
+    },
+    "ubuntu1804|c": {
+      "ok": true,
+      "req_glibc": "GLIBC_2.4",
+      "req_glibcxx": "",
+      "req_cxxabi": "",
+      "bytes": 8456,
+      "sha256": "1bc3a35c38960fce4639e37a443b2f325d10dfcad67db3b916488de163abd347",
+      "interp": "/lib64/ld-linux-x86-64.so.2",
+      "needed": "libdl.so.2 libc.so.6",
+      "dists": [],
+      "ext": [],
+      "fail_tail": "+ gcc -O2 -o /out/ubuntu1804__c /src/probe_c.c -lm -ldl\n"
+    },
+    "ubuntu1804|cxx_cons": {
+      "ok": true,
+      "req_glibc": "GLIBC_2.14",
+      "req_glibcxx": "GLIBCXX_3.4.21",
+      "req_cxxabi": "",
+      "bytes": 19600,
+      "sha256": "da87c41cb9b99b035a396f84fec09f1ad2192bfac3c1e61d4ace806be6a920a6",
+      "interp": "/lib64/ld-linux-x86-64.so.2",
+      "needed": "libstdc++.so.6 libgcc_s.so.1 libc.so.6",
+      "dists": [],
+      "ext": [],
+      "fail_tail": "+ g++ -O2 -std=c++11 -o /out/ubuntu1804__cxx_cons /src/probe_cxx_conservative.cpp\n"
+    },
+    "ubuntu1804|rust": {
+      "ok": true,
+      "req_glibc": "GLIBC_2.18",
+      "req_glibcxx": "",
+      "req_cxxabi": "",
+      "bytes": 4515192,
+      "sha256": "8356f8bfc24992dfdf3e84695af1f8bf288226fbbd6226b82adcdfe0e0efdebc",
+      "interp": "/lib64/ld-linux-x86-64.so.2",
+      "needed": "libgcc_s.so.1 libpthread.so.0 libc.so.6 ld-linux-x86-64.so.2",
+      "dists": [],
+      "ext": [],
+      "fail_tail": "rustc 1.98.0 (88d9e12ae 2026-08-18)\n"
+    },
+    "ubuntu1804|py": {
+      "ok": true,
+      "req_glibc": "GLIBC_2.14",
+      "req_glibcxx": "",
+      "req_cxxabi": "",
+      "bytes": 5843912,
+      "sha256": "548a4c5c31d6207bcc81116cafe3470e41fadd0d794624637a07afb9df9045b0",
+      "interp": "/lib64/ld-linux-x86-64.so.2",
+      "needed": "libdl.so.2 libz.so.1 libpthread.so.0 libc.so.6",
+      "dists": [],
+      "ext": [],
+      "fail_tail": "PYVER=3.6.9\nPYINSTALLER=4.10\n"
+    },
+    "ubuntu1804|py_wheels": {
+      "ok": false,
+      "req_glibc": null,
+      "req_glibcxx": null,
+      "req_cxxabi": null,
+      "bytes": null,
+      "sha256": null,
+      "interp": null,
+      "needed": null,
+      "dists": [
+        "cryptography-40.0.2-cp36-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "lxml-5.4.0-cp36-cp36m-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "numpy-1.19.5-cp36-cp36m-manylinux2010_x86_64.whl",
+        "pydantic-1.9.2-cp36-cp36m-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+      ],
+      "ext": [
+        "PYVER=3.6.9",
+        "DEPVER=numpy 1.19.5 cryptography 40.0.2 pydantic 1.9.2"
+      ],
+      "fail_tail": "-c:1: CryptographyDeprecationWarning: Python 3.6 is no longer supported by the Python core team. Therefore, support for it is deprecated in cryptography. The next release of cryptography will remove support for Python 3.6.\n"
+    },
+    "ubuntu1804|cxx_fs": {
+      "ok": false,
+      "req_glibc": null,
+      "req_glibcxx": null,
+      "req_cxxabi": null,
+      "bytes": null,
+      "sha256": null,
+      "interp": null,
+      "needed": null,
+      "dists": [],
+      "ext": [],
+      "fail_tail": "src/probe_cxx_fs.cpp\n/src/probe_cxx_fs.cpp:5:10: fatal error: filesystem: No such file or directory\n #include <filesystem>\n          ^~~~~~~~~~~~\ncompilation terminated.\n+ g++ -O2 -std=c++17 -o /out/ubuntu1804__cxx_fs /src/probe_cxx_fs.cpp -lstdc++fs\n/src/probe_cxx_fs.cpp:5:10: fatal error: filesystem: No such file or directory\n #include <filesystem>\n          ^~~~~~~~~~~~\ncompilation terminated.\n"
+    },
+    "ubuntu1804|py_native": {
+      "ok": true,
+      "req_glibc": "GLIBC_2.14",
+      "req_glibcxx": "",
+      "req_cxxabi": "",
+      "bytes": 7658808,
+      "sha256": "3a4ff8714c19d45598224097774b6a982e9f134ca529aea394038534af7190c8",
+      "interp": "/lib64/ld-linux-x86-64.so.2",
+      "needed": "libdl.so.2 libz.so.1 libpthread.so.0 libc.so.6",
+      "dists": [],
+      "ext": [
+        "PYVER=3.6.9",
+        "DEPS=pybind11 2.12.1 cython 3.0.12 pyinstaller 4.10",
+        "EXT_C_OK 4953295298048672641",
+        "EXT_PYBIND_OK",
+        "EXT_CYTHON_OK"
+      ],
+      "fail_tail": "PYVER=3.6.9\nDEPS=pybind11 2.12.1 cython 3.0.12 pyinstaller 4.10\nEXT_C_OK 4953295298048672641\nEXT_PYBIND_OK\nEXT_CYTHON_OK\n"
+    },
+    "ubuntu2004|c": {
+      "ok": true,
+      "req_glibc": "GLIBC_2.4",
+      "req_glibcxx": "",
+      "req_cxxabi": "",
+      "bytes": 16856,
+      "sha256": "9a51a13ae7599993b18d91890c76022a29145efbc1dd7487e071995381556165",
+      "interp": "/lib64/ld-linux-x86-64.so.2",
+      "needed": "libdl.so.2 libc.so.6",
+      "dists": [],
+      "ext": [],
+      "fail_tail": "+ gcc -O2 -o /out/ubuntu2004__c /src/probe_c.c -lm -ldl\n"
+    },
+    "ubuntu2004|cxx_cons": {
+      "ok": true,
+      "req_glibc": "GLIBC_2.14",
+      "req_glibcxx": "GLIBCXX_3.4.21",
+      "req_cxxabi": "",
+      "bytes": 23336,
+      "sha256": "ee5f9600fd404b4a74704763daa1cadc45a369ea05eb2279bf5495f1008ef765",
+      "interp": "/lib64/ld-linux-x86-64.so.2",
+      "needed": "libstdc++.so.6 libgcc_s.so.1 libc.so.6",
+      "dists": [],
+      "ext": [],
+      "fail_tail": "+ g++ -O2 -std=c++11 -o /out/ubuntu2004__cxx_cons /src/probe_cxx_conservative.cpp\n"
+    },
+    "ubuntu2004|rust": {
+      "ok": true,
+      "req_glibc": "GLIBC_2.30",
+      "req_glibcxx": "",
+      "req_cxxabi": "",
+      "bytes": 4515192,
+      "sha256": "ccaec0d5f76126dd94ecd6bf621a0f0591bc8160ab94b1c3c98361303dac5651",
+      "interp": "/lib64/ld-linux-x86-64.so.2",
+      "needed": "libgcc_s.so.1 libpthread.so.0 libc.so.6 ld-linux-x86-64.so.2",
+      "dists": [],
+      "ext": [],
+      "fail_tail": "rustc 1.98.0 (88d9e12ae 2026-08-18)\n"
+    },
+    "ubuntu2004|py": {
+      "ok": true,
+      "req_glibc": "GLIBC_2.14",
+      "req_glibcxx": "",
+      "req_cxxabi": "",
+      "bytes": 5510008,
+      "sha256": "cf4d46c0e4cada18eba47b452b63cc72d0db4fc548362146d7f8a21a31381346",
+      "interp": "/lib64/ld-linux-x86-64.so.2",
+      "needed": "libdl.so.2 libz.so.1 libpthread.so.0 libc.so.6",
+      "dists": [],
+      "ext": [],
+      "fail_tail": "PYVER=3.8.10\nPYINSTALLER=6.22.2\n"
+    },
+    "ubuntu2004|py_wheels": {
+      "ok": true,
+      "req_glibc": "GLIBC_2.14",
+      "req_glibcxx": "",
+      "req_cxxabi": "",
+      "bytes": 41759720,
+      "sha256": "c962c48055ac10bb212e19e682f187d095261f8fa959148f0b373051d15cc9cf",
+      "interp": "/lib64/ld-linux-x86-64.so.2",
+      "needed": "libdl.so.2 libz.so.1 libpthread.so.0 libc.so.6",
+      "dists": [
+        "cryptography-47.0.0-cp38-abi3-manylinux_2_28_x86_64.whl",
+        "lxml-6.1.2-cp38-cp38-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl",
+        "pydantic-2.10.6-py3-none-any.whl"
+      ],
+      "ext": [
+        "PYVER=3.8.10",
+        "DEPVER=numpy 1.24.4 cryptography 47.0.0 pydantic 2.10.6"
+      ],
+      "fail_tail": "<string>:1: CryptographyDeprecationWarning: Python 3.8 is no longer supported by the Python core team and support for it is deprecated in cryptography. The next release of cryptography will remove support for Python 3.8.\n"
+    },
+    "ubuntu2004|cxx_fs": {
+      "ok": true,
+      "req_glibc": "GLIBC_2.14",
+      "req_glibcxx": "GLIBCXX_3.4.26",
+      "req_cxxabi": "",
+      "bytes": 18104,
+      "sha256": "efc32d402a880fcfd26fec2b2fcc9cd1ce3d055568372cdd21ca0e8e519d9320",
+      "interp": "/lib64/ld-linux-x86-64.so.2",
+      "needed": "libstdc++.so.6 libgcc_s.so.1 libc.so.6",
+      "dists": [],
+      "ext": [],
+      "fail_tail": "+ g++ -O2 -std=c++17 -o /out/ubuntu2004__cxx_fs /src/probe_cxx_fs.cpp\n"
+    },
+    "ubuntu2004|py_native": {
+      "ok": true,
+      "req_glibc": "GLIBC_2.14",
+      "req_glibcxx": "",
+      "req_cxxabi": "",
+      "bytes": 6953664,
+      "sha256": "b3ae234915389d7a5102bbdb8c82614e021d72a3d1b12eb292d38ab7f406dd1c",
+      "interp": "/lib64/ld-linux-x86-64.so.2",
+      "needed": "libdl.so.2 libz.so.1 libpthread.so.0 libc.so.6",
+      "dists": [],
+      "ext": [
+        "PYVER=3.8.10",
+        "DEPS=pybind11 3.0.4 cython 3.2.9 pyinstaller 6.22.2",
+        "EXT_C_OK 4953295298048672641",
+        "EXT_PYBIND_OK",
+        "EXT_CYTHON_OK"
+      ],
+      "fail_tail": "PYVER=3.8.10\nDEPS=pybind11 3.0.4 cython 3.2.9 pyinstaller 6.22.2\nEXT_C_OK 4953295298048672641\nEXT_PYBIND_OK\nEXT_CYTHON_OK\n"
+    },
+    "ubuntu2204|c": {
+      "ok": true,
+      "req_glibc": "GLIBC_2.34",
+      "req_glibcxx": "",
+      "req_cxxabi": "",
+      "bytes": 16160,
+      "sha256": "cea0e06f1ee618ab9a70a2d740742f600fafafb53676f18e52e8357cc68c7c23",
+      "interp": "/lib64/ld-linux-x86-64.so.2",
+      "needed": "libc.so.6",
+      "dists": [],
+      "ext": [],
+      "fail_tail": "+ gcc -O2 -o /out/ubuntu2204__c /src/probe_c.c -lm -ldl\n"
+    },
+    "ubuntu2204|cxx_cons": {
+      "ok": true,
+      "req_glibc": "GLIBC_2.34",
+      "req_glibcxx": "GLIBCXX_3.4.21",
+      "req_cxxabi": "",
+      "bytes": 22832,
+      "sha256": "6f8eb21e2f97710b822de222e36dd3b74a939c33edd83625f2dd9fbdff1d2ca4",
+      "interp": "/lib64/ld-linux-x86-64.so.2",
+      "needed": "libstdc++.so.6 libgcc_s.so.1 libc.so.6",
+      "dists": [],
+      "ext": [],
+      "fail_tail": "+ g++ -O2 -std=c++11 -o /out/ubuntu2204__cxx_cons /src/probe_cxx_conservative.cpp\n"
+    },
+    "ubuntu2204|rust": {
+      "ok": true,
+      "req_glibc": "GLIBC_2.34",
+      "req_glibcxx": "",
+      "req_cxxabi": "",
+      "bytes": 4514544,
+      "sha256": "bdd526426fa4c5981b2c7280d4c8aae9f28c7b27a090cc8a340069d294758832",
+      "interp": "/lib64/ld-linux-x86-64.so.2",
+      "needed": "libgcc_s.so.1 libc.so.6 ld-linux-x86-64.so.2",
+      "dists": [],
+      "ext": [],
+      "fail_tail": "rustc 1.98.0 (88d9e12ae 2026-08-18)\n"
+    },
+    "ubuntu2204|py": {
+      "ok": true,
+      "req_glibc": "GLIBC_2.14",
+      "req_glibcxx": "",
+      "req_cxxabi": "",
+      "bytes": 6584064,
+      "sha256": "a633738b39b2152c5e2c1f028e8aa3678cffbfb493d7183486ae30db93789b92",
+      "interp": "/lib64/ld-linux-x86-64.so.2",
+      "needed": "libdl.so.2 libz.so.1 libpthread.so.0 libc.so.6",
+      "dists": [],
+      "ext": [],
+      "fail_tail": "PYVER=3.10.12\nPYINSTALLER=6.22.2\n"
+    },
+    "ubuntu2204|py_wheels": {
+      "ok": true,
+      "req_glibc": "GLIBC_2.14",
+      "req_glibcxx": "",
+      "req_cxxabi": "",
+      "bytes": 42101056,
+      "sha256": "67220db92b629da0e4a72f5d4d5f03dd6c66a797aa22fd98927c38b9b04c7484",
+      "interp": "/lib64/ld-linux-x86-64.so.2",
+      "needed": "libdl.so.2 libz.so.1 libpthread.so.0 libc.so.6",
+      "dists": [
+        "cryptography-50.0.1-cp39-abi3-manylinux_2_34_x86_64.whl",
+        "lxml-6.1.2-cp310-cp310-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl",
+        "numpy-2.2.6-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "pydantic-2.13.5-py3-none-any.whl"
+      ],
+      "ext": [
+        "PYVER=3.10.12",
+        "DEPVER=numpy 2.2.6 cryptography 50.0.1 pydantic 2.13.5"
+      ],
+      "fail_tail": "PYVER=3.10.12\nDIST=cryptography-50.0.1-cp39-abi3-manylinux_2_34_x86_64.whl\nDIST=lxml-6.1.2-cp310-cp310-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl\nDIST=numpy-2.2.6-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl\nDIST=pydantic-2.13.5-py3-none-any.whl\nDEPVER=numpy 2.2.6 cryptography 50.0.1 pydantic 2.13.5\n"
+    },
+    "ubuntu2204|cxx_fs": {
+      "ok": true,
+      "req_glibc": "GLIBC_2.34",
+      "req_glibcxx": "GLIBCXX_3.4.26",
+      "req_cxxabi": "",
+      "bytes": 17504,
+      "sha256": "0fab38486fd5526c948f9ecd05bc8661bae68ac39e5f82d3fd6a839c8150051d",
+      "interp": "/lib64/ld-linux-x86-64.so.2",
+      "needed": "libstdc++.so.6 libgcc_s.so.1 libc.so.6",
+      "dists": [],
+      "ext": [],
+      "fail_tail": "+ g++ -O2 -std=c++17 -o /out/ubuntu2204__cxx_fs /src/probe_cxx_fs.cpp\n"
+    },
+    "ubuntu2204|py_native": {
+      "ok": true,
+      "req_glibc": "GLIBC_2.14",
+      "req_glibcxx": "",
+      "req_cxxabi": "",
+      "bytes": 8047280,
+      "sha256": "1bc93f806735b4570bf1ead849b539056ccdd3328ac6aa9f6a38189d58db2bdc",
+      "interp": "/lib64/ld-linux-x86-64.so.2",
+      "needed": "libdl.so.2 libz.so.1 libpthread.so.0 libc.so.6",
+      "dists": [],
+      "ext": [
+        "PYVER=3.10.12",
+        "DEPS=pybind11 3.1.0 cython 3.3.0 pyinstaller 6.22.2",
+        "EXT_C_OK 4953295298048672641",
+        "EXT_PYBIND_OK",
+        "EXT_CYTHON_OK"
+      ],
+      "fail_tail": "PYVER=3.10.12\nDEPS=pybind11 3.1.0 cython 3.3.0 pyinstaller 6.22.2\nEXT_C_OK 4953295298048672641\nEXT_PYBIND_OK\nEXT_CYTHON_OK\n"
+    },
+    "ubuntu2404|c": {
+      "ok": true,
+      "req_glibc": "GLIBC_2.34",
+      "req_glibcxx": "",
+      "req_cxxabi": "",
+      "bytes": 16160,
+      "sha256": "cce6121d8ae7f03f2500d57914796a98a121580c5562b10f10dde16125da0d72",
+      "interp": "/lib64/ld-linux-x86-64.so.2",
+      "needed": "libc.so.6",
+      "dists": [],
+      "ext": [],
+      "fail_tail": "+ gcc -O2 -o /out/ubuntu2404__c /src/probe_c.c -lm -ldl\n"
+    },
+    "ubuntu2404|cxx_cons": {
+      "ok": true,
+      "req_glibc": "GLIBC_2.34",
+      "req_glibcxx": "GLIBCXX_3.4.21",
+      "req_cxxabi": "",
+      "bytes": 27088,
+      "sha256": "3a014999fe80319c4022a6c16588522ef2cb7a403d99763e391f7dfa215484ef",
+      "interp": "/lib64/ld-linux-x86-64.so.2",
+      "needed": "libstdc++.so.6 libgcc_s.so.1 libc.so.6",
+      "dists": [],
+      "ext": [],
+      "fail_tail": "+ g++ -O2 -std=c++11 -o /out/ubuntu2404__cxx_cons /src/probe_cxx_conservative.cpp\n"
+    },
+    "ubuntu2404|rust": {
+      "ok": true,
+      "req_glibc": "GLIBC_2.34",
+      "req_glibcxx": "",
+      "req_cxxabi": "",
+      "bytes": 4514544,
+      "sha256": "a40de88b9b98f2fec492b83e8aa24714755c4e81f4dfc957005767b5c4e96952",
+      "interp": "/lib64/ld-linux-x86-64.so.2",
+      "needed": "libgcc_s.so.1 libc.so.6 ld-linux-x86-64.so.2",
+      "dists": [],
+      "ext": [],
+      "fail_tail": "rustc 1.98.0 (88d9e12ae 2026-08-18)\n"
+    },
+    "ubuntu2404|py": {
+      "ok": true,
+      "req_glibc": "GLIBC_2.14",
+      "req_glibcxx": "",
+      "req_cxxabi": "",
+      "bytes": 7993816,
+      "sha256": "2b94ac243c00a65625e7ad9e010f88c693aa7a916af0bd94783d76cfe53f81ae",
+      "interp": "/lib64/ld-linux-x86-64.so.2",
+      "needed": "libdl.so.2 libz.so.1 libpthread.so.0 libc.so.6",
+      "dists": [],
+      "ext": [],
+      "fail_tail": "PYVER=3.12.3\nPYINSTALLER=6.22.2\n"
+    },
+    "ubuntu2404|py_wheels": {
+      "ok": true,
+      "req_glibc": "GLIBC_2.14",
+      "req_glibcxx": "",
+      "req_cxxabi": "",
+      "bytes": 44985192,
+      "sha256": "263e71083b8bad0a721ed76fb0ac4698b190692e345c2e046138af505b2cb395",
+      "interp": "/lib64/ld-linux-x86-64.so.2",
+      "needed": "libdl.so.2 libz.so.1 libpthread.so.0 libc.so.6",
+      "dists": [
+        "cryptography-50.0.1-cp311-abi3-manylinux_2_34_x86_64.whl",
+        "lxml-6.1.2-cp312-cp312-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl",
+        "numpy-2.5.2-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "pydantic-2.13.5-py3-none-any.whl"
+      ],
+      "ext": [
+        "PYVER=3.12.3",
+        "DEPVER=numpy 2.5.2 cryptography 50.0.1 pydantic 2.13.5"
+      ],
+      "fail_tail": "PYVER=3.12.3\nDIST=cryptography-50.0.1-cp311-abi3-manylinux_2_34_x86_64.whl\nDIST=lxml-6.1.2-cp312-cp312-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl\nDIST=numpy-2.5.2-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl\nDIST=pydantic-2.13.5-py3-none-any.whl\nDEPVER=numpy 2.5.2 cryptography 50.0.1 pydantic 2.13.5\n"
+    },
+    "ubuntu2404|cxx_fs": {
+      "ok": true,
+      "req_glibc": "GLIBC_2.34",
+      "req_glibcxx": "GLIBCXX_3.4.26",
+      "req_cxxabi": "",
+      "bytes": 17440,
+      "sha256": "51eb15ce40c6a238f91a2f92ef957b4ab08ab48df28ccde15e92cda4b8c53fd8",
+      "interp": "/lib64/ld-linux-x86-64.so.2",
+      "needed": "libstdc++.so.6 libgcc_s.so.1 libc.so.6",
+      "dists": [],
+      "ext": [],
+      "fail_tail": "+ g++ -O2 -std=c++17 -o /out/ubuntu2404__cxx_fs /src/probe_cxx_fs.cpp\n"
+    },
+    "ubuntu2404|py_native": {
+      "ok": true,
+      "req_glibc": "GLIBC_2.14",
+      "req_glibcxx": "",
+      "req_cxxabi": "",
+      "bytes": 9608464,
+      "sha256": "3c93c6eb4d1abef2b18ffea4d7a92e700d1f1491bc3900e54c56414b016d3dc7",
+      "interp": "/lib64/ld-linux-x86-64.so.2",
+      "needed": "libdl.so.2 libz.so.1 libpthread.so.0 libc.so.6",
+      "dists": [],
+      "ext": [
+        "PYVER=3.12.3",
+        "DEPS=pybind11 3.1.0 cython 3.3.0 pyinstaller 6.22.2",
+        "EXT_C_OK 4953295298048672641",
+        "EXT_PYBIND_OK",
+        "EXT_CYTHON_OK"
+      ],
+      "fail_tail": "PYVER=3.12.3\nDEPS=pybind11 3.1.0 cython 3.3.0 pyinstaller 6.22.2\nEXT_C_OK 4953295298048672641\nEXT_PYBIND_OK\nEXT_CYTHON_OK\n"
+    }
+  },
+  "d2_collected_at": "2026-08-28T17:19:22Z",
+  "build_langs": [
+    "cxx_fs",
+    "py_native"
+  ],
+  "n_matrix_cells": 820,
+  "n_matrix_artifacts": 41,
+  "n_matrix_targets": 20,
+  "d3_collected_at": "2026-08-28T17:38:50Z",
+  "matrix_verdict_counts": {
+    "fail_glibc": 150,
+    "fail_libstdcxx": 27,
+    "pass": 643
+  },
+  "n_matrix_pass": 643,
+  "n_matrix_fail": 177,
+  "matrix_pass_rate_pct": 78.41,
+  "_per_art": {
+    "ml2014|c": {
+      "pass": 20,
+      "total": 20,
+      "fails": []
+    },
+    "ml2014|cxx_cons": {
+      "pass": 20,
+      "total": 20,
+      "fails": []
+    },
+    "ml2014|rust": {
+      "pass": 20,
+      "total": 20,
+      "fails": []
+    },
+    "ml2014|cxx_fs": {
+      "pass": 20,
+      "total": 20,
+      "fails": []
+    },
+    "ml_2_28|c": {
+      "pass": 20,
+      "total": 20,
+      "fails": []
+    },
+    "ml_2_28|cxx_cons": {
+      "pass": 20,
+      "total": 20,
+      "fails": []
+    },
+    "ml_2_28|rust": {
+      "pass": 20,
+      "total": 20,
+      "fails": []
+    },
+    "ml_2_28|cxx_fs": {
+      "pass": 20,
+      "total": 20,
+      "fails": []
+    },
+    "rocky8|c": {
+      "pass": 20,
+      "total": 20,
+      "fails": []
+    },
+    "rocky8|cxx_cons": {
+      "pass": 20,
+      "total": 20,
+      "fails": []
+    },
+    "rocky8|rust": {
+      "pass": 20,
+      "total": 20,
+      "fails": []
+    },
+    "rocky8|py": {
+      "pass": 20,
+      "total": 20,
+      "fails": []
+    },
+    "rocky8|py_wheels": {
+      "pass": 20,
+      "total": 20,
+      "fails": []
+    },
+    "rocky8|cxx_fs": {
+      "pass": 20,
+      "total": 20,
+      "fails": []
+    },
+    "rocky8|py_native": {
+      "pass": 20,
+      "total": 20,
+      "fails": []
+    },
+    "ubuntu1804|c": {
+      "pass": 20,
+      "total": 20,
+      "fails": []
+    },
+    "ubuntu1804|cxx_cons": {
+      "pass": 20,
+      "total": 20,
+      "fails": []
+    },
+    "ubuntu1804|rust": {
+      "pass": 20,
+      "total": 20,
+      "fails": []
+    },
+    "ubuntu1804|py": {
+      "pass": 20,
+      "total": 20,
+      "fails": []
+    },
+    "ubuntu1804|py_native": {
+      "pass": 20,
+      "total": 20,
+      "fails": []
+    },
+    "ubuntu2004|c": {
+      "pass": 20,
+      "total": 20,
+      "fails": []
+    },
+    "ubuntu2004|cxx_cons": {
+      "pass": 20,
+      "total": 20,
+      "fails": []
+    },
+    "ubuntu2004|rust": {
+      "pass": 11,
+      "total": 20,
+      "fails": [
+        [
+          "kylin_srv_v10sp1",
+          "fail_glibc"
+        ],
+        [
+          "kylin_srv_v10sp2",
+          "fail_glibc"
+        ],
+        [
+          "kylin_srv_v10sp3",
+          "fail_glibc"
+        ],
+        [
+          "kylin_srv_v10sp3_2403",
+          "fail_glibc"
+        ],
+        [
+          "uos_srv_20_1070a",
+          "fail_glibc"
+        ],
+        [
+          "uos_srv_20_1050a",
+          "fail_glibc"
+        ],
+        [
+          "uos_srv_v20_1070_macrosan",
+          "fail_glibc"
+        ],
+        [
+          "openeuler_2003",
+          "fail_glibc"
+        ],
+        [
+          "anolis_88",
+          "fail_glibc"
+        ]
+      ]
+    },
+    "ubuntu2004|py": {
+      "pass": 11,
+      "total": 20,
+      "fails": [
+        [
+          "kylin_srv_v10sp1",
+          "fail_glibc"
+        ],
+        [
+          "kylin_srv_v10sp2",
+          "fail_glibc"
+        ],
+        [
+          "kylin_srv_v10sp3",
+          "fail_glibc"
+        ],
+        [
+          "kylin_srv_v10sp3_2403",
+          "fail_glibc"
+        ],
+        [
+          "uos_srv_20_1070a",
+          "fail_glibc"
+        ],
+        [
+          "uos_srv_20_1050a",
+          "fail_glibc"
+        ],
+        [
+          "uos_srv_v20_1070_macrosan",
+          "fail_glibc"
+        ],
+        [
+          "openeuler_2003",
+          "fail_glibc"
+        ],
+        [
+          "anolis_88",
+          "fail_glibc"
+        ]
+      ]
+    },
+    "ubuntu2004|py_wheels": {
+      "pass": 11,
+      "total": 20,
+      "fails": [
+        [
+          "kylin_srv_v10sp1",
+          "fail_glibc"
+        ],
+        [
+          "kylin_srv_v10sp2",
+          "fail_glibc"
+        ],
+        [
+          "kylin_srv_v10sp3",
+          "fail_glibc"
+        ],
+        [
+          "kylin_srv_v10sp3_2403",
+          "fail_glibc"
+        ],
+        [
+          "uos_srv_20_1070a",
+          "fail_glibc"
+        ],
+        [
+          "uos_srv_20_1050a",
+          "fail_glibc"
+        ],
+        [
+          "uos_srv_v20_1070_macrosan",
+          "fail_glibc"
+        ],
+        [
+          "openeuler_2003",
+          "fail_glibc"
+        ],
+        [
+          "anolis_88",
+          "fail_glibc"
+        ]
+      ]
+    },
+    "ubuntu2004|cxx_fs": {
+      "pass": 11,
+      "total": 20,
+      "fails": [
+        [
+          "kylin_srv_v10sp1",
+          "fail_libstdcxx"
+        ],
+        [
+          "kylin_srv_v10sp2",
+          "fail_libstdcxx"
+        ],
+        [
+          "kylin_srv_v10sp3",
+          "fail_libstdcxx"
+        ],
+        [
+          "kylin_srv_v10sp3_2403",
+          "fail_libstdcxx"
+        ],
+        [
+          "uos_srv_20_1070a",
+          "fail_libstdcxx"
+        ],
+        [
+          "uos_srv_20_1050a",
+          "fail_libstdcxx"
+        ],
+        [
+          "uos_srv_v20_1070_macrosan",
+          "fail_libstdcxx"
+        ],
+        [
+          "openeuler_2003",
+          "fail_libstdcxx"
+        ],
+        [
+          "anolis_88",
+          "fail_libstdcxx"
+        ]
+      ]
+    },
+    "ubuntu2004|py_native": {
+      "pass": 11,
+      "total": 20,
+      "fails": [
+        [
+          "kylin_srv_v10sp1",
+          "fail_glibc"
+        ],
+        [
+          "kylin_srv_v10sp2",
+          "fail_glibc"
+        ],
+        [
+          "kylin_srv_v10sp3",
+          "fail_glibc"
+        ],
+        [
+          "kylin_srv_v10sp3_2403",
+          "fail_glibc"
+        ],
+        [
+          "uos_srv_20_1070a",
+          "fail_glibc"
+        ],
+        [
+          "uos_srv_20_1050a",
+          "fail_glibc"
+        ],
+        [
+          "uos_srv_v20_1070_macrosan",
+          "fail_glibc"
+        ],
+        [
+          "openeuler_2003",
+          "fail_glibc"
+        ],
+        [
+          "anolis_88",
+          "fail_glibc"
+        ]
+      ]
+    },
+    "ubuntu2204|c": {
+      "pass": 11,
+      "total": 20,
+      "fails": [
+        [
+          "kylin_srv_v10sp1",
+          "fail_glibc"
+        ],
+        [
+          "kylin_srv_v10sp2",
+          "fail_glibc"
+        ],
+        [
+          "kylin_srv_v10sp3",
+          "fail_glibc"
+        ],
+        [
+          "kylin_srv_v10sp3_2403",
+          "fail_glibc"
+        ],
+        [
+          "uos_srv_20_1070a",
+          "fail_glibc"
+        ],
+        [
+          "uos_srv_20_1050a",
+          "fail_glibc"
+        ],
+        [
+          "uos_srv_v20_1070_macrosan",
+          "fail_glibc"
+        ],
+        [
+          "openeuler_2003",
+          "fail_glibc"
+        ],
+        [
+          "anolis_88",
+          "fail_glibc"
+        ]
+      ]
+    },
+    "ubuntu2204|cxx_cons": {
+      "pass": 11,
+      "total": 20,
+      "fails": [
+        [
+          "kylin_srv_v10sp1",
+          "fail_glibc"
+        ],
+        [
+          "kylin_srv_v10sp2",
+          "fail_glibc"
+        ],
+        [
+          "kylin_srv_v10sp3",
+          "fail_glibc"
+        ],
+        [
+          "kylin_srv_v10sp3_2403",
+          "fail_glibc"
+        ],
+        [
+          "uos_srv_20_1070a",
+          "fail_glibc"
+        ],
+        [
+          "uos_srv_20_1050a",
+          "fail_glibc"
+        ],
+        [
+          "uos_srv_v20_1070_macrosan",
+          "fail_glibc"
+        ],
+        [
+          "openeuler_2003",
+          "fail_glibc"
+        ],
+        [
+          "anolis_88",
+          "fail_glibc"
+        ]
+      ]
+    },
+    "ubuntu2204|rust": {
+      "pass": 11,
+      "total": 20,
+      "fails": [
+        [
+          "kylin_srv_v10sp1",
+          "fail_glibc"
+        ],
+        [
+          "kylin_srv_v10sp2",
+          "fail_glibc"
+        ],
+        [
+          "kylin_srv_v10sp3",
+          "fail_glibc"
+        ],
+        [
+          "kylin_srv_v10sp3_2403",
+          "fail_glibc"
+        ],
+        [
+          "uos_srv_20_1070a",
+          "fail_glibc"
+        ],
+        [
+          "uos_srv_20_1050a",
+          "fail_glibc"
+        ],
+        [
+          "uos_srv_v20_1070_macrosan",
+          "fail_glibc"
+        ],
+        [
+          "openeuler_2003",
+          "fail_glibc"
+        ],
+        [
+          "anolis_88",
+          "fail_glibc"
+        ]
+      ]
+    },
+    "ubuntu2204|py": {
+      "pass": 10,
+      "total": 20,
+      "fails": [
+        [
+          "kylin_srv_v10sp1",
+          "fail_glibc"
+        ],
+        [
+          "kylin_srv_v10sp2",
+          "fail_glibc"
+        ],
+        [
+          "kylin_srv_v10sp3",
+          "fail_glibc"
+        ],
+        [
+          "kylin_srv_v10sp3_2403",
+          "fail_glibc"
+        ],
+        [
+          "uos_srv_20_1070a",
+          "fail_glibc"
+        ],
+        [
+          "uos_srv_20_1050a",
+          "fail_glibc"
+        ],
+        [
+          "uos_srv_v20_1070_macrosan",
+          "fail_glibc"
+        ],
+        [
+          "openeuler_2003",
+          "fail_glibc"
+        ],
+        [
+          "openeuler_2203",
+          "fail_glibc"
+        ],
+        [
+          "anolis_88",
+          "fail_glibc"
+        ]
+      ]
+    },
+    "ubuntu2204|py_wheels": {
+      "pass": 10,
+      "total": 20,
+      "fails": [
+        [
+          "kylin_srv_v10sp1",
+          "fail_glibc"
+        ],
+        [
+          "kylin_srv_v10sp2",
+          "fail_glibc"
+        ],
+        [
+          "kylin_srv_v10sp3",
+          "fail_glibc"
+        ],
+        [
+          "kylin_srv_v10sp3_2403",
+          "fail_glibc"
+        ],
+        [
+          "uos_srv_20_1070a",
+          "fail_glibc"
+        ],
+        [
+          "uos_srv_20_1050a",
+          "fail_glibc"
+        ],
+        [
+          "uos_srv_v20_1070_macrosan",
+          "fail_glibc"
+        ],
+        [
+          "openeuler_2003",
+          "fail_glibc"
+        ],
+        [
+          "openeuler_2203",
+          "fail_glibc"
+        ],
+        [
+          "anolis_88",
+          "fail_glibc"
+        ]
+      ]
+    },
+    "ubuntu2204|cxx_fs": {
+      "pass": 11,
+      "total": 20,
+      "fails": [
+        [
+          "kylin_srv_v10sp1",
+          "fail_libstdcxx"
+        ],
+        [
+          "kylin_srv_v10sp2",
+          "fail_libstdcxx"
+        ],
+        [
+          "kylin_srv_v10sp3",
+          "fail_libstdcxx"
+        ],
+        [
+          "kylin_srv_v10sp3_2403",
+          "fail_libstdcxx"
+        ],
+        [
+          "uos_srv_20_1070a",
+          "fail_libstdcxx"
+        ],
+        [
+          "uos_srv_20_1050a",
+          "fail_libstdcxx"
+        ],
+        [
+          "uos_srv_v20_1070_macrosan",
+          "fail_libstdcxx"
+        ],
+        [
+          "openeuler_2003",
+          "fail_libstdcxx"
+        ],
+        [
+          "anolis_88",
+          "fail_libstdcxx"
+        ]
+      ]
+    },
+    "ubuntu2204|py_native": {
+      "pass": 10,
+      "total": 20,
+      "fails": [
+        [
+          "kylin_srv_v10sp1",
+          "fail_glibc"
+        ],
+        [
+          "kylin_srv_v10sp2",
+          "fail_glibc"
+        ],
+        [
+          "kylin_srv_v10sp3",
+          "fail_glibc"
+        ],
+        [
+          "kylin_srv_v10sp3_2403",
+          "fail_glibc"
+        ],
+        [
+          "uos_srv_20_1070a",
+          "fail_glibc"
+        ],
+        [
+          "uos_srv_20_1050a",
+          "fail_glibc"
+        ],
+        [
+          "uos_srv_v20_1070_macrosan",
+          "fail_glibc"
+        ],
+        [
+          "openeuler_2003",
+          "fail_glibc"
+        ],
+        [
+          "openeuler_2203",
+          "fail_glibc"
+        ],
+        [
+          "anolis_88",
+          "fail_glibc"
+        ]
+      ]
+    },
+    "ubuntu2404|c": {
+      "pass": 11,
+      "total": 20,
+      "fails": [
+        [
+          "kylin_srv_v10sp1",
+          "fail_glibc"
+        ],
+        [
+          "kylin_srv_v10sp2",
+          "fail_glibc"
+        ],
+        [
+          "kylin_srv_v10sp3",
+          "fail_glibc"
+        ],
+        [
+          "kylin_srv_v10sp3_2403",
+          "fail_glibc"
+        ],
+        [
+          "uos_srv_20_1070a",
+          "fail_glibc"
+        ],
+        [
+          "uos_srv_20_1050a",
+          "fail_glibc"
+        ],
+        [
+          "uos_srv_v20_1070_macrosan",
+          "fail_glibc"
+        ],
+        [
+          "openeuler_2003",
+          "fail_glibc"
+        ],
+        [
+          "anolis_88",
+          "fail_glibc"
+        ]
+      ]
+    },
+    "ubuntu2404|cxx_cons": {
+      "pass": 11,
+      "total": 20,
+      "fails": [
+        [
+          "kylin_srv_v10sp1",
+          "fail_glibc"
+        ],
+        [
+          "kylin_srv_v10sp2",
+          "fail_glibc"
+        ],
+        [
+          "kylin_srv_v10sp3",
+          "fail_glibc"
+        ],
+        [
+          "kylin_srv_v10sp3_2403",
+          "fail_glibc"
+        ],
+        [
+          "uos_srv_20_1070a",
+          "fail_glibc"
+        ],
+        [
+          "uos_srv_20_1050a",
+          "fail_glibc"
+        ],
+        [
+          "uos_srv_v20_1070_macrosan",
+          "fail_glibc"
+        ],
+        [
+          "openeuler_2003",
+          "fail_glibc"
+        ],
+        [
+          "anolis_88",
+          "fail_glibc"
+        ]
+      ]
+    },
+    "ubuntu2404|rust": {
+      "pass": 11,
+      "total": 20,
+      "fails": [
+        [
+          "kylin_srv_v10sp1",
+          "fail_glibc"
+        ],
+        [
+          "kylin_srv_v10sp2",
+          "fail_glibc"
+        ],
+        [
+          "kylin_srv_v10sp3",
+          "fail_glibc"
+        ],
+        [
+          "kylin_srv_v10sp3_2403",
+          "fail_glibc"
+        ],
+        [
+          "uos_srv_20_1070a",
+          "fail_glibc"
+        ],
+        [
+          "uos_srv_20_1050a",
+          "fail_glibc"
+        ],
+        [
+          "uos_srv_v20_1070_macrosan",
+          "fail_glibc"
+        ],
+        [
+          "openeuler_2003",
+          "fail_glibc"
+        ],
+        [
+          "anolis_88",
+          "fail_glibc"
+        ]
+      ]
+    },
+    "ubuntu2404|py": {
+      "pass": 10,
+      "total": 20,
+      "fails": [
+        [
+          "kylin_srv_v10sp1",
+          "fail_glibc"
+        ],
+        [
+          "kylin_srv_v10sp2",
+          "fail_glibc"
+        ],
+        [
+          "kylin_srv_v10sp3",
+          "fail_glibc"
+        ],
+        [
+          "kylin_srv_v10sp3_2403",
+          "fail_glibc"
+        ],
+        [
+          "uos_srv_20_1070a",
+          "fail_glibc"
+        ],
+        [
+          "uos_srv_20_1050a",
+          "fail_glibc"
+        ],
+        [
+          "uos_srv_v20_1070_macrosan",
+          "fail_glibc"
+        ],
+        [
+          "openeuler_2003",
+          "fail_glibc"
+        ],
+        [
+          "openeuler_2203",
+          "fail_glibc"
+        ],
+        [
+          "anolis_88",
+          "fail_glibc"
+        ]
+      ]
+    },
+    "ubuntu2404|py_wheels": {
+      "pass": 10,
+      "total": 20,
+      "fails": [
+        [
+          "kylin_srv_v10sp1",
+          "fail_glibc"
+        ],
+        [
+          "kylin_srv_v10sp2",
+          "fail_glibc"
+        ],
+        [
+          "kylin_srv_v10sp3",
+          "fail_glibc"
+        ],
+        [
+          "kylin_srv_v10sp3_2403",
+          "fail_glibc"
+        ],
+        [
+          "uos_srv_20_1070a",
+          "fail_glibc"
+        ],
+        [
+          "uos_srv_20_1050a",
+          "fail_glibc"
+        ],
+        [
+          "uos_srv_v20_1070_macrosan",
+          "fail_glibc"
+        ],
+        [
+          "openeuler_2003",
+          "fail_glibc"
+        ],
+        [
+          "openeuler_2203",
+          "fail_glibc"
+        ],
+        [
+          "anolis_88",
+          "fail_glibc"
+        ]
+      ]
+    },
+    "ubuntu2404|cxx_fs": {
+      "pass": 11,
+      "total": 20,
+      "fails": [
+        [
+          "kylin_srv_v10sp1",
+          "fail_libstdcxx"
+        ],
+        [
+          "kylin_srv_v10sp2",
+          "fail_libstdcxx"
+        ],
+        [
+          "kylin_srv_v10sp3",
+          "fail_libstdcxx"
+        ],
+        [
+          "kylin_srv_v10sp3_2403",
+          "fail_libstdcxx"
+        ],
+        [
+          "uos_srv_20_1070a",
+          "fail_libstdcxx"
+        ],
+        [
+          "uos_srv_20_1050a",
+          "fail_libstdcxx"
+        ],
+        [
+          "uos_srv_v20_1070_macrosan",
+          "fail_libstdcxx"
+        ],
+        [
+          "openeuler_2003",
+          "fail_libstdcxx"
+        ],
+        [
+          "anolis_88",
+          "fail_libstdcxx"
+        ]
+      ]
+    },
+    "ubuntu2404|py_native": {
+      "pass": 10,
+      "total": 20,
+      "fails": [
+        [
+          "kylin_srv_v10sp1",
+          "fail_glibc"
+        ],
+        [
+          "kylin_srv_v10sp2",
+          "fail_glibc"
+        ],
+        [
+          "kylin_srv_v10sp3",
+          "fail_glibc"
+        ],
+        [
+          "kylin_srv_v10sp3_2403",
+          "fail_glibc"
+        ],
+        [
+          "uos_srv_20_1070a",
+          "fail_glibc"
+        ],
+        [
+          "uos_srv_20_1050a",
+          "fail_glibc"
+        ],
+        [
+          "uos_srv_v20_1070_macrosan",
+          "fail_glibc"
+        ],
+        [
+          "openeuler_2003",
+          "fail_glibc"
+        ],
+        [
+          "openeuler_2203",
+          "fail_glibc"
+        ],
+        [
+          "anolis_88",
+          "fail_glibc"
+        ]
+      ]
+    }
+  },
+  "fully_portable_artifacts": [
+    "ml2014|c",
+    "ml2014|cxx_cons",
+    "ml2014|cxx_fs",
+    "ml2014|rust",
+    "ml_2_28|c",
+    "ml_2_28|cxx_cons",
+    "ml_2_28|cxx_fs",
+    "ml_2_28|rust",
+    "rocky8|c",
+    "rocky8|cxx_cons",
+    "rocky8|cxx_fs",
+    "rocky8|py",
+    "rocky8|py_native",
+    "rocky8|py_wheels",
+    "rocky8|rust",
+    "ubuntu1804|c",
+    "ubuntu1804|cxx_cons",
+    "ubuntu1804|py",
+    "ubuntu1804|py_native",
+    "ubuntu1804|rust",
+    "ubuntu2004|c",
+    "ubuntu2004|cxx_cons"
+  ],
+  "n_fully_portable_artifacts": 22,
+  "bases_with_any_full_coverage": [
+    "ml2014",
+    "ml_2_28",
+    "rocky8",
+    "ubuntu1804",
+    "ubuntu2004"
+  ],
+  "_per_base": {
+    "ml2014": {
+      "langs": 4,
+      "full": 4,
+      "cells": 80,
+      "pass": 80
+    },
+    "ml_2_28": {
+      "langs": 4,
+      "full": 4,
+      "cells": 80,
+      "pass": 80
+    },
+    "rocky8": {
+      "langs": 7,
+      "full": 7,
+      "cells": 140,
+      "pass": 140
+    },
+    "ubuntu1804": {
+      "langs": 5,
+      "full": 5,
+      "cells": 100,
+      "pass": 100
+    },
+    "ubuntu2004": {
+      "langs": 7,
+      "full": 2,
+      "cells": 140,
+      "pass": 95
+    },
+    "ubuntu2204": {
+      "langs": 7,
+      "full": 0,
+      "cells": 140,
+      "pass": 74
+    },
+    "ubuntu2404": {
+      "langs": 7,
+      "full": 0,
+      "cells": 140,
+      "pass": 74
+    }
+  },
+  "n_glibc_prediction_mismatches": 96,
+  "glibc_floor_rule_holds": false,
+  "rule_mismatches": {
+    "A": 96,
+    "B": 87,
+    "C": 36
+  },
+  "n_rule_a_mismatches": 96,
+  "n_rule_b_mismatches": 87,
+  "n_rule_c_mismatches": 36,
+  "rule_c_holds": false,
+  "rule_direction": {
+    "A": {
+      "false_pass": 96,
+      "false_fail": 0
+    },
+    "B": {
+      "false_pass": 87,
+      "false_fail": 0
+    },
+    "C": {
+      "false_pass": 0,
+      "false_fail": 36
+    }
+  },
+  "n_rule_c_false_pass": 0,
+  "n_rule_c_false_fail": 36,
+  "rule_c_zero_false_pass": true,
+  "_per_tgt": {
+    "kylin_srv_v10sp1": {
+      "pass": 22,
+      "total": 41
+    },
+    "kylin_srv_v10sp2": {
+      "pass": 22,
+      "total": 41
+    },
+    "kylin_srv_v10sp3": {
+      "pass": 22,
+      "total": 41
+    },
+    "kylin_srv_v10sp3_2403": {
+      "pass": 22,
+      "total": 41
+    },
+    "kylin_srv_v11_2503": {
+      "pass": 41,
+      "total": 41
+    },
+    "kylin_srv_micro_v11_2503": {
+      "pass": 41,
+      "total": 41
+    },
+    "openkylin_20": {
+      "pass": 41,
+      "total": 41
+    },
+    "openkylin_30": {
+      "pass": 41,
+      "total": 41
+    },
+    "deepin_crimson": {
+      "pass": 41,
+      "total": 41
+    },
+    "deepin_beige": {
+      "pass": 41,
+      "total": 41
+    },
+    "uos_srv_20_1070a": {
+      "pass": 22,
+      "total": 41
+    },
+    "uos_srv_20_1050a": {
+      "pass": 22,
+      "total": 41
+    },
+    "uos_srv_v20_1070_macrosan": {
+      "pass": 22,
+      "total": 41
+    },
+    "openeuler_2003": {
+      "pass": 22,
+      "total": 41
+    },
+    "openeuler_2203": {
+      "pass": 35,
+      "total": 41
+    },
+    "openeuler_2403": {
+      "pass": 41,
+      "total": 41
+    },
+    "openeuler_2509": {
+      "pass": 41,
+      "total": 41
+    },
+    "anolis_88": {
+      "pass": 22,
+      "total": 41
+    },
+    "anolis_234": {
+      "pass": 41,
+      "total": 41
+    },
+    "opencloudos9": {
+      "pass": 41,
+      "total": 41
+    }
+  },
+  "d4_collected_at": "2026-08-28T14:43:01Z",
+  "n_isos_probed": 18,
+  "n_isos_anonymous_ok": 18,
+  "kylin_trial_download_entries": 38,
+  "kylin_trial_distinct_tokens": 27,
+  "d5_collected_at": "2026-08-28T14:34:05Z",
+  "_desktop": {
+    "kylin_desktop_v10sp1": {
+      "product": "银河麒麟桌面操作系统 V10 SP1",
+      "libc6": "2.31-0kylin9.1k20.3",
+      "glibc_short": "2.31",
+      "libstdcxx": "10.3.0-1kylin1~20.04",
+      "gcc": "4:9.3.0-11.185.1kylin2k6",
+      "python3": "3.8.2-0kylin2",
+      "accessible": true,
+      "release_http": 200,
+      "libc6_component": "universe"
+    },
+    "kylin_desktop_v11": {
+      "product": "银河麒麟桌面操作系统 V11 (2503)",
+      "libc6": "2.38-1ok6.9k0.5",
+      "glibc_short": "2.38",
+      "libstdcxx": "13.2.0-4ok3.3k0.1",
+      "gcc": "4:12.2.0-ok1k0.2",
+      "python3": "3.12.2-ok1k0.1",
+      "accessible": true,
+      "release_http": 200,
+      "libc6_component": "universe"
+    },
+    "deepin_25_crimson": {
+      "product": "deepin 25",
+      "libc6": "2.38-6deepin27",
+      "glibc_short": "2.38",
+      "libstdcxx": "13.2.0-3deepin4",
+      "gcc": "4:13.2.0+really12.3.0-0deepin2",
+      "python3": "3.12.1-1deepin2",
+      "accessible": true,
+      "release_http": 200,
+      "libc6_component": "main"
+    },
+    "deepin_23_beige": {
+      "product": "deepin 23",
+      "libc6": "2.38-6deepin13+rb1",
+      "glibc_short": "2.38",
+      "libstdcxx": "13.2.0-3deepin4",
+      "gcc": "4:13.2.0+really12.3.0-0deepin2",
+      "python3": "3.12.1-1deepin1",
+      "accessible": true,
+      "release_http": 200,
+      "libc6_component": "main"
+    },
+    "openkylin_20_nile": {
+      "product": "openKylin 2.0",
+      "libc6": "2.38-1ok6.9",
+      "glibc_short": "2.38",
+      "libstdcxx": "13.2.0-4ok3.3",
+      "gcc": "4:12.2.0-ok1",
+      "python3": "3.12.2-ok1",
+      "accessible": true,
+      "release_http": 200,
+      "libc6_component": "main"
+    },
+    "openkylin_30_huanghe_public": {
+      "product": "openKylin 3.0（公开发布档）",
+      "libc6": "2.43-ok2",
+      "glibc_short": "2.43",
+      "libstdcxx": "15.2.0-16ok8",
+      "gcc": "4:15.2.0-5-ok3",
+      "python3": "3.12.2-ok1",
+      "accessible": true,
+      "release_http": 200,
+      "libc6_component": "main"
+    },
+    "openkylin_30_huanghe_build": {
+      "product": "openKylin 3.0（build 档，ISO 与官方容器实际出处）",
+      "libc6": "2.43-ok2",
+      "glibc_short": "2.43",
+      "libstdcxx": "15.2.0-16ok8",
+      "gcc": "4:15.2.0-5-ok3",
+      "python3": "3.12.2-ok1",
+      "accessible": true,
+      "release_http": 200,
+      "libc6_component": "main"
+    },
+    "loongnix_25_desktop": {
+      "product": "Loongnix 25.1 桌面",
+      "libc6": "2.41-13.lnd.1",
+      "glibc_short": "2.41",
+      "libstdcxx": "14.2.0-19.lnd.1+b1",
+      "gcc": "4:14.2.0-1",
+      "python3": "3.13.5-1",
+      "accessible": true,
+      "release_http": 200,
+      "libc6_component": "main"
+    },
+    "loongnix_20_desktop": {
+      "product": "Loongnix 20.7 桌面",
+      "libc6": "2.28-10.lnd.38",
+      "glibc_short": "2.28",
+      "libstdcxx": "8.3.0-6.lnd.vec.44",
+      "gcc": "4:8.3.0-1+nmu1",
+      "python3": "3.7.3-1.1",
+      "accessible": true,
+      "release_http": 200,
+      "libc6_component": "main"
+    },
+    "uos_desktop_professional_eagle": {
+      "product": "统信 UOS 桌面专业版 V20 (eagle)",
+      "libc6": "",
+      "glibc_short": "",
+      "libstdcxx": "",
+      "gcc": "",
+      "python3": "",
+      "accessible": false,
+      "release_http": 401,
+      "libc6_component": ""
+    },
+    "uos_desktop_professional_snipe": {
+      "product": "统信 UOS 桌面专业版 V25 (snipe)",
+      "libc6": "",
+      "glibc_short": "",
+      "libstdcxx": "",
+      "gcc": "",
+      "python3": "",
+      "accessible": false,
+      "release_http": 401,
+      "libc6_component": ""
+    }
+  },
+  "n_desktop_sources_probed": 11,
+  "n_desktop_sources_accessible": 9,
+  "n_desktop_sources_denied": 2,
+  "libc6_component_by_source": {
+    "kylin_desktop_v10sp1": "universe",
+    "kylin_desktop_v11": "universe",
+    "deepin_25_crimson": "main",
+    "deepin_23_beige": "main",
+    "openkylin_20_nile": "main",
+    "openkylin_30_huanghe_public": "main",
+    "openkylin_30_huanghe_build": "main",
+    "loongnix_25_desktop": "main",
+    "loongnix_20_desktop": "main"
+  },
+  "libc6_component_not_always_main": [
+    "kylin_desktop_v10sp1",
+    "kylin_desktop_v11"
+  ],
+  "n_config_glibc_mismatches": 0,
+  "openkylin30_public_libc6": "2.43-ok2",
+  "openkylin30_build_libc6": "2.43-ok2",
+  "openkylin30_archives_converged": true,
+  "caveats": [
+    "两个自称同版本（UOS Server 20 1070）的第三方镜像 libstdc++ soname 不一致：cnxc=libstdc++.so.6.0.25 vs macrosan=libstdc++.so.6.0.24；说明非官方镜像的版本标签不足以确定 ABI，必须逐镜像实测。",
+    "「产物 GLIBC 需求 ≤ 目标 glibc ⇔ 可运行」这条规则有 96 个反例，逐条见 derived/tables/t06_glibc_prediction_mismatches.csv。反例通常来自 libstdc++ 或其他共享库，而非 glibc 本身。",
+    "规则 C 的 36 个反例全部是保守方向（预测跑不了、实际能跑），漏报为 0。原因是 PyInstaller 会把 libstdc++.so.6 等运行库一并打进 payload，payload 内某个 .so 的高 GLIBCXX 需求由 bundle 自带的运行库满足，不需要目标系统提供。因此对自解压 bundle，「payload 最大需求 ≤ 目标提供」是充分不必要条件。"
+  ],
+  "n_caveats": 3
+}

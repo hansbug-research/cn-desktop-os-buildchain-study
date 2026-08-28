@@ -1,0 +1,12 @@
+registry_id,vendor,host,probe,http_code,curl_exit,body_head
+cr_kylinos,麒麟软件,cr.kylinos.cn,v2_ping,401,0,"{""errors"":[{""code"":""UNAUTHORIZED"",""message"":""unauthorized: unauthorized""}]}  "
+cr_kylinos,麒麟软件,cr.kylinos.cn,harbor_projects,200,0,"[{""creation_time"":""2024-09-27T01:52:13.702Z"",""current_user_role_ids"":null,""cve_allowlist"":{""creation_time"":""0001-01-01T00:00:00.000Z"",""id"":45,""items"":[],""projec"
+cr_kylinos,麒麟软件,cr.kylinos.cn,harbor_repos_kylin,200,0,"[{""artifact_count"":26,""creation_time"":""2025-08-27T11:00:14.545Z"",""id"":583,""name"":""kylin/kylin-server-micro"",""project_id"":35,""pull_count"":7628,""update_time"":""202"
+cr_kylinos,麒麟软件,cr.kylinos.cn,harbor_search_desktop,200,0,"{""project"":[],""repository"":[]}  "
+cr_kylinos,麒麟软件,cr.kylinos.cn,harbor_search_ukui,200,0,"{""project"":[],""repository"":[]}  "
+uoscr_chinauos,统信软件,uoscr.chinauos.com,v2_ping,000,28, 
+uoscr_chinauos,统信软件,uoscr.chinauos.com,api_projects,000,28, 
+uoscr_chinauos,统信软件,uoscr.chinauos.com,api_systeminfo,000,28, 
+registry_uniontech,统信软件,registry.uniontech.com,v2_ping,401,0,"{""errors"":[{""code"":""UNAUTHORIZED"",""message"":""unauthorized: unauthorized""}]}  "
+cr_loongnix,龙芯中科,cr.loongnix.cn,v2_ping,401,0,true 
+cr_loongnix,龙芯中科,cr.loongnix.cn,quay_public_repos,200,0,"{""repositories"": [{""namespace"": ""library"", ""name"": ""alpine"", ""description"": null, ""is_public"": true, ""kind"": ""image"", ""state"": ""NORMAL""}, {""namespace"": ""calico"""

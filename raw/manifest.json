@@ -1,0 +1,99 @@
+{
+  "note": "本文件由 scripts/gen_manifest.py 生成，勿手工编辑。raw/ 下的文件只写不改：采集脚本重跑会产生新的内容，但任何对既有记录的手工修补都会让证据链失效。",
+  "host": {
+    "os": "Ubuntu 24.04.3 LTS",
+    "arch": "x86_64",
+    "docker": "29.7.1 (rootless)",
+    "network": "出口在境外，经本地代理访问国际站点；中国大陆站点直连"
+  },
+  "files": [
+    {
+      "file": "d1_images.json",
+      "present": true,
+      "producer": "scripts/collect_d1_images.py",
+      "command": "python3 scripts/collect_d1_images.py",
+      "what": "config/images.json 里全部镜像的 ABI 事实：os-release、glibc、libstdc++ soname 与其提供的 GLIBCXX / CXXABI 上限、包格式、架构、RepoDigest",
+      "collected_at": "2026-08-28T17:00:40Z",
+      "bytes": 47726,
+      "sha256": "f87a19b7ff13795320f23dd4f4a662940c64ec3c9eb2a4af56c404064497e58d",
+      "counts": {
+        "images": 27
+      }
+    },
+    {
+      "file": "d2_builds.json",
+      "present": true,
+      "producer": "scripts/collect_d2_builds.py",
+      "command": "python3 scripts/collect_d2_builds.py",
+      "what": "每个构建基座上 7 类被试产物的构建结果、工具链版本、产物 SHA-256，以及从产物 .dynstr 解出的符号版本需求",
+      "collected_at": "2026-08-28T17:19:22Z",
+      "bytes": 64050,
+      "sha256": "ea8fed5ad4ec79f44d3109144456821673d1ac30651322858b5975cac1f82258",
+      "counts": {
+        "bases": 7,
+        "builds": 49,
+        "artifacts": 41
+      }
+    },
+    {
+      "file": "d3_runmatrix.json",
+      "present": true,
+      "producer": "scripts/collect_d3_runmatrix.py",
+      "command": "python3 scripts/collect_d3_runmatrix.py",
+      "what": "主实验：每个产物 × 每个目标镜像的实际执行结果，含退出码与 stdout/stderr",
+      "collected_at": "2026-08-28T17:38:50Z",
+      "bytes": 464449,
+      "sha256": "79e27b0035eebd37e3cb6d196dbaa9007dcbc0676f39ee255fc6678d0c1b0a4a",
+      "counts": {
+        "cells": 820,
+        "artifacts": 41,
+        "targets": 20
+      }
+    },
+    {
+      "file": "d4_availability.json",
+      "present": true,
+      "producer": "scripts/collect_d4_availability.py",
+      "command": "python3 scripts/collect_d4_availability.py",
+      "what": "厂商 registry / 软件源 / ISO 三类端点的可获得性实测，含麒麟 ISO 从官方试用页起的三级溯源",
+      "collected_at": "2026-08-28T14:43:01Z",
+      "bytes": 78262,
+      "sha256": "8c8ff2b3751f45c66c906496e3334e60c9fe2af14f39d9929af03f5a626464b7",
+      "counts": {
+        "registries": 4,
+        "repos": 7,
+        "isos": 18
+      }
+    },
+    {
+      "file": "d5_desktop_baselines.json",
+      "present": true,
+      "producer": "scripts/collect_d5_desktop_baselines.py",
+      "command": "python3 scripts/collect_d5_desktop_baselines.py",
+      "what": "从厂商公开桌面软件源直接读出的桌面版 ABI 基线（libc6 / libstdc++6 / gcc / python3），以及每个包实际所在的 component",
+      "collected_at": "2026-08-28T14:34:05Z",
+      "bytes": 21418,
+      "sha256": "2fbe47933c8d0b67286c4582f17def7b7bff36f04e167dbde4902a25bb5928d9",
+      "counts": {
+        "sources": 11,
+        "accessible": 9
+      }
+    },
+    {
+      "file": "d6_pyinstaller_feasibility.json",
+      "present": true,
+      "producer": "scripts/collect_d6_pyinstaller_feasibility.py",
+      "command": "python3 scripts/collect_d6_pyinstaller_feasibility.py",
+      "what": "逐基座逐解释器测定 Py_ENABLE_SHARED 与 libpython 共享库是否存在，并用一次最小 onefile 构建判定 PyInstaller 可用性",
+      "collected_at": "2026-08-28T16:53:17Z",
+      "bytes": 15845,
+      "sha256": "c6b6b0a55790228430510f85dcaeec7854bfbedcda771ba3611ce34627badf06",
+      "counts": {
+        "bases": 7
+      }
+    }
+  ],
+  "unlisted_files": [
+    "d7_py_real_floor.json"
+  ]
+}

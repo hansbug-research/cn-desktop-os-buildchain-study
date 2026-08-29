@@ -6,6 +6,8 @@
 
 **完整报告：[`report.md`](report.md)**
 
+![820 格运行矩阵：行为产物、列为目标镜像，绿=通过，红=glibc 符号缺失，橙=libstdc++ 符号缺失](figures/fig03_run_matrix.png)
+
 ---
 
 ## 主要结论
@@ -43,6 +45,8 @@ Python（三种形态）     →  rockylinux:8                          glibc 2.
 不推荐 ubuntu:22.04 及以上作为国产化交付基座：矩阵格通过率 100% → 52.9%
 ```
 
+![左：各基座的矩阵格通过率；右：成功构建的语言数与全目标通过的语言数之差](figures/fig04_base_coverage.png)
+
 ## 目录结构
 
 ```
@@ -59,7 +63,7 @@ src/                          被试源码，每个文件头注释写明设计�
   probe_py_native.py            PyInstaller + 包内自带 C / pybind11 / Cython 三类扩展
   probe_py_wheels.py            PyInstaller + numpy / lxml / cryptography / pydantic
   nativepkg/                    上述三类扩展的源码与 setup.py
-raw/                          一手数据，容器执行与 HTTP 探测的原始输出逐字落盘
+raw/                          一手数据，容器执行与 HTTP 探测的原始输出逐字保存
   d1_images.json                27 个镜像的 ABI 事实与 RepoDigest
   d2_builds.json                49 次构建的结果、工具链版本、产物 SHA-256 与符号需求
   d3_runmatrix.json             主实验：820 格执行结果，含逐格 stdout / stderr
